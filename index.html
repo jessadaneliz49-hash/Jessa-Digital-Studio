@@ -1,676 +1,2493 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
 <title>Jessa Digital Studio | Web Design</title>
+
 <meta name="description" content="Elegant websites, digital branding and creative services by Jessa Digital Studio.">
 
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
 
 <style>
+
 :root{
 --cream:#faf7f2;
---white:#fffdf9;
---brown:#38271e;
---brown2:#634638;
---gold:#b89465;
---pink:#ead7cf;
---text:#4c3b32;
---muted:#88776c;
---border:#e9dfd4;
+--white:#ffffff;
+--brown:#49372b;
+--dark:#30241d;
+--gold:#b99a69;
+--pink:#ead6d0;
+--muted:#81766d;
+--border:#e8ded4;
 }
-*{margin:0;padding:0;box-sizing:border-box}
-html{scroll-behavior:smooth}
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+html{
+scroll-behavior:smooth;
+}
+
 body{
 font-family:'DM Sans',sans-serif;
 background:var(--cream);
-color:var(--text);
-line-height:1.7;
+color:var(--dark);
+overflow-x:hidden;
 }
-h1,h2,h3{font-family:'Playfair Display',serif;font-weight:500}
-a{text-decoration:none;color:inherit}
-img{max-width:100%;display:block}
-section{padding:90px 7%}
-.container{max-width:1200px;margin:auto}
-.tag{
-color:var(--gold);text-transform:uppercase;
-letter-spacing:3px;font-size:11px;font-weight:600
+
+img{
+max-width:100%;
+display:block;
 }
-.section-title{
-font-size:clamp(32px,5vw,55px);
-line-height:1.2;margin:12px 0
+
+a{
+text-decoration:none;
+color:inherit;
 }
-.section-desc{color:var(--muted);max-width:600px}
-.btn{
-display:inline-block;padding:14px 26px;
-background:var(--brown);color:white;
-border:1px solid var(--brown);
-font-size:12px;letter-spacing:1px;
-transition:.3s;cursor:pointer
+
+button,input,select,textarea{
+font-family:inherit;
 }
-.btn:hover{background:var(--gold);border-color:var(--gold);transform:translateY(-3px)}
-.btn-outline{background:transparent;color:var(--brown)}
-.btn-outline:hover{color:white}
-header{
-position:sticky;top:0;z-index:99;
-background:rgba(250,247,242,.95);
-backdrop-filter:blur(12px);
-border-bottom:1px solid var(--border)
-}
-.nav{
-max-width:1300px;margin:auto;padding:18px 6%;
-display:flex;justify-content:space-between;align-items:center
-}
-.logo{font-family:'Playfair Display',serif;font-size:23px;color:var(--brown)}
-.logo span{color:var(--gold)}
-.nav-links{display:flex;gap:27px;align-items:center}
-.nav-links a{font-size:12px;letter-spacing:1px}
-.nav-links a:hover{color:var(--gold)}
-.menu-btn{display:none;background:none;border:0;font-size:25px;color:var(--brown)}
-.hero{
-min-height:680px;display:flex;align-items:center;
-background:linear-gradient(90deg,rgba(250,247,242,.97),rgba(250,247,242,.65)),
-url('https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=1800&q=85');
-background-position:center;background-size:cover
-}
-.hero-inner{
-max-width:1200px;margin:auto;width:100%;
-padding:100px 7%;display:grid;
-grid-template-columns:1.2fr .8fr;gap:50px;align-items:center
-}
-.hero h1{font-size:clamp(42px,6vw,76px);line-height:1.12;margin:20px 0}
-.hero h1 span{color:var(--gold);font-style:italic}
-.hero p{max-width:530px;color:var(--muted);margin-bottom:27px}
-.hero-buttons{display:flex;gap:12px;flex-wrap:wrap}
-.profile-wrap{display:flex;justify-content:center}
-.profile{
-width:340px;height:430px;object-fit:cover;
-border-radius:180px 180px 15px 15px;
-border:8px solid var(--white);
-box-shadow:0 25px 60px #38271e20
-}
-.profile-fallback{
-width:340px;height:430px;border-radius:180px 180px 15px 15px;
-background:linear-gradient(135deg,#e8d9ca,#c8ad91);
-display:flex;align-items:center;justify-content:center;
-font-family:'Playfair Display';font-size:28px;color:white
-}
-.about-grid{
-display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center
-}
-.about-image{
-min-height:400px;background:
-linear-gradient(#00000010,#00000010),
-url('https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=900&q=80');
-background-size:cover;background-position:center;border-radius:5px
-}
-.about-text p{margin:18px 0;color:var(--muted)}
-.stats{display:flex;gap:35px;margin-top:30px}
-.stat strong{display:block;font-family:'Playfair Display';font-size:28px;color:var(--brown)}
-.stat span{font-size:11px;color:var(--muted)}
-.dark-section{background:var(--brown);color:white}
-.dark-section .section-desc{color:#d6c7bb}
-.project-grid{
-display:grid;grid-template-columns:repeat(3,1fr);
-gap:25px;margin-top:40px
-}
-.project-card{
-background:var(--white);border:1px solid var(--border);
-overflow:hidden;transition:.35s
-}
-.project-card:hover{transform:translateY(-8px);box-shadow:0 18px 40px #38271e15}
-.project-img{height:235px;overflow:hidden;background:#e8ded3}
-.project-img img{width:100%;height:100%;object-fit:cover;transition:.5s}
-.project-card:hover .project-img img{transform:scale(1.06)}
-.project-info{padding:23px}
-.project-info h3{font-size:24px;margin:5px 0}
-.project-info p{font-size:13px;color:var(--muted);margin-bottom:17px}
-.project-link{font-size:11px;letter-spacing:1px;color:var(--gold);font-weight:700}
-.project-type{font-size:10px;letter-spacing:2px;color:var(--gold);text-transform:uppercase}
-.services-strip{
-display:grid;grid-template-columns:repeat(4,1fr);
-background:var(--pink);padding:28px 7%;text-align:center
-}
-.services-strip div{font-size:12px;letter-spacing:1px}
-.services-strip span{font-size:22px;display:block;margin-bottom:6px}
-.reveal{opacity:0;transform:translateY(25px);transition:all .7s ease}
-.reveal.visible{opacity:1;transform:translateY(0)}
-@media(max-width:850px){
-.nav-links{display:none;position:absolute;top:70px;left:0;width:100%;
-background:var(--cream);padding:25px;flex-direction:column;border-bottom:1px solid var(--border)}
-.nav-links.show{display:flex}
-.menu-btn{display:block}
-.hero-inner{grid-template-columns:1fr;text-align:center}
-.hero p{margin-left:auto;margin-right:auto}
-.hero-buttons{justify-content:center}
-.profile{width:280px;height:350px}
-.about-grid{grid-template-columns:1fr}
-.project-grid{grid-template-columns:1fr 1fr}
-.services-strip{grid-template-columns:1fr 1fr;gap:25px}
-}
-@media(max-width:550px){
-section{padding:65px 6%}
-.project-grid{grid-template-columns:1fr}
-.hero-inner{padding:75px 6%}
-.hero{min-height:auto}
-.stats{gap:20px}
-}
-  
-/* SERVICES WITH PHOTOS */
-.services-photo-section{
-padding:25px 7%;
-background:#ead7cf;
-}
-.services-photo-grid{
-display:grid;
-grid-template-columns:repeat(4,1fr);
-gap:18px;
+
+.container{
+width:90%;
 max-width:1200px;
 margin:auto;
 }
-.service-photo-card{
-height:220px;
-position:relative;
-overflow:hidden;
-background:#cbb6a2;
-border-radius:4px;
+
+section{
+padding:90px 0;
 }
-.service-photo-card img{
-width:100%;
-height:100%;
-object-fit:cover;
-transition:.5s;
+
+.section-label{
+color:var(--gold);
+font-size:12px;
+letter-spacing:3px;
+text-transform:uppercase;
+margin-bottom:15px;
+font-weight:600;
 }
-.service-photo-card:hover img{
-transform:scale(1.08);
+
+.section-title{
+font-family:'Playfair Display',serif;
+font-size:clamp(32px,5vw,52px);
+font-weight:500;
+line-height:1.2;
+margin-bottom:18px;
 }
-.service-photo-overlay{
-position:absolute;
-bottom:0;
-left:0;
-width:100%;
-padding:25px 15px 16px;
+
+.section-description{
+color:var(--muted);
+line-height:1.8;
+max-width:600px;
+}
+
+.btn{
+display:inline-flex;
+align-items:center;
+justify-content:center;
+gap:10px;
+padding:15px 27px;
+background:var(--brown);
 color:white;
-background:linear-gradient(transparent,rgba(40,25,17,.85));
+border:1px solid var(--brown);
+font-size:13px;
+letter-spacing:1px;
+transition:.3s;
+cursor:pointer;
 }
-.service-photo-overlay h3{
-font-size:22px;
+
+.btn:hover{
+background:var(--gold);
+border-color:var(--gold);
+transform:translateY(-2px);
 }
-.service-photo-overlay p{
+
+.btn-outline{
+background:transparent;
+color:var(--brown);
+}
+
+.btn-outline:hover{
+color:white;
+}
+
+.tag{
+display:inline-block;
+padding:7px 13px;
+border:1px solid var(--border);
+border-radius:30px;
+font-size:11px;
+color:var(--muted);
+margin:4px 4px 4px 0;
+}
+
+/* NAVIGATION */
+
+.navbar{
+position:sticky;
+top:0;
+z-index:999;
+background:rgba(250,247,242,.96);
+backdrop-filter:blur(12px);
+border-bottom:1px solid var(--border);
+}
+
+.nav-inner{
+display:flex;
+align-items:center;
+justify-content:space-between;
+min-height:75px;
+}
+
+.logo{
+font-family:'Playfair Display',serif;
+font-size:23px;
+color:var(--brown);
+font-weight:600;
+}
+
+.logo span{
+color:var(--gold);
+}
+
+.nav-links{
+display:flex;
+align-items:center;
+gap:27px;
+}
+
+.nav-links a{
+font-size:12px;
+color:var(--muted);
+transition:.3s;
+}
+
+.nav-links a:hover{
+color:var(--gold);
+}
+
+.nav-cta{
+background:var(--brown);
+color:white!important;
+padding:12px 20px;
+}
+
+.menu-toggle{
+display:none;
+background:none;
+border:none;
+font-size:26px;
+color:var(--brown);
+cursor:pointer;
+}
+
+/* HERO */
+
+.hero{
+min-height:650px;
+display:flex;
+align-items:center;
+padding:70px 0;
+background:
+linear-gradient(110deg,
+rgba(250,247,242,.98) 0%,
+rgba(250,247,242,.88) 48%,
+rgba(250,247,242,.25) 100%),
+url('https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=1800&q=85')
+center/cover;
+}
+
+.hero-inner{
+display:grid;
+grid-template-columns:1.1fr .9fr;
+align-items:center;
+gap:50px;
+}
+
+.hero-content{
+max-width:650px;
+}
+
+.hero-badge{
+display:inline-flex;
+align-items:center;
+gap:10px;
+border:1px solid var(--border);
+background:rgba(255,255,255,.65);
+padding:10px 16px;
+border-radius:30px;
+font-size:11px;
+letter-spacing:1.5px;
+color:var(--brown);
+margin-bottom:25px;
+}
+
+.hero-badge:before{
+content:"";
+width:7px;
+height:7px;
+border-radius:50%;
+background:var(--gold);
+}
+
+.hero h1{
+font-family:'Playfair Display',serif;
+font-size:clamp(44px,7vw,78px);
+line-height:1.08;
+font-weight:500;
+margin-bottom:22px;
+}
+
+.hero h1 span{
+color:var(--gold);
+font-style:italic;
+}
+
+.hero-description{
+max-width:500px;
+color:var(--muted);
+font-size:15px;
+line-height:1.9;
+margin-bottom:30px;
+}
+
+.hero-buttons{
+display:flex;
+flex-wrap:wrap;
+gap:12px;
+}
+
+.hero-image{
+position:relative;
+max-width:440px;
+margin-left:auto;
+}
+
+.hero-image img{
+width:100%;
+height:520px;
+object-fit:cover;
+object-position:center;
+border-radius:220px 220px 10px 10px;
+}
+
+.hero-image-caption{
+position:absolute;
+bottom:25px;
+left:-30px;
+background:white;
+padding:18px 24px;
+box-shadow:0 10px 40px rgba(0,0,0,.08);
+}
+
+.hero-image-caption strong{
+display:block;
+font-family:'Playfair Display',serif;
+font-size:19px;
+color:var(--brown);
+}
+
+.hero-image-caption small{
+color:var(--muted);
 font-size:11px;
 letter-spacing:1px;
 }
-@media(max-width:850px){
-.services-photo-grid{
-grid-template-columns:repeat(2,1fr);
+
+/* ABOUT */
+
+.about{
+background:white;
 }
-.service-photo-card{
-height:190px;
+
+.about-grid{
+display:grid;
+grid-template-columns:1fr 1fr;
+align-items:center;
+gap:65px;
 }
+
+.about-image{
+position:relative;
 }
-@media(max-width:450px){
-.services-photo-grid{
+
+.about-image img{
+width:100%;
+height:480px;
+object-fit:cover;
+border-radius:5px;
+}
+
+.about-image:after{
+content:"";
+position:absolute;
+width:80px;
+height:80px;
+border:1px solid var(--gold);
+bottom:-18px;
+right:-18px;
+z-index:-1;
+}
+
+.about-content{
+padding:20px 0;
+}
+
+.about-content h2{
+font-family:'Playfair Display',serif;
+font-size:clamp(35px,5vw,52px);
+font-weight:500;
+line-height:1.2;
+margin-bottom:25px;
+}
+
+.about-content h2 span{
+color:var(--gold);
+font-style:italic;
+}
+
+.about-content p{
+color:var(--muted);
+font-size:14px;
+line-height:1.9;
+margin-bottom:18px;
+}
+
+.about-features{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:15px;
+margin:30px 0;
+}
+
+.about-feature{
+padding:18px;
+border:1px solid var(--border);
+background:var(--cream);
+}
+
+.about-feature strong{
+display:block;
+font-family:'Playfair Display',serif;
+font-size:20px;
+margin-bottom:5px;
+color:var(--brown);
+}
+
+.about-feature small{
+font-size:10px;
+letter-spacing:1px;
+color:var(--muted);
+}
+
+/* GENERAL CARD */
+
+.card{
+background:white;
+border:1px solid var(--border);
+transition:.35s;
+}
+
+.card:hover{
+transform:translateY(-6px);
+box-shadow:0 15px 40px rgba(73,55,43,.08);
+}
+
+.card-info{
+padding:24px;
+}
+
+.card-info h3{
+font-family:'Playfair Display',serif;
+font-size:23px;
+font-weight:500;
+margin-bottom:10px;
+}
+
+.card-info p{
+color:var(--muted);
+font-size:13px;
+line-height:1.8;
+}
+
+/* IMAGE */
+
+.image-cover{
+width:100%;
+height:240px;
+object-fit:cover;
+}
+
+/* FOOTER COMMON */
+
+.footer{
+background:var(--dark);
+color:white;
+padding:60px 0 25px;
+}
+
+.footer a{
+color:#d8c8b8;
+}
+
+.footer a:hover{
+color:var(--gold);
+}
+
+.footer-bottom{
+border-top:1px solid rgba(255,255,255,.15);
+padding-top:20px;
+margin-top:35px;
+font-size:12px;
+color:#b8aaa0;
+}
+
+/* REVEAL */
+
+.reveal{
+opacity:1;
+transform:none;
+}
+
+/* MOBILE */
+
+@media(max-width:900px){
+
+.nav-links{
+gap:15px;
+}
+
+.nav-links a{
+font-size:11px;
+}
+
+.hero-inner{
+grid-template-columns:1fr 1fr;
+gap:25px;
+}
+
+.hero-image img{
+height:420px;
+}
+
+.about-grid{
+gap:35px;
+}
+
+}
+
+@media(max-width:700px){
+
+section{
+padding:65px 0;
+}
+
+.nav-inner{
+min-height:68px;
+}
+
+.menu-toggle{
+display:block;
+}
+
+.nav-links{
+display:none;
+position:absolute;
+top:68px;
+left:0;
+width:100%;
+background:var(--cream);
+padding:25px 5%;
+border-bottom:1px solid var(--border);
+flex-direction:column;
+align-items:flex-start;
+gap:20px;
+}
+
+.nav-links.active{
+display:flex;
+}
+
+.nav-links a{
+font-size:14px;
+}
+
+.hero{
+padding:55px 0;
+min-height:auto;
+background:
+linear-gradient(rgba(250,247,242,.91),rgba(250,247,242,.88)),
+url('https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=1000&q=85')
+center/cover;
+}
+
+.hero-inner{
+grid-template-columns:1fr;
+}
+
+.hero h1{
+font-size:49px;
+}
+
+.hero-description{
+font-size:14px;
+}
+
+.hero-image{
+width:85%;
+margin:25px auto 0;
+}
+
+.hero-image img{
+height:420px;
+}
+
+.hero-image-caption{
+left:-15px;
+}
+
+.about-grid{
+grid-template-columns:1fr;
+}
+
+.about-image img{
+height:380px;
+}
+
+.about-content h2{
+font-size:40px;
+}
+
+.about-features{
 gap:10px;
 }
-.service-photo-card{
-height:155px;
+
+.about-feature{
+padding:14px;
 }
-.service-photo-overlay h3{
-font-size:17px;
+
 }
-.service-photo-overlay p{
-font-size:10px;
+
+@media(max-width:400px){
+
+.hero h1{
+font-size:42px;
 }
+
+.hero-buttons .btn{
+width:100%;
 }
+
+.hero-image img{
+height:350px;
+}
+
+.about-features{
+grid-template-columns:1fr;
+}
+
+}
+
 </style>
 </head>
 
 <body>
 
-<header>
-<nav class="nav">
-<a href="#home" class="logo">Jessa <span>Digital Studio.</span></a>
-<button class="menu-btn" onclick="toggleMenu()">☰</button>
-<div class="nav-links" id="navLinks">
-<a href="#home">HOME</a>
-<a href="#about">ABOUT</a>
-<a href="#projects">PROJECTS</a>
-<a href="#templates">TEMPLATES</a>
-<a href="#packages">PACKAGES</a>
-<a href="#booking">BOOK NOW</a>
-</div>
+<!-- NAVIGATION -->
+
+<header class="navbar">
+
+<div class="container nav-inner">
+
+<a href="#home" class="logo">
+Jessa <span>Digital Studio.</span>
+</a>
+
+<button class="menu-toggle" id="menuToggle">
+☰
+</button>
+
+<nav class="nav-links" id="navLinks">
+
+<a href="#home">Home</a>
+
+<a href="#about">About</a>
+
+<a href="#services">Services</a>
+
+<a href="#projects">Projects</a>
+
+<a href="#packages">Packages</a>
+
+<a href="#contact" class="nav-cta">Let's Work Together</a>
+
 </nav>
+
+</div>
+
 </header>
 
 <!-- HERO -->
+
 <section class="hero" id="home">
-<div class="hero-inner">
-<div class="hero-content reveal">
-<div class="tag">Web Design · Digital Creativity</div>
-<h1>Creating Digital<br><span>Experiences</span><br>with Purpose.</h1>
-<p>Hello! I'm Jessa, a web developer and digital creator. I build elegant, modern and responsive websites designed to help businesses and brands stand out online.</p>
+
+<div class="container hero-inner">
+
+<div class="hero-content">
+
+<div class="hero-badge">
+WEB DESIGN · DIGITAL CREATIVE
+</div>
+
+<h1>
+Creating Digital
+<br>
+<span>Experiences</span>
+with Purpose.
+</h1>
+
+<p class="hero-description">
+
+Welcome to Jessa Digital Studio. I create beautiful,
+responsive and functional websites that help businesses
+and personal brands establish their online presence.
+
+</p>
+
 <div class="hero-buttons">
-<a href="#projects" class="btn">VIEW MY WORK</a>
-<a href="#booking" class="btn btn-outline">START A PROJECT</a>
-</div>
+
+<a href="#projects" class="btn">
+Explore My Work →
+</a>
+
+<a href="#contact" class="btn btn-outline">
+Start a Project
+</a>
+
 </div>
 
-<div class="profile-wrap reveal">
-<img src="./jessa-profile.png" class="profile"
-alt="Jessa Dañeliz"
-onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
-<div class="profile-fallback" style="display:none">Jessa Dañeliz</div>
 </div>
+
+<div class="hero-image">
+
+<img
+src="./jessa-profile.png"
+alt="Jessa Digital Studio Web Designer"
+onerror="this.src='https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=900&q=85'"
+>
+
+<div class="hero-image-caption">
+
+<strong>Jessa Digital Studio</strong>
+
+<small>CREATIVE · DESIGN · WEB</small>
+
 </div>
+
+</div>
+
+</div>
+
 </section>
-
-
-<!-- SERVICES WITH PHOTOS -->
-<section class="services-photo-section">
-<div class="services-photo-grid">
-
-<div class="service-photo-card">
-<img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=600&q=80" alt="Website design" onerror="this.style.display='none'">
-<div class="service-photo-overlay">
-<h3>Website Design</h3>
-<p>Beautiful digital experiences</p>
-</div>
-</div>
-
-<div class="service-photo-card">
-<img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=600&q=80" alt="Responsive layout" onerror="this.style.display='none'">
-<div class="service-photo-overlay">
-<h3>Responsive Layout</h3>
-<p>Designed for every device</p>
-</div>
-</div>
-
-<div class="service-photo-card">
-<img src="https://images.unsplash.com/photo-1558655146-9f40138edfeb?auto=format&fit=crop&w=600&q=80" alt="Digital branding" onerror="this.style.display='none'">
-<div class="service-photo-overlay">
-<h3>Digital Branding</h3>
-<p>Build your unique identity</p>
-</div>
-</div>
-
-<div class="service-photo-card">
-<img src="https://images.unsplash.com/photo-1455390582262-044cdead277a?auto=format&fit=crop&w=600&q=80" alt="Creative solutions" onerror="this.style.display='none'">
-<div class="service-photo-overlay">
-<h3>Creative Solutions</h3>
-<p>Ideas brought to life</p>
-</div>
-</div>
-
-</div>
-</section>
-
 
 <!-- ABOUT -->
-<section id="about">
+
+<section class="about" id="about">
+
 <div class="container about-grid">
-<div class="about-image reveal"></div>
-<div class="about-text reveal">
-<div class="tag">Get to know me</div>
-<h2 class="section-title">Turning Ideas Into<br>Beautiful Websites.</h2>
-<p>I'm Jessa Dañeliz, an aspiring web developer and digital creator passionate about creating beautiful online experiences.</p>
-<p>My goal is to help small businesses, entrepreneurs and personal brands establish their online presence through stylish, functional and user-friendly websites.</p>
-<div class="stats">
-<div class="stat"><strong>Creative</strong><span>DESIGN APPROACH</span></div>
-<div class="stat"><strong>Responsive</strong><span>ALL DEVICES</span></div>
-<div class="stat"><strong>Personal</strong><span>CLIENT SERVICE</span></div>
+
+<div class="about-image">
+
+<img
+src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=1000&q=85"
+alt="Creative workspace"
+>
+
 </div>
+
+<div class="about-content">
+
+<div class="section-label">
+GET TO KNOW THE CREATIVE
+</div>
+
+<h2>
+Turning Ideas Into
 <br>
-<a href="#booking" class="btn">LET'S WORK TOGETHER</a>
+<span>Beautiful Websites.</span>
+</h2>
+
+<p>
+
+I'm a web developer and digital creator passionate about
+designing elegant digital experiences. I build websites
+that combine beautiful aesthetics, responsive layouts
+and user-friendly functionality.
+
+</p>
+
+<p>
+
+My goal is to help small businesses, entrepreneurs,
+beauty brands, cafés and personal brands create a
+professional online presence through thoughtfully
+designed websites.
+
+</p>
+
+<div class="about-features">
+
+<div class="about-feature">
+
+<strong>Creative</strong>
+
+<small>DESIGN APPROACH</small>
+
 </div>
+
+<div class="about-feature">
+
+<strong>Responsive</strong>
+
+<small>ALL DEVICES</small>
+
 </div>
+
+<div class="about-feature">
+
+<strong>Functional</strong>
+
+<small>USER EXPERIENCE</small>
+
+</div>
+
+<div class="about-feature">
+
+<strong>Personalized</strong>
+
+<small>CLIENT PROJECTS</small>
+
+</div>
+
+</div>
+
+<a href="#services" class="btn">
+Discover My Services →
+</a>
+
+</div>
+
+</div>
+
 </section>
 
+<!-- SERVICES -->
+
+<section id="services">
+
+<div class="container">
+
+<div class="section-heading">
+
+<div class="section-label">WHAT I OFFER</div>
+
+<h2 class="section-title">Creative Services</h2>
+
+<p class="section-description">
+
+Thoughtfully designed digital solutions to help businesses
+and personal brands establish a beautiful online presence.
+
+</p>
+
+</div>
+
+<style>
+
+.services-grid{
+display:grid;
+grid-template-columns:repeat(4,1fr);
+gap:20px;
+}
+
+.service-card{
+background:white;
+border:1px solid var(--border);
+padding:30px 24px;
+transition:.3s;
+}
+
+.service-card:hover{
+transform:translateY(-5px);
+box-shadow:0 15px 35px rgba(73,55,43,.07);
+}
+
+.service-icon{
+font-size:30px;
+margin-bottom:20px;
+color:var(--gold);
+}
+
+.service-card h3{
+font-family:'Playfair Display',serif;
+font-size:22px;
+font-weight:500;
+margin-bottom:12px;
+}
+
+.service-card p{
+font-size:13px;
+line-height:1.8;
+color:var(--muted);
+}
+
+.project-grid{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:25px;
+margin-top:40px;
+}
+
+.project-card{
+background:white;
+border:1px solid var(--border);
+overflow:hidden;
+transition:.3s;
+}
+
+.project-card:hover{
+transform:translateY(-5px);
+box-shadow:0 15px 35px rgba(73,55,43,.08);
+}
+
+.project-img{
+height:240px;
+overflow:hidden;
+background:#f2e9df;
+}
+
+.project-img img{
+width:100%;
+height:100%;
+object-fit:cover;
+transition:.5s;
+}
+
+.project-card:hover .project-img img{
+transform:scale(1.04);
+}
+
+.project-img.portrait{
+height:350px;
+background:#f5eee7;
+}
+
+.project-img.portrait img{
+object-fit:contain;
+object-position:center;
+}
+
+.project-info{
+padding:23px;
+}
+
+.project-category{
+font-size:10px;
+letter-spacing:2px;
+color:var(--gold);
+text-transform:uppercase;
+margin-bottom:12px;
+}
+
+.project-info h3{
+font-family:'Playfair Display',serif;
+font-size:23px;
+font-weight:500;
+margin-bottom:10px;
+}
+
+.project-info p{
+font-size:13px;
+line-height:1.8;
+color:var(--muted);
+margin-bottom:15px;
+}
+
+.project-link{
+display:inline-block;
+font-size:12px;
+font-weight:600;
+color:var(--brown);
+border-bottom:1px solid var(--gold);
+padding-bottom:4px;
+}
+
+.project-link:hover{
+color:var(--gold);
+}
+
+@media(max-width:900px){
+
+.services-grid{
+grid-template-columns:1fr 1fr;
+}
+
+.project-grid{
+grid-template-columns:1fr 1fr;
+}
+
+}
+
+@media(max-width:550px){
+
+.services-grid{
+grid-template-columns:1fr;
+}
+
+.project-grid{
+grid-template-columns:1fr;
+}
+
+.project-img{
+height:230px;
+}
+
+.project-img.portrait{
+height:350px;
+}
+
+}
+
+</style>
+
+<div class="services-grid">
+
+<div class="service-card">
+
+<div class="service-icon">✧</div>
+
+<h3>Website Design</h3>
+
+<p>
+
+Beautiful and modern websites designed to represent
+your brand, showcase your services and attract customers.
+
+</p>
+
+</div>
+
+<div class="service-card">
+
+<div class="service-icon">♡</div>
+
+<h3>Responsive Layout</h3>
+
+<p>
+
+Mobile-friendly websites that look beautiful
+on phones, tablets and desktop devices.
+
+</p>
+
+</div>
+
+<div class="service-card">
+
+<div class="service-icon">✦</div>
+
+<h3>Digital Branding</h3>
+
+<p>
+
+Creative visual direction, colors, typography
+and layouts that reflect your brand identity.
+
+</p>
+
+</div>
+
+<div class="service-card">
+
+<div class="service-icon">✷</div>
+
+<h3>Creative Solutions</h3>
+
+<p>
+
+Customized website experiences designed
+according to your business needs and goals.
+
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
 
 <!-- PROJECTS -->
-<section id="projects" class="dark-section">
+
+<section id="projects" style="background:white;">
+
 <div class="container">
-<div class="tag">Selected works</div>
-<h2 class="section-title">Website Projects</h2>
-<p class="section-desc">A collection of website concepts and projects designed with creativity, elegance and user experience in mind.</p>
+
+<div class="section-heading">
+
+<div class="section-label">MY CREATIVE PORTFOLIO</div>
+
+<h2 class="section-title">Featured Website Projects</h2>
+
+<p class="section-description">
+
+Explore website concepts and sample projects
+created with creativity, functionality and attention to detail.
+
+</p>
+
+</div>
 
 <div class="project-grid">
 
-<div class="project-card reveal">
+<!-- PROJECT 1 -->
+
+<div class="project-card">
+
 <div class="project-img">
-<img src="https://images.unsplash.com/photo-1445116572660-236099ec97a0?auto=format&fit=crop&w=900&q=80" alt="Maison Cafe">
+
+<img
+src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&w=900&q=85"
+alt="Maison Cafe Website"
+loading="lazy"
+>
+
 </div>
+
 <div class="project-info">
-<div class="project-type">Cafe Website</div>
+
+<div class="project-category">Coffee Shop Website</div>
+
 <h3>Maison Café</h3>
-<p>Elegant coffee shop website with menu, shopping cart and ordering experience.</p>
-<a class="project-link" href="https://maison-cafe-jessa.netlify.app/" target="_blank">VIEW LIVE WEBSITE ↗</a>
-</div>
+
+<p>
+
+An elegant café website featuring a modern menu,
+online ordering experience and refined coffee aesthetics.
+
+</p>
+
+<a
+href="https://maison-cafe-jessa.netlify.app/"
+target="_blank"
+rel="noopener noreferrer"
+class="project-link"
+>
+View Website →
+</a>
+
 </div>
 
-<div class="project-card reveal">
-<div class="project-img">
-<img src="https://images.unsplash.com/photo-1445116572660-236099ec97a0?auto=format&fit=crop&w=900&q=85" alt="Aurelle Coffee House">
 </div>
+
+<!-- PROJECT 2 -->
+
+<div class="project-card">
+
+<div class="project-img">
+
+<img
+src="https://images.unsplash.com/photo-1445116572660-236099ec97a0?auto=format&fit=crop&w=900&q=85"
+alt="Aurelle Coffee House"
+loading="lazy"
+>
+
+</div>
+
 <div class="project-info">
-<div class="project-type">Cafe Website</div>
+
+<div class="project-category">Coffee Shop Website</div>
+
 <h3>Aurelle Coffee House</h3>
-<p>Luxury cafe website featuring products, cart, delivery and payment experience.</p>
-<a class="project-link" href="https://jessadaneliz49-hash.github.io/Aurelle-Coffee-House/" target="_blank">VIEW LIVE WEBSITE ↗</a>
-</div>
+
+<p>
+
+A coffee shop website with an interactive menu,
+shopping cart, online ordering and order management.
+
+</p>
+
+<a
+href="https://jessadaneliz49-hash.github.io/Aurelle-Coffee-House/"
+target="_blank"
+rel="noopener noreferrer"
+class="project-link"
+>
+View Website →
+</a>
+
 </div>
 
-<div class="project-card reveal">
-<div class="project-img">
-<img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=900&q=85" alt="Cafe concept">
 </div>
+
+<!-- PROJECT 3 -->
+
+<div class="project-card">
+
+<div class="project-img">
+
+<img
+src="https://images.unsplash.com/photo-1511920170033-f8396924c348?auto=format&fit=crop&w=900&q=85"
+alt="Third Coffee Shop Website Concept"
+loading="lazy"
+>
+
+</div>
+
 <div class="project-info">
-<div class="project-type">Cafe Website Concept</div>
+
+<div class="project-category">Coffee Shop Website</div>
+
 <h3>Café Concept 03</h3>
-<p>Modern cafe concept with aesthetic product displays and a clean visual style.</p>
-<a class="project-link" href="#booking">PREVIEW COMING SOON</a>
-</div>
+
+<p>
+
+A warm and inviting coffee shop website concept
+with stylish menu presentation and modern branding.
+
+</p>
+
+<span class="tag">Coming Soon</span>
+
 </div>
 
-<div class="project-card reveal">
-<div class="project-img">
-<img src="https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&w=900&q=85" alt="Salon website concept">
-</div>
-<div class="project-info">
-<div class="project-type">Beauty Website</div>
-<h3>Salon & Beauty Studio</h3>
-<p>Beauty business website concept with services, booking and elegant branding.</p>
-<a class="project-link" href="#booking">PREVIEW COMING SOON</a>
-</div>
 </div>
 
-<div class="project-card reveal">
-<div class="project-img">
-<img src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&fit=crop&w=900&q=85" alt="Fashion brand website">
+<!-- PROJECT 4: SALON -->
+
+<div class="project-card">
+
+<div class="project-img portrait">
+
+<img
+src="https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&w=900&q=85"
+alt="Luxury Salon and Beauty Website"
+loading="lazy"
+>
+
 </div>
+
 <div class="project-info">
-<div class="project-type">Fashion Website</div>
+
+<div class="project-category">Beauty & Salon Website</div>
+
+<h3>Lumière Beauty & Spa</h3>
+
+<p>
+
+A luxury salon website concept featuring beauty services,
+appointment booking and elegant feminine branding.
+
+</p>
+
+<span class="tag">Coming Soon</span>
+
+</div>
+
+</div>
+
+<!-- PROJECT 5 -->
+
+<div class="project-card">
+
+<div class="project-img">
+
+<img
+src="https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=900&q=85"
+alt="Fashion Boutique Website"
+loading="lazy"
+>
+
+</div>
+
+<div class="project-info">
+
+<div class="project-category">Fashion Website</div>
+
 <h3>Fashion Boutique</h3>
-<p>Minimalist online fashion concept designed for modern clothing brands.</p>
-<a class="project-link" href="#templates">EXPLORE TEMPLATES</a>
-</div>
+
+<p>
+
+A stylish boutique website concept designed
+to showcase collections and create a premium
+online shopping experience.
+
+</p>
+
+<span class="tag">Coming Soon</span>
+
 </div>
 
-<div class="project-card reveal">
+</div>
+
+<!-- PROJECT 6 -->
+
+<div class="project-card">
+
 <div class="project-img">
-<img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=900&q=85" alt="Business website">
+
+<img
+src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=900&q=85"
+alt="Professional Business Website"
+loading="lazy"
+>
+
 </div>
+
 <div class="project-info">
-<div class="project-type">Business Website</div>
+
+<div class="project-category">Business Website</div>
+
 <h3>Business Landing Page</h3>
-<p>Professional website layout for businesses, freelancers and service providers.</p>
-<a class="project-link" href="#booking">CREATE YOUR WEBSITE</a>
+
+<p>
+
+A professional landing page concept with
+service highlights, clean design, contact details
+and clear calls to action.
+
+</p>
+
+<span class="tag">Coming Soon</span>
+
 </div>
+
 </div>
+
+</div>
+
+</div>
+
 </section>
 
 <!-- WEBSITE TEMPLATES -->
+
 <section id="templates">
+
 <div class="container">
 
-<div class="tag">Find your style</div>
+<div class="section-heading">
+
+<div class="section-label">EXPLORE WEBSITE STYLES</div>
+
 <h2 class="section-title">Website Templates</h2>
-<p class="section-desc">
-Choose a website style that matches your business, personality and vision.
+
+<p class="section-description">
+
+Choose a website style that matches your business,
+brand identity and goals. Each design can be customized.
+
 </p>
 
-<div class="project-grid">
-
-<!-- PORTFOLIO -->
-<div class="project-card reveal">
-<div class="project-img">
-<img src="https://images.unsplash.com/photo-1487412720507-e7ab37603c6f?auto=format&fit=crop&w=800&q=80" alt="Portfolio">
-</div>
-<div class="project-info">
-<div class="project-type">Personal Branding</div>
-<h3>Portfolio Website</h3>
-<p>Showcase your skills, projects, experience and personal brand.</p>
-<a href="#booking" class="project-link">BOOK THIS STYLE ↗</a>
-</div>
 </div>
 
-<!-- CAFE -->
-<div class="project-card reveal">
-<div class="project-img">
-<img src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&w=800&q=80" alt="Coffee shop">
-</div>
-<div class="project-info">
-<div class="project-type">Food & Beverage</div>
-<h3>Café Website</h3>
-<p>Menus, product galleries, online ordering and contact information.</p>
-<a href="#booking" class="project-link">BOOK THIS STYLE ↗</a>
-</div>
+<style>
+
+.template-grid{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:22px;
+}
+
+.template-card{
+background:white;
+border:1px solid var(--border);
+overflow:hidden;
+transition:.3s;
+}
+
+.template-card:hover{
+transform:translateY(-5px);
+box-shadow:0 15px 35px rgba(73,55,43,.08);
+}
+
+.template-image{
+height:220px;
+overflow:hidden;
+}
+
+.template-image img{
+width:100%;
+height:100%;
+object-fit:cover;
+transition:.5s;
+}
+
+.template-card:hover .template-image img{
+transform:scale(1.05);
+}
+
+.template-info{
+padding:22px;
+}
+
+.template-info h3{
+font-family:'Playfair Display',serif;
+font-size:22px;
+font-weight:500;
+margin-bottom:10px;
+}
+
+.template-info p{
+font-size:13px;
+color:var(--muted);
+line-height:1.8;
+margin-bottom:15px;
+}
+
+.template-btn{
+display:inline-block;
+padding:11px 18px;
+border:1px solid var(--brown);
+font-size:11px;
+letter-spacing:1px;
+color:var(--brown);
+transition:.3s;
+}
+
+.template-btn:hover{
+background:var(--brown);
+color:white;
+}
+
+@media(max-width:850px){
+
+.template-grid{
+grid-template-columns:1fr 1fr;
+}
+
+}
+
+@media(max-width:550px){
+
+.template-grid{
+grid-template-columns:1fr;
+}
+
+.template-image{
+height:230px;
+}
+
+}
+
+</style>
+
+<div class="template-grid">
+
+<!-- TEMPLATE 1 -->
+
+<div class="template-card">
+
+<div class="template-image">
+
+<img
+src="https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=900&q=85"
+alt="Personal Portfolio Website"
+loading="lazy"
+>
+
 </div>
 
-<!-- SALON -->
-<div class="project-card reveal">
-<div class="project-img">
-<img src="https://images.unsplash.com/photo-1633681926022-84c23e8cb2d2?auto=format&fit=crop&w=800&q=80" alt="Salon">
-</div>
-<div class="project-info">
-<div class="project-type">Beauty & Wellness</div>
-<h3>Salon Website</h3>
-<p>Services, pricing, beauty portfolio and appointment booking.</p>
-<a href="#booking" class="project-link">BOOK THIS STYLE ↗</a>
-</div>
+<div class="template-info">
+
+<h3>Personal Portfolio</h3>
+
+<p>
+
+Elegant personal websites for freelancers,
+creatives, professionals and job seekers.
+
+</p>
+
+<a href="#contact" class="template-btn">
+ORDER THIS STYLE →
+</a>
+
 </div>
 
-<!-- FASHION -->
-<div class="project-card reveal">
-<div class="project-img">
-<img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=800&q=80" alt="Fashion">
 </div>
-<div class="project-info">
-<div class="project-type">Retail</div>
+
+<!-- TEMPLATE 2 -->
+
+<div class="template-card">
+
+<div class="template-image">
+
+<img
+src="https://images.unsplash.com/photo-1445116572660-236099ec97a0?auto=format&fit=crop&w=900&q=85"
+alt="Cafe Website Template"
+loading="lazy"
+>
+
+</div>
+
+<div class="template-info">
+
+<h3>Café & Restaurant</h3>
+
+<p>
+
+Stylish café and restaurant websites with
+menus, product showcases and ordering features.
+
+</p>
+
+<a href="#contact" class="template-btn">
+ORDER THIS STYLE →
+</a>
+
+</div>
+
+</div>
+
+<!-- TEMPLATE 3 -->
+
+<div class="template-card">
+
+<div class="template-image">
+
+<img
+src="https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&w=900&q=85"
+alt="Salon Website Template"
+loading="lazy"
+>
+
+</div>
+
+<div class="template-info">
+
+<h3>Salon & Beauty</h3>
+
+<p>
+
+Luxury salon and beauty websites with
+services, galleries and appointment inquiries.
+
+</p>
+
+<a href="#contact" class="template-btn">
+ORDER THIS STYLE →
+</a>
+
+</div>
+
+</div>
+
+<!-- TEMPLATE 4 -->
+
+<div class="template-card">
+
+<div class="template-image">
+
+<img
+src="https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=900&q=85"
+alt="Fashion Boutique Website Template"
+loading="lazy"
+>
+
+</div>
+
+<div class="template-info">
+
 <h3>Fashion Boutique</h3>
-<p>Stylish product showcases and shopping experiences.</p>
-<a href="#booking" class="project-link">BOOK THIS STYLE ↗</a>
-</div>
+
+<p>
+
+Modern boutique websites for clothing brands,
+fashion collections and online product showcases.
+
+</p>
+
+<a href="#contact" class="template-btn">
+ORDER THIS STYLE →
+</a>
+
 </div>
 
-<!-- BUSINESS -->
-<div class="project-card reveal">
-<div class="project-img">
-<img src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=800&q=80" alt="Company">
 </div>
-<div class="project-info">
-<div class="project-type">Professional</div>
+
+<!-- TEMPLATE 5 -->
+
+<div class="template-card">
+
+<div class="template-image">
+
+<img
+src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=900&q=85"
+alt="Business Website Template"
+loading="lazy"
+>
+
+</div>
+
+<div class="template-info">
+
 <h3>Business Website</h3>
-<p>Build trust and showcase your company or professional services.</p>
-<a href="#booking" class="project-link">BOOK THIS STYLE ↗</a>
-</div>
+
+<p>
+
+Professional websites for service providers,
+small businesses and entrepreneurs.
+
+</p>
+
+<a href="#contact" class="template-btn">
+ORDER THIS STYLE →
+</a>
+
 </div>
 
-<!-- ONLINE STORE -->
-<div class="project-card reveal">
-<div class="project-img">
-<img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=800&q=80" alt="Online store">
 </div>
-<div class="project-info">
-<div class="project-type">E-Commerce</div>
+
+<!-- TEMPLATE 6 -->
+
+<div class="template-card">
+
+<div class="template-image">
+
+<img
+src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&fit=crop&w=900&q=85"
+alt="Online Store Website Template"
+loading="lazy"
+>
+
+</div>
+
+<div class="template-info">
+
 <h3>Online Store</h3>
-<p>Product collections, shopping cart and online store layout.</p>
-<a href="#booking" class="project-link">BOOK THIS STYLE ↗</a>
-</div>
+
+<p>
+
+Product-focused website designs for brands
+that want to showcase products and receive orders.
+
+</p>
+
+<a href="#contact" class="template-btn">
+ORDER THIS STYLE →
+</a>
+
 </div>
 
-</div><!-- project-grid -->
-</div><!-- container -->
+</div>
+
+</div>
+
+</div>
+
 </section>
 
 
 <!-- PACKAGES -->
-<section id="packages" class="dark-section">
+
+<section id="packages" style="background:white;">
+
 <div class="container">
-<div class="tag">Services & pricing</div>
+
+<div class="section-heading">
+
+<div class="section-label">SIMPLE & TRANSPARENT</div>
+
 <h2 class="section-title">Website Packages</h2>
-<p class="section-desc">Flexible website packages for different needs and budgets. Final pricing depends on project requirements.</p>
 
-<div class="project-grid">
+<p class="section-description">
 
-<div class="project-card reveal">
-<div class="project-info">
-<div class="project-type">Starter</div>
+Choose a package that fits your needs.
+Every website is designed with care and attention to detail.
+
+</p>
+
+</div>
+
+<style>
+
+.package-grid{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:25px;
+align-items:stretch;
+}
+
+.package-card{
+background:var(--cream);
+border:1px solid var(--border);
+padding:32px 25px;
+display:flex;
+flex-direction:column;
+transition:.3s;
+}
+
+.package-card:hover{
+transform:translateY(-5px);
+box-shadow:0 15px 35px rgba(73,55,43,.07);
+}
+
+.package-card.featured{
+background:var(--brown);
+color:white;
+border-color:var(--brown);
+}
+
+.package-card.featured .package-description,
+.package-card.featured .package-list{
+color:#e6d9ce;
+}
+
+.package-card.featured .package-price{
+color:white;
+}
+
+.package-name{
+font-size:11px;
+letter-spacing:2px;
+text-transform:uppercase;
+color:var(--gold);
+font-weight:700;
+margin-bottom:15px;
+}
+
+.package-card h3{
+font-family:'Playfair Display',serif;
+font-size:27px;
+font-weight:500;
+margin-bottom:12px;
+}
+
+.package-description{
+font-size:13px;
+line-height:1.8;
+color:var(--muted);
+margin-bottom:22px;
+}
+
+.package-price{
+font-family:'Playfair Display',serif;
+font-size:35px;
+color:var(--brown);
+margin-bottom:8px;
+}
+
+.package-price small{
+font-family:'DM Sans',sans-serif;
+font-size:12px;
+}
+
+.package-list{
+list-style:none;
+font-size:13px;
+line-height:2.2;
+color:var(--muted);
+margin:22px 0 28px;
+flex-grow:1;
+}
+
+.package-list li:before{
+content:"✓ ";
+color:var(--gold);
+font-weight:bold;
+}
+
+.package-card .btn{
+width:100%;
+text-align:center;
+}
+
+.package-card.featured .btn{
+background:white;
+border-color:white;
+color:var(--brown);
+}
+
+.package-card.featured .btn:hover{
+background:var(--gold);
+color:white;
+border-color:var(--gold);
+}
+
+@media(max-width:850px){
+
+.package-grid{
+grid-template-columns:1fr 1fr;
+}
+
+}
+
+@media(max-width:600px){
+
+.package-grid{
+grid-template-columns:1fr;
+}
+
+.package-card{
+padding:27px 23px;
+}
+
+}
+
+</style>
+
+<div class="package-grid">
+
+<!-- BASIC -->
+
+<div class="package-card">
+
+<div class="package-name">STARTER</div>
+
 <h3>Basic Website</h3>
-<h2 style="color:var(--gold);margin:15px 0">₱3,000+</h2>
-<p>Perfect for individuals and small businesses starting online.</p>
-<ul style="padding-left:18px;font-size:13px;line-height:2.3">
-<li>1-page website</li>
-<li>Mobile responsive</li>
-<li>About & services</li>
-<li>Contact section</li>
+
+<p class="package-description">
+
+Perfect for individuals and small businesses
+starting their online presence.
+
+</p>
+
+<div class="package-price">
+₱3,000<small>+</small>
+</div>
+
+<p style="font-size:11px;color:var(--muted);">
+Starting price · PHP
+</p>
+
+<ul class="package-list">
+
+<li>One-page website</li>
+
+<li>Responsive mobile design</li>
+
+<li>About and services sections</li>
+
+<li>Contact information</li>
+
 <li>Social media links</li>
-<li>Basic animations</li>
+
+<li>Basic design customization</li>
+
+<li>2 rounds of revisions</li>
+
 </ul>
-<br>
-<a href="#booking" class="btn btn-outline">CHOOSE BASIC</a>
-</div>
+
+<a href="#contact" class="btn">
+Choose Basic
+</a>
+
 </div>
 
-<div class="project-card reveal" style="border:2px solid var(--gold)">
-<div class="project-info">
-<div class="project-type">Most Popular</div>
+<!-- PREMIUM -->
+
+<div class="package-card featured">
+
+<div class="package-name">MOST POPULAR</div>
+
 <h3>Premium Website</h3>
-<h2 style="color:var(--gold);margin:15px 0">₱6,000+</h2>
-<p>For businesses wanting a polished and professional online presence.</p>
-<ul style="padding-left:18px;font-size:13px;line-height:2.3">
-<li>Up to 5 sections/pages</li>
-<li>Custom elegant design</li>
-<li>Mobile responsive</li>
-<li>Gallery or portfolio</li>
-<li>Contact / inquiry form</li>
-<li>Animations & effects</li>
-<li>SEO basics</li>
-</ul>
-<br>
-<a href="#booking" class="btn">CHOOSE PREMIUM</a>
-</div>
+
+<p class="package-description">
+
+For businesses that need a more complete,
+professional website experience.
+
+</p>
+
+<div class="package-price">
+₱6,000<small>+</small>
 </div>
 
-<div class="project-card reveal">
-<div class="project-info">
-<div class="project-type">Made For You</div>
-<h3>Customized Website</h3>
-<h2 style="color:var(--gold);margin:15px 0">Custom Quote</h2>
-<p>Designed according to your specific business requirements.</p>
-<ul style="padding-left:18px;font-size:13px;line-height:2.3">
-<li>Custom website structure</li>
-<li>Unique branding</li>
-<li>Advanced features</li>
-<li>Booking or ordering systems</li>
-<li>Additional integrations</li>
-<li>Custom functionality</li>
-<li>Personalized consultation</li>
+<p style="font-size:11px;color:#e6d9ce;">
+Starting price · PHP
+</p>
+
+<ul class="package-list">
+
+<li>Multi-section website</li>
+
+<li>Responsive mobile design</li>
+
+<li>Up to 5 website sections/pages</li>
+
+<li>Custom visual branding</li>
+
+<li>Gallery or portfolio</li>
+
+<li>Contact or inquiry form</li>
+
+<li>Social media integration</li>
+
+<li>3 rounds of revisions</li>
+
 </ul>
-<br>
-<a href="#booking" class="btn btn-outline">REQUEST A QUOTE</a>
+
+<a href="#contact" class="btn">
+Choose Premium
+</a>
+
 </div>
+
+<!-- CUSTOM -->
+
+<div class="package-card">
+
+<div class="package-name">MADE FOR YOU</div>
+
+<h3>Custom Website</h3>
+
+<p class="package-description">
+
+For projects with unique features,
+custom functionality or special requirements.
+
+</p>
+
+<div class="package-price">
+Custom
 </div>
+
+<p style="font-size:11px;color:var(--muted);">
+Price quotation based on project
+</p>
+
+<ul class="package-list">
+
+<li>Customized website design</li>
+
+<li>Custom sections and pages</li>
+
+<li>Advanced functionality</li>
+
+<li>Booking or ordering system</li>
+
+<li>Database integration if required</li>
+
+<li>Custom branding and styling</li>
+
+<li>Project-based revisions</li>
+
+</ul>
+
+<a href="#contact" class="btn">
+Request a Quote
+</a>
+
+</div>
+
+</div>
+
+<div style="text-align:center;margin-top:35px;">
+
+<p style="font-size:13px;color:var(--muted);line-height:1.9;">
+
+All packages are starting prices. Final quotation depends
+on website requirements, content, features and complexity.
+
+</p>
+
+<p style="font-size:13px;color:var(--brown);margin-top:10px;">
+
+<strong>Payment terms:</strong>
+50% downpayment to begin the project.
+Remaining 50% must be paid before receiving the live website link.
+
+</p>
+
+</div>
+
+</div>
+
 </section>
+
 
 <!-- HOW IT WORKS -->
-<section>
+
+<section id="process">
+
 <div class="container">
-<div class="tag">Simple & seamless</div>
+
+<div class="section-heading">
+
+<div class="section-label">YOUR PROJECT JOURNEY</div>
+
 <h2 class="section-title">How It Works</h2>
 
-<div class="project-grid">
-<div class="project-card reveal">
-<div class="project-info">
-<div class="project-type">01</div>
-<h3>Submit Your Inquiry</h3>
-<p>Tell me about your business, website idea, preferred package and budget.</p>
-</div>
+<p class="section-description">
+
+A simple and transparent process from your initial inquiry
+to the delivery of your finished website.
+
+</p>
+
 </div>
 
-<div class="project-card reveal">
-<div class="project-info">
-<div class="project-type">02</div>
+<style>
+
+.process-grid{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:22px;
+}
+
+.process-card{
+padding:27px;
+border:1px solid var(--border);
+background:white;
+transition:.3s;
+}
+
+.process-card:hover{
+transform:translateY(-4px);
+box-shadow:0 12px 30px rgba(73,55,43,.06);
+}
+
+.process-number{
+font-family:'Playfair Display',serif;
+font-size:35px;
+color:var(--gold);
+margin-bottom:15px;
+}
+
+.process-card h3{
+font-family:'Playfair Display',serif;
+font-size:22px;
+font-weight:500;
+margin-bottom:12px;
+}
+
+.process-card p{
+font-size:13px;
+line-height:1.8;
+color:var(--muted);
+}
+
+@media(max-width:800px){
+
+.process-grid{
+grid-template-columns:1fr 1fr;
+}
+
+}
+
+@media(max-width:550px){
+
+.process-grid{
+grid-template-columns:1fr;
+}
+
+}
+
+</style>
+
+<div class="process-grid">
+
+<div class="process-card">
+
+<div class="process-number">01</div>
+
+<h3>Submit Inquiry</h3>
+
+<p>
+
+Choose your preferred website style and package.
+Tell me about your brand, goals and website requirements.
+
+</p>
+
+</div>
+
+<div class="process-card">
+
+<div class="process-number">02</div>
+
 <h3>Design & Agreement</h3>
-<p>We discuss the details, timeline, inclusions and final project quotation.</p>
-</div>
+
+<p>
+
+We discuss your website details, features,
+timeline, project scope and final quotation.
+
+</p>
+
 </div>
 
-<div class="project-card reveal">
-<div class="project-info">
-<div class="project-type">03</div>
+<div class="process-card">
+
+<div class="process-number">03</div>
+
 <h3>Downpayment</h3>
-<p>Pay the agreed 50% downpayment to officially begin the project.</p>
-</div>
+
+<p>
+
+Pay the required 50% downpayment to confirm
+your project and begin the website development.
+
+</p>
+
 </div>
 
-<div class="project-card reveal">
-<div class="project-info">
-<div class="project-type">04</div>
+<div class="process-card">
+
+<div class="process-number">04</div>
+
 <h3>Website Creation</h3>
-<p>Your website is designed, developed and presented for review.</p>
-</div>
+
+<p>
+
+Your website will be designed and developed
+according to the agreed project requirements.
+
+</p>
+
 </div>
 
-<div class="project-card reveal">
-<div class="project-info">
-<div class="project-type">05</div>
+<div class="process-card">
+
+<div class="process-number">05</div>
+
 <h3>Revisions</h3>
-<p>We make the agreed revisions to polish your website.</p>
-</div>
+
+<p>
+
+Review your website and request revisions
+within the agreed revision allowance.
+
+</p>
+
 </div>
 
-<div class="project-card reveal">
-<div class="project-info">
-<div class="project-type">06</div>
+<div class="process-card">
+
+<div class="process-number">06</div>
+
 <h3>Final Payment & Launch</h3>
-<p>After approval and final payment, your website is prepared for launch.</p>
+
+<p>
+
+Complete the remaining 50% payment.
+Receive your live website link after final payment.
+
+</p>
+
 </div>
+
 </div>
+
 </div>
-</div>
+
 </section>
 
-<!-- BOOKING -->
-<section id="booking" style="background:#f0e7dc">
-<div class="container">
-<div class="tag">Let's work together</div>
-<h2 class="section-title">Book Your Website Project</h2>
-<p class="section-desc">Fill out the form below to send your project inquiry and payment information.</p>
+<!-- BOOKING / ORDER FORM -->
 
-<div style="background:var(--white);padding:35px;margin-top:35px;border:1px solid var(--border);max-width:900px">
+<section id="contact">
+
+<div class="container">
+
+<div class="section-heading">
+
+<div class="section-label">LET'S CREATE SOMETHING BEAUTIFUL</div>
+
+<h2 class="section-title">Start Your Website Project</h2>
+
+<p class="section-description">
+
+Ready to build your online presence?
+Fill out the project inquiry form below.
+
+</p>
+
+</div>
+
+<style>
+
+.booking-layout{
+display:grid;
+grid-template-columns:1fr 1.2fr;
+gap:35px;
+align-items:start;
+}
+
+.booking-info{
+background:var(--brown);
+color:white;
+padding:35px;
+}
+
+.booking-info h3{
+font-family:'Playfair Display',serif;
+font-size:32px;
+font-weight:500;
+margin-bottom:18px;
+}
+
+.booking-info p{
+font-size:13px;
+line-height:1.9;
+color:#e4d8ce;
+margin-bottom:20px;
+}
+
+.booking-info-item{
+border-top:1px solid rgba(255,255,255,.15);
+padding:18px 0;
+}
+
+.booking-info-item strong{
+display:block;
+font-size:12px;
+margin-bottom:6px;
+}
+
+.booking-info-item span{
+font-size:12px;
+color:#e4d8ce;
+}
+
+.booking-form{
+background:white;
+border:1px solid var(--border);
+padding:32px;
+}
+
+.form-title{
+font-family:'Playfair Display',serif;
+font-size:27px;
+font-weight:500;
+margin-bottom:25px;
+}
+
+.form-grid{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:18px;
+}
+
+.form-group{
+margin-bottom:18px;
+}
+
+.form-group.full{
+grid-column:1/-1;
+}
+
+.form-group label{
+display:block;
+font-size:11px;
+font-weight:600;
+letter-spacing:.5px;
+margin-bottom:8px;
+color:var(--brown);
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea{
+width:100%;
+padding:13px;
+border:1px solid var(--border);
+background:#fff;
+color:var(--dark);
+font-size:13px;
+outline:none;
+border-radius:0;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus{
+border-color:var(--gold);
+}
+
+.form-group textarea{
+min-height:120px;
+resize:vertical;
+}
+
+.payment-box{
+background:var(--cream);
+border:1px solid var(--border);
+padding:22px;
+margin:20px 0;
+}
+
+.payment-box h4{
+font-family:'Playfair Display',serif;
+font-size:22px;
+font-weight:500;
+margin-bottom:15px;
+}
+
+.payment-details{
+font-size:12px;
+line-height:1.9;
+color:var(--muted);
+}
+
+.payment-qr{
+width:240px;
+max-width:100%;
+margin:15px auto;
+background:white;
+padding:10px;
+border:1px solid var(--border);
+}
+
+.payment-qr img{
+width:100%;
+height:auto;
+object-fit:contain;
+}
+
+.payment-method-box{
+display:none;
+margin-top:15px;
+padding:15px;
+background:white;
+border:1px solid var(--border);
+font-size:12px;
+line-height:1.8;
+}
+
+.payment-method-box.active{
+display:block;
+}
+
+.payment-instructions{
+background:#f7eee7;
+padding:15px;
+margin-top:15px;
+font-size:12px;
+line-height:1.8;
+color:var(--brown);
+}
+
+.proof-preview{
+margin-top:15px;
+display:none;
+}
+
+.proof-preview img{
+width:100%;
+max-width:350px;
+margin-top:10px;
+border:1px solid var(--border);
+}
+
+.form-note{
+font-size:11px;
+color:var(--muted);
+line-height:1.8;
+margin:15px 0;
+}
+
+.form-submit{
+width:100%;
+padding:16px;
+font-size:12px;
+letter-spacing:1px;
+}
+
+.payment-summary{
+background:white;
+border:1px solid var(--border);
+padding:15px;
+margin-top:15px;
+font-size:13px;
+line-height:1.9;
+}
+
+.payment-summary strong{
+color:var(--brown);
+}
+
+@media(max-width:850px){
+
+.booking-layout{
+grid-template-columns:1fr;
+}
+
+}
+
+@media(max-width:550px){
+
+.booking-form{
+padding:22px 17px;
+}
+
+.form-grid{
+grid-template-columns:1fr;
+gap:0;
+}
+
+.form-group.full{
+grid-column:auto;
+}
+
+.booking-info{
+padding:25px;
+}
+
+}
+
+</style>
+
+<div class="booking-layout">
+
+<!-- BOOKING INFORMATION -->
+
+<div class="booking-info">
+
+<h3>Let's Work Together.</h3>
+
+<p>
+
+Every project begins with an idea.
+Tell me what you envision, and let's turn it
+into a beautiful and functional website.
+
+</p>
+
+<div class="booking-info-item">
+
+<strong>WEBSITE SERVICES</strong>
+
+<span>
+Business Websites · Portfolio · Café · Salon · Online Store
+</span>
+
+</div>
+
+<div class="booking-info-item">
+
+<strong>PROJECT PAYMENT TERMS</strong>
+
+<span>
+50% downpayment before development.
+Remaining 50% before receiving the live website link.
+</span>
+
+</div>
+
+<div class="booking-info-item">
+
+<strong>LOCATION</strong>
+
+<span>
+Davao City, Philippines
+</span>
+
+</div>
+
+<div class="booking-info-item">
+
+<strong>EMAIL</strong>
+
+<span>
+jessadaneliz49@gmail.com
+</span>
+
+</div>
+
+<div class="booking-info-item">
+
+<strong>PROJECT INQUIRIES</strong>
+
+<span>
+Available for website projects and custom requests.
+</span>
+
+</div>
+
+</div>
+
+
+<!-- FORM -->
+
+<div class="booking-form">
+
+<h3 class="form-title">Project Inquiry Form</h3>
 
 <form id="bookingForm">
 
-<h3 style="font-size:25px;margin-bottom:20px">Client Information</h3>
+<div class="form-grid">
 
-<div class="project-grid" style="margin-top:0">
+<div class="form-group">
 
-<div>
-<label>Full Name *</label>
-<input type="text" id="clientName" required placeholder="Your full name">
+<label for="clientName">Full Name *</label>
+
+<input
+type="text"
+id="clientName"
+name="clientName"
+placeholder="Your full name"
+required
+>
+
 </div>
 
-<div>
-<label>Email Address *</label>
-<input type="email" id="clientEmail" required placeholder="your@email.com">
+<div class="form-group">
+
+<label for="clientEmail">Email Address *</label>
+
+<input
+type="email"
+id="clientEmail"
+name="clientEmail"
+placeholder="you@email.com"
+required
+>
+
 </div>
 
-<div>
-<label>Phone / WhatsApp *</label>
-<input type="tel" id="clientPhone" required placeholder="+63">
+<div class="form-group">
+
+<label for="clientPhone">Contact Number *</label>
+
+<input
+type="tel"
+id="clientPhone"
+name="clientPhone"
+placeholder="+63..."
+required
+>
+
 </div>
 
-<div>
-<label>Business / Brand Name</label>
-<input type="text" id="brandName" placeholder="Your business name">
+<div class="form-group">
+
+<label for="businessName">Business / Brand Name</label>
+
+<input
+type="text"
+id="businessName"
+name="businessName"
+placeholder="Your business name"
+>
+
 </div>
 
-<div>
-<label>Website Type *</label>
-<select id="websiteType" required>
+<div class="form-group">
+
+<label for="websiteType">Website Type *</label>
+
+<select id="websiteType" name="websiteType" required>
+
 <option value="">Choose website type</option>
+
 <option>Personal Portfolio</option>
 <option>Café / Restaurant</option>
 <option>Salon / Beauty</option>
@@ -678,383 +2495,777 @@ Choose a website style that matches your business, personality and vision.
 <option>Business Website</option>
 <option>Online Store</option>
 <option>Landing Page</option>
-<option>Other</option>
+<option>Custom Website</option>
+
 </select>
+
 </div>
 
-<div>
-<label>Package *</label>
-<select id="packageType" required>
-<option value="">Select package</option>
-<option value="Basic Website">Basic Website – ₱3,000+</option>
-<option value="Premium Website">Premium Website – ₱6,000+</option>
-<option value="Customized Website">Customized Website – Custom Quote</option>
+<div class="form-group">
+
+<label for="package">Package *</label>
+
+<select id="package" name="package" required>
+
+<option value="">Choose package</option>
+
+<option value="Basic Website">Basic Website — ₱3,000+</option>
+
+<option value="Premium Website">Premium Website — ₱6,000+</option>
+
+<option value="Custom Website">Custom Website — Custom Quote</option>
+
 </select>
+
 </div>
 
-<div>
-<label>Quoted Project Price *</label>
-<input type="number" id="projectPrice" min="1" required placeholder="Enter agreed price">
-</div>
+<div class="form-group">
 
-<div>
-<label>Currency *</label>
-<select id="currency">
-<option value="PHP">PHP – Philippine Peso</option>
-<option value="USD">USD – US Dollar</option>
+<label for="currency">Payment Currency *</label>
+
+<select id="currency" name="currency" required>
+
+<option value="PHP">Philippine Peso (PHP ₱)</option>
+
+<option value="USD">US Dollar (USD $)</option>
+
 </select>
-</div>
-
-<div>
-<label>Preferred Start Date</label>
-<input type="date" id="startDate">
-</div>
-
-<div>
-<label>Target Completion Date</label>
-<input type="date" id="deadline">
-</div>
 
 </div>
 
-<label style="display:block;margin-top:20px">Project Details *</label>
-<textarea id="projectDetails" required rows="5" placeholder="Tell me about your website, preferred design, colors, features and ideas..."></textarea>
+<div class="form-group">
 
-<hr style="margin:30px 0;border:0;border-top:1px solid var(--border)">
+<label for="paymentType">Payment Plan *</label>
 
-<h3 style="font-size:25px;margin-bottom:20px">Payment Details</h3>
+<select id="paymentType" name="paymentType" required>
 
-<div class="project-grid" style="margin-top:0">
+<option value="">Select payment plan</option>
 
-<div>
-<label>Payment Method *</label>
-<select id="paymentMethod" required onchange="showPayment()">
-<option value="">Choose payment method</option>
-<option value="GCash">GCash</option>
-<option value="MariBank">MariBank</option>
-<option value="HelloMoney">HelloMoney</option>
-<option value="PayPal">PayPal (USD)</option>
-</select>
-</div>
-
-<div>
-<label>Payment Type</label>
-<select id="paymentType">
 <option value="50% Downpayment">50% Downpayment</option>
+
 <option value="Full Payment">Full Payment</option>
+
 </select>
+
+</div>
+
+<div class="form-group">
+
+<label for="preferredDate">Preferred Project Start</label>
+
+<input
+type="date"
+id="preferredDate"
+name="preferredDate"
+>
+
+</div>
+
+<div class="form-group">
+
+<label for="paymentMethod">Payment Method *</label>
+
+<select
+id="paymentMethod"
+name="paymentMethod"
+required
+>
+
+<option value="">Choose payment method</option>
+
+<option value="GCash">GCash</option>
+
+<option value="MariBank">MariBank</option>
+
+<option value="HelloMoney">HelloMoney</option>
+
+<option value="PayPal">PayPal (USD)</option>
+
+</select>
+
+</div>
+
+<div class="form-group full">
+
+<label for="projectDetails">Project Details *</label>
+
+<textarea
+id="projectDetails"
+name="projectDetails"
+placeholder="Tell me about your business, website goals, preferred design, features and other requirements."
+required
+></textarea>
+
 </div>
 
 </div>
 
-<div id="paymentBox" style="display:none;margin-top:25px;background:#faf7f2;padding:25px;border:1px solid var(--border)">
-<h3 id="paymentTitle" style="margin-bottom:12px"></h3>
-<p id="paymentInstructions" style="font-size:14px"></p>
 
-<div id="qrArea" style="margin-top:20px;text-align:center">
-<img id="qrImage" src="" alt="Payment QR Code"
-style="max-width:240px;width:100%;margin:auto;border:8px solid white"
-onerror="this.style.display='none';document.getElementById('qrFallback').style.display='block'">
-<div id="qrFallback" style="display:none;background:white;padding:25px;color:#777">
-QR image not uploaded yet.<br>
-Replace the QR image with your actual payment QR.
-</div>
-</div>
+<!-- PAYMENT INFORMATION -->
 
-<div id="accountDetails" style="margin-top:15px;font-size:14px;white-space:pre-line"></div>
+<div class="payment-box">
 
-<a id="paypalLink" href="#" target="_blank" class="btn" style="display:none;margin-top:15px">OPEN PAYPAL</a>
-</div>
+<h4>Payment Information</h4>
 
-<!-- PAYMENT CALCULATOR -->
-<div id="paymentSummary" style="margin-top:25px;padding:25px;background:var(--cream);border:1px solid var(--border)">
-<h3 style="margin-bottom:15px">Payment Summary</h3>
+<p class="payment-details">
 
-<div style="display:flex;justify-content:space-between;gap:10px;margin-bottom:8px">
-<span>Project Price</span><strong id="totalDisplay">₱0.00</strong>
-</div>
+Choose your preferred payment method.
+Please send payment only after your project quotation
+and payment instructions have been confirmed.
 
-<div style="display:flex;justify-content:space-between;gap:10px;margin-bottom:8px">
-<span>50% Downpayment</span><strong id="downDisplay">₱0.00</strong>
-</div>
-
-<div style="display:flex;justify-content:space-between;gap:10px">
-<span>Remaining Balance</span><strong id="balanceDisplay">₱0.00</strong>
-</div>
-
-<p style="font-size:12px;color:var(--muted);margin-top:15px">
-Payment is subject to manual verification. Your booking is not confirmed until the payment has been verified and your project details have been approved.
 </p>
+
+
+<!-- GCASH -->
+
+<div class="payment-method-box" id="gcashBox">
+
+<strong>GCash Payment</strong>
+
+<div class="payment-qr">
+
+<img
+src="./GCash-MyQR-01122026204045.PNG.jpg"
+alt="GCash Payment QR Code"
+>
+
 </div>
 
-<label style="display:block;margin-top:25px">Upload Proof of Payment *</label>
-<input type="file" id="paymentProof" accept="image/*" required>
-<div id="proofPreview" style="margin-top:15px"></div>
+<p style="text-align:center;font-size:12px;">
 
-<label style="display:block;margin-top:20px">Additional Notes</label>
-<textarea id="paymentNotes" rows="3" placeholder="Payment reference number or other notes..."></textarea>
+Scan the QR code using your GCash application.
 
-<br><br>
-<button type="submit" class="btn" style="width:100%">SUBMIT BOOKING INQUIRY</button>
-
-<p style="font-size:12px;color:var(--muted);margin-top:15px">
-Submitting this form will open your email application. Please attach your proof of payment image to the email before sending.
 </p>
+
+</div>
+
+
+<!-- MARIBANK -->
+
+<div class="payment-method-box" id="mariBankBox">
+
+<strong>MariBank Payment</strong>
+
+<div class="payment-qr">
+
+<img
+src="./maribank-qr.png"
+alt="MariBank Payment QR Code"
+onerror="this.parentElement.innerHTML='<p style=&quot;text-align:center;padding:20px;font-size:12px;&quot;>MariBank QR code will be provided upon payment confirmation.</p>'"
+>
+
+</div>
+
+<p style="text-align:center;font-size:12px;">
+
+Scan the MariBank QR code to make payment.
+
+</p>
+
+</div>
+
+
+<!-- HELLOMONEY -->
+
+<div class="payment-method-box" id="helloMoneyBox">
+
+<strong>HelloMoney Payment</strong>
+
+<div class="payment-qr">
+
+<img
+src="./hellomoney-qr.png"
+alt="HelloMoney Payment QR Code"
+onerror="this.parentElement.innerHTML='<p style=&quot;text-align:center;padding:20px;font-size:12px;&quot;>HelloMoney QR code will be provided upon payment confirmation.</p>'"
+>
+
+</div>
+
+<p style="text-align:center;font-size:12px;">
+
+Scan the HelloMoney QR code to make payment.
+
+</p>
+
+</div>
+
+<!-- PAYPAL -->
+
+<div class="payment-method-box" id="paypalBox">
+
+<strong>PayPal Payment — USD</strong>
+
+<div class="payment-qr">
+
+<img
+src="./paypal-qr.png"
+alt="PayPal Payment QR Code"
+onerror="this.parentElement.innerHTML='<p style=&quot;text-align:center;padding:20px;font-size:12px;&quot;>PayPal QR code will be provided upon payment confirmation.</p>'"
+>
+
+</div>
+
+<p style="text-align:center;font-size:12px;">
+
+Scan the QR code using your PayPal app
+to send your payment in USD.
+
+</p>
+
+</div>
+
+Selected Package: Not selected
+</div>
+
+<div id="summaryCurrency">
+Currency: PHP
+</div>
+
+<div id="summaryPayment">
+Payment Plan: Not selected
+</div>
+
+<div id="summaryMethod">
+Payment Method: Not selected
+</div>
+
+</div>
+
+
+<!-- PROOF OF PAYMENT -->
+
+<div class="form-group" style="margin-top:22px;">
+
+<label for="paymentProof">
+Proof of Payment (Optional)
+</label>
+
+<input
+type="file"
+id="paymentProof"
+name="paymentProof"
+accept="image/*"
+>
+
+<p class="form-note">
+
+Upload a screenshot of your payment receipt
+for reference. The selected image will be previewed
+on this page.
+
+</p>
+
+<div class="proof-preview" id="proofPreview">
+
+<strong>Selected Proof of Payment:</strong>
+
+<img id="proofImage" src="" alt="Payment proof preview">
+
+</div>
+
+</div>
+
+
+<p class="form-note">
+
+By submitting this form, you agree that your project
+details will be used to prepare a quotation and
+communicate regarding your website project.
+
+</p>
+
+
+<button
+type="submit"
+class="btn form-submit"
+>
+
+SUBMIT PROJECT INQUIRY →
+
+</button>
 
 </form>
+
 </div>
+
 </div>
+
+</div>
+
 </section>
+
 
 <!-- CONTACT -->
-<section id="contact">
-<div class="container" style="text-align:center">
-<div class="tag">Let's connect</div>
-<h2 class="section-title">Have a Project in Mind?</h2>
-<p class="section-desc" style="margin:0 auto 25px">
-Let's create something beautiful for your business. Send me a message and let's discuss your ideas.
+
+<section id="social-contact" style="background:white;">
+
+<div class="container">
+
+<div class="section-heading">
+
+<div class="section-label">LET'S CONNECT</div>
+
+<h2 class="section-title">Connect With Me</h2>
+
+<p class="section-description">
+
+Have questions or want to discuss a project?
+Feel free to reach out.
+
 </p>
 
-<div style="display:flex;justify-content:center;gap:12px;flex-wrap:wrap">
-<a href="#booking" class="btn">BOOK A PROJECT</a>
-<a href="https://www.facebook.com/" target="_blank" class="btn btn-outline">FACEBOOK</a>
-<a href="https://www.instagram.com/" target="_blank" class="btn btn-outline">INSTAGRAM</a>
 </div>
-
-<div style="margin-top:30px;color:var(--muted);font-size:13px">
-✉️ YOUR-EMAIL-HERE<br>
-📍 Davao City, Philippines
-</div>
-</div>
-</section>
-
-<!-- FOOTER -->
-<footer style="background:var(--brown);color:white;padding:35px 7%;text-align:center">
-<div class="logo" style="color:white">Jessa <span>Digital Studio.</span></div>
-<p style="font-size:12px;color:#d6c7bb;margin:10px 0">
-Creating meaningful digital experiences with creativity and purpose.
-</p>
-<p style="font-size:11px;color:#bca99a">
-© 2026 Jessa Digital Studio. All rights reserved.
-</p>
-</footer>
 
 <style>
-/* FORM STYLING */
-label{
-display:block;font-size:12px;font-weight:600;
-margin-bottom:8px;color:var(--brown)
+
+.contact-grid{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:20px;
 }
-input,select,textarea{
-width:100%;padding:13px 14px;
-font-family:'DM Sans',sans-serif;font-size:13px;
-color:var(--text);background:white;
-border:1px solid var(--border);outline:none;
-border-radius:2px
+
+.contact-card{
+padding:27px;
+background:var(--cream);
+border:1px solid var(--border);
+text-align:center;
+transition:.3s;
 }
-input:focus,select:focus,textarea:focus{
-border-color:var(--gold);
-box-shadow:0 0 0 2px #b8946515
+
+.contact-card:hover{
+transform:translateY(-4px);
 }
-textarea{resize:vertical}
-input[type="file"]{background:var(--cream)}
-#proofPreview img{
-max-width:280px;width:100%;border:5px solid white;
-box-shadow:0 5px 20px #00000012
+
+.contact-icon{
+font-size:27px;
+color:var(--gold);
+margin-bottom:15px;
 }
+
+.contact-card h3{
+font-family:'Playfair Display',serif;
+font-size:21px;
+font-weight:500;
+margin-bottom:10px;
+}
+
+.contact-card p{
+font-size:12px;
+color:var(--muted);
+line-height:1.8;
+overflow-wrap:anywhere;
+}
+
+.contact-card a{
+display:inline-block;
+margin-top:12px;
+font-size:12px;
+color:var(--brown);
+border-bottom:1px solid var(--gold);
+padding-bottom:4px;
+}
+
+@media(max-width:700px){
+
+.contact-grid{
+grid-template-columns:1fr;
+}
+
+}
+
 </style>
 
+<div class="contact-grid">
+
+<div class="contact-card">
+
+<div class="contact-icon">✉</div>
+
+<h3>Email</h3>
+
+<p>
+jessadaneliz49@gmail.com
+</p>
+
+<a href="mailto:jessadaneliz49@gmail.com">
+Send an Email →
+</a>
+
+</div>
+
+<div class="contact-card">
+
+<div class="contact-icon">♡</div>
+
+<h3>Facebook</h3>
+
+<p>
+Connect with me on Facebook.
+</p>
+
+<a
+href="https://www.facebook.com/"
+target="_blank"
+rel="noopener noreferrer"
+>
+Visit Facebook →
+</a>
+
+</div>
+
+<div class="contact-card">
+
+<div class="contact-icon">✦</div>
+
+<h3>Instagram</h3>
+
+<p>
+Follow my creative work and website designs.
+</p>
+
+<a
+href="https://www.instagram.com/"
+target="_blank"
+rel="noopener noreferrer"
+>
+Visit Instagram →
+</a>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- FOOTER -->
+
+<footer class="footer">
+
+<div class="container">
+
+<div style="text-align:center;">
+
+<a href="#home" class="logo" style="color:white;">
+
+Jessa <span>Digital Studio.</span>
+
+</a>
+
+<p style="font-size:13px;color:#c6b8ac;line-height:1.9;margin-top:15px;">
+
+Creating elegant websites and meaningful digital experiences.
+
+</p>
+
+<div style="margin-top:22px;">
+
+<a href="#home" style="margin:0 10px;font-size:12px;">Home</a>
+
+<a href="#about" style="margin:0 10px;font-size:12px;">About</a>
+
+<a href="#projects" style="margin:0 10px;font-size:12px;">Projects</a>
+
+<a href="#packages" style="margin:0 10px;font-size:12px;">Packages</a>
+
+<a href="#contact" style="margin:0 10px;font-size:12px;">Contact</a>
+
+</div>
+
+</div>
+
+<div class="footer-bottom" style="text-align:center;">
+
+© 2026 Jessa Digital Studio. All rights reserved.
+
+</div>
+
+</div>
+
+</footer>
+
+
+<!-- JAVASCRIPT -->
+
 <script>
+
 /* MOBILE MENU */
-function toggleMenu(){
-document.getElementById("navLinks").classList.toggle("show");
-}
 
-document.querySelectorAll(".nav-links a").forEach(link=>{
-link.addEventListener("click",()=>{
-document.getElementById("navLinks").classList.remove("show");
+const menuToggle = document.getElementById("menuToggle");
+const navLinks = document.getElementById("navLinks");
+
+menuToggle.addEventListener("click", function(){
+
+navLinks.classList.toggle("active");
+
+menuToggle.innerHTML =
+navLinks.classList.contains("active") ? "✕" : "☰";
+
 });
+
+document.querySelectorAll("#navLinks a").forEach(function(link){
+
+link.addEventListener("click",function(){
+
+navLinks.classList.remove("active");
+menuToggle.innerHTML="☰";
+
 });
 
-/* PAYMENT METHOD DETAILS */
-function showPayment(){
-const method=document.getElementById("paymentMethod").value;
-const box=document.getElementById("paymentBox");
-const title=document.getElementById("paymentTitle");
-const instructions=document.getElementById("paymentInstructions");
-const qr=document.getElementById("qrImage");
-const fallback=document.getElementById("qrFallback");
-const details=document.getElementById("accountDetails");
-const paypal=document.getElementById("paypalLink");
+});
 
-box.style.display=method?"block":"none";
-qr.style.display="block";
-fallback.style.display="none";
-paypal.style.display="none";
 
-if(method==="GCash"){
-title.textContent="GCash Payment";
-instructions.textContent="Scan the QR code below or send your payment using the account details.";
-qr.src="./gcash-qr.png";
-details.textContent="Account Name: YOUR GCASH NAME\nGCash Number: YOUR GCASH NUMBER";
-}
+/* PAYMENT METHOD DISPLAY */
 
-else if(method==="MariBank"){
-title.textContent="MariBank Payment";
-instructions.textContent="Scan the QR code below or transfer to your MariBank account.";
-qr.src="./maribank-qr.png";
-details.textContent="Account Name: YOUR MARIBANK NAME\nAccount Number: YOUR MARIBANK NUMBER";
-}
+const paymentMethod = document.getElementById("paymentMethod");
 
-else if(method==="HelloMoney"){
-title.textContent="HelloMoney Payment";
-instructions.textContent="Scan your HelloMoney QR or use the account details.";
-qr.src="./hellomoney-qr.png";
-details.textContent="Account Name: YOUR HELLOMONEY NAME\nAccount Number: YOUR HELLOMONEY NUMBER";
-}
+const paymentBoxes = {
 
-else if(method==="PayPal"){
-title.textContent="PayPal Payment (USD)";
-instructions.textContent="Use the PayPal link below to send your payment in USD.";
-qr.style.display="none";
-fallback.style.display="none";
-details.textContent="PayPal Account: YOUR PAYPAL EMAIL";
-paypal.href="https://www.paypal.com/";
-paypal.style.display="inline-block";
-}
-}
+"GCash":"gcashBox",
 
-/* PAYMENT CALCULATOR */
-function updatePaymentSummary(){
-const price=parseFloat(document.getElementById("projectPrice").value)||0;
-const currency=document.getElementById("currency").value;
-const type=document.getElementById("paymentType").value;
+"MariBank":"mariBankBox",
 
-const symbol=currency==="PHP"?"₱":"$";
-const down=type==="Full Payment"?price:price*.5;
-const balance=price-down;
+"HelloMoney":"helloMoneyBox",
 
-document.getElementById("totalDisplay").textContent=
-symbol+price.toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2});
+"PayPal":"paypalBox"
 
-document.getElementById("downDisplay").textContent=
-symbol+down.toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2});
-
-document.getElementById("balanceDisplay").textContent=
-symbol+balance.toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2});
-}
-
-document.getElementById("projectPrice").addEventListener("input",updatePaymentSummary);
-document.getElementById("currency").addEventListener("change",updatePaymentSummary);
-document.getElementById("paymentType").addEventListener("change",updatePaymentSummary);
-
-/* PROOF OF PAYMENT IMAGE PREVIEW */
-document.getElementById("paymentProof").addEventListener("change",function(){
-const file=this.files[0];
-const preview=document.getElementById("proofPreview");
-preview.innerHTML="";
-
-if(file){
-const reader=new FileReader();
-reader.onload=function(e){
-const img=document.createElement("img");
-img.src=e.target.result;
-img.alt="Payment proof preview";
-preview.appendChild(img);
-
-const text=document.createElement("p");
-text.textContent="Selected file: "+file.name;
-text.style.fontSize="12px";
-text.style.marginTop="8px";
-preview.appendChild(text);
 };
-reader.readAsDataURL(file);
-}
+
+paymentMethod.addEventListener("change",function(){
+
+document.querySelectorAll(".payment-method-box").forEach(function(box){
+
+box.classList.remove("active");
+
 });
+
+const selected = paymentMethod.value;
+
+if(paymentBoxes[selected]){
+
+document
+.getElementById(paymentBoxes[selected])
+.classList.add("active");
+
+}
+
+document.getElementById("summaryMethod").textContent =
+"Payment Method: " + (selected || "Not selected");
+
+});
+
+
+/* PAYMENT SUMMARY */
+
+const packageSelect = document.getElementById("package");
+const currencySelect = document.getElementById("currency");
+const paymentTypeSelect = document.getElementById("paymentType");
+
+packageSelect.addEventListener("change",function(){
+
+document.getElementById("summaryPackage").textContent =
+"Selected Package: " + (packageSelect.value || "Not selected");
+
+});
+
+currencySelect.addEventListener("change",function(){
+
+document.getElementById("summaryCurrency").textContent =
+"Currency: " + currencySelect.value;
+
+});
+
+paymentTypeSelect.addEventListener("change",function(){
+
+document.getElementById("summaryPayment").textContent =
+"Payment Plan: " + (paymentTypeSelect.value || "Not selected");
+
+});
+
+
+/* PAYMENT PROOF PREVIEW */
+
+const proofInput = document.getElementById("paymentProof");
+const proofPreview = document.getElementById("proofPreview");
+const proofImage = document.getElementById("proofImage");
+
+proofInput.addEventListener("change",function(){
+
+const file = proofInput.files[0];
+
+if(!file){
+
+proofPreview.style.display="none";
+proofImage.src="";
+return;
+
+}
+
+if(!file.type.startsWith("image/")){
+
+alert("Please upload an image file.");
+proofInput.value="";
+proofPreview.style.display="none";
+return;
+
+}
+
+const reader = new FileReader();
+
+reader.onload=function(event){
+
+proofImage.src=event.target.result;
+proofPreview.style.display="block";
+
+};
+
+reader.readAsDataURL(file);
+
+});
+
 
 /* BOOKING FORM */
-document.getElementById("bookingForm").addEventListener("submit",function(e){
-e.preventDefault();
 
-const name=document.getElementById("clientName").value;
-const email=document.getElementById("clientEmail").value;
-const phone=document.getElementById("clientPhone").value;
-const brand=document.getElementById("brandName").value;
-const website=document.getElementById("websiteType").value;
-const pack=document.getElementById("packageType").value;
-const price=document.getElementById("projectPrice").value;
-const currency=document.getElementById("currency").value;
-const start=document.getElementById("startDate").value;
-const deadline=document.getElementById("deadline").value;
-const details=document.getElementById("projectDetails").value;
-const payment=document.getElementById("paymentMethod").value;
-const paymentType=document.getElementById("paymentType").value;
-const notes=document.getElementById("paymentNotes").value;
-const proof=document.getElementById("paymentProof").files[0];
+document.getElementById("bookingForm").addEventListener("submit",function(event){
 
-if(!proof){
-alert("Please upload your proof of payment.");
-return;
+event.preventDefault();
+
+const name =
+document.getElementById("clientName").value.trim();
+
+const email =
+document.getElementById("clientEmail").value.trim();
+
+const phone =
+document.getElementById("clientPhone").value.trim();
+
+const business =
+document.getElementById("businessName").value.trim();
+
+const websiteType =
+document.getElementById("websiteType").value;
+
+const selectedPackage =
+document.getElementById("package").value;
+
+const currency =
+document.getElementById("currency").value;
+
+const paymentPlan =
+document.getElementById("paymentType").value;
+
+const paymentMethodValue =
+document.getElementById("paymentMethod").value;
+
+const date =
+document.getElementById("preferredDate").value;
+
+const details =
+document.getElementById("projectDetails").value.trim();
+
+const proof =
+document.getElementById("paymentProof").files[0];
+
+let message =
+
+"JESSA DIGITAL STUDIO - PROJECT INQUIRY\n\n" +
+
+"CLIENT INFORMATION\n" +
+
+"Name: " + name + "\n" +
+
+"Email: " + email + "\n" +
+
+"Contact Number: " + phone + "\n" +
+
+"Business/Brand: " + (business || "Not provided") + "\n\n" +
+
+"PROJECT DETAILS\n" +
+
+"Website Type: " + websiteType + "\n" +
+
+"Package: " + selectedPackage + "\n" +
+
+"Currency: " + currency + "\n" +
+
+"Payment Plan: " + paymentPlan + "\n" +
+
+"Payment Method: " + paymentMethodValue + "\n" +
+
+"Preferred Start Date: " + (date || "Not specified") + "\n\n" +
+
+"Project Description:\n" + details + "\n\n" +
+
+"Proof of Payment: " +
+
+(proof ? proof.name : "Not attached") + "\n\n" +
+
+"Payment Terms:\n" +
+
+"50% downpayment before development.\n" +
+
+"Remaining 50% before receiving the live website link.\n\n" +
+
+"Please review this project inquiry and provide a quotation.";
+
+const subject =
+"Website Project Inquiry - " + name;
+
+const mailtoURL =
+"mailto:jessadaneliz49@gmail.com" +
+
+"?subject=" + encodeURIComponent(subject) +
+
+"&body=" + encodeURIComponent(message);
+
+if(proof){
+
+alert(
+
+"Your inquiry is ready!\n\n" +
+
+"Your selected proof of payment is: " + proof.name + "\n\n" +
+
+"Your email app will open. Please MANUALLY ATTACH " +
+
+"your proof of payment image to the email before sending."
+
+);
+
+}else{
+
+alert(
+
+"Your inquiry is ready!\n\n" +
+
+"Your email app will open so you can review and send your inquiry."
+
+);
+
 }
 
-const amount=Number(price);
-const downpayment=paymentType==="Full Payment"?amount:amount*.5;
-const remaining=amount-downpayment;
+window.location.href=mailtoURL;
 
-const symbol=currency==="PHP"?"₱":"$";
-
-const subject="Website Project Inquiry - "+name;
-
-const body=
-"WEBSITE PROJECT BOOKING INQUIRY\n\n"+
-"CLIENT INFORMATION\n"+
-"Name: "+name+"\n"+
-"Email: "+email+"\n"+
-"Phone: "+phone+"\n"+
-"Brand: "+brand+"\n\n"+
-"PROJECT DETAILS\n"+
-"Website Type: "+website+"\n"+
-"Package: "+pack+"\n"+
-"Project Price: "+symbol+amount+"\n"+
-"Currency: "+currency+"\n"+
-"Preferred Start Date: "+start+"\n"+
-"Target Completion: "+deadline+"\n"+
-"Project Description: "+details+"\n\n"+
-"PAYMENT DETAILS\n"+
-"Payment Method: "+payment+"\n"+
-"Payment Type: "+paymentType+"\n"+
-"Downpayment: "+symbol+downpayment.toFixed(2)+"\n"+
-"Remaining Balance: "+symbol+remaining.toFixed(2)+"\n"+
-"Additional Notes: "+notes+"\n\n"+
-"PAYMENT STATUS: Pending Verification\n\n"+
-"NOTE: I will attach my proof of payment image to this email.";
-
-const mailto="mailto:YOUR-EMAIL-HERE?subject="+
-encodeURIComponent(subject)+"&body="+encodeURIComponent(body);
-
-alert("Your email application will open. Please ATTACH your proof of payment image before sending. Your booking is not confirmed until payment is verified.");
-
-window.location.href=mailto;
 });
 
-/* SCROLL ANIMATION */
-const observer=new IntersectionObserver(entries=>{
-entries.forEach(entry=>{
-if(entry.isIntersecting){
-entry.target.classList.add("visible");
-}
-});
-},{threshold:.12});
 
-document.querySelectorAll(".reveal").forEach(el=>observer.observe(el));
+/* CURRENT YEAR */
 
-/* INITIALIZE */
-updatePaymentSummary();
+document.querySelector(".footer-bottom").innerHTML =
+
+"© " + new Date().getFullYear() +
+
+" Jessa Digital Studio. All rights reserved.";
+
 </script>
 
 </body>
 </html>
 
+  
 
 
+  
   
