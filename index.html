@@ -988,6 +988,9 @@ img {
 
 </section>
 
+<!-- PART 1 ENDS HERE -->
+<!-- DO NOT CLOSE BODY OR HTML YET -->
+
 
 <!-- =================================
      SERVICES SECTION
@@ -1739,6 +1742,9 @@ img {
 }
 
 </style>
+
+<!-- PART 2 ENDS HERE -->
+<!-- CONTINUE WITH PART 3 -->
 
 
 <!-- =================================
@@ -3230,6 +3236,9 @@ document.getElementById("customerOrderForm")
 
 </script>
 
+<!-- PART 3 ENDS HERE -->
+<!-- CONTINUE WITH PART 4 -->
+
 
 <!-- =================================
      PAYMENT SECTION
@@ -4350,6 +4359,9 @@ function submitPaymentForReview() {
 </script>
 
 
+<!-- PART 4 ENDS HERE -->
+<!-- CONTINUE WITH PART 5 -->
+
 
 <!-- ==============================
      PART 5: CUSTOMER REVIEWS
@@ -4949,6 +4961,23 @@ function submitPaymentForReview() {
     line-height: 1.6;
   }
 }
+   
+  .footer-bottom {
+    flex-direction: column;
+    line-height: 1.6;
+  }
+}
+
+/* FIX: KEEP ALL REVEAL CONTENT VISIBLE */
+.reveal,
+.reveal.active {
+  opacity: 1 !important;
+  visibility: visible !important;
+  transform: none !important;
+}
+
+</style>
+
 </style>
 
 
@@ -5098,91 +5127,12 @@ document.addEventListener("DOMContentLoaded", function () {
 });
 </script>
 
+</body>
+</html>
+
+
    
-<script>
-document.addEventListener("DOMContentLoaded", function () {
-
-  // FIX REVEAL ANIMATIONS
-  const revealElements = document.querySelectorAll(".reveal");
-
-  if ("IntersectionObserver" in window) {
-
-    const observer = new IntersectionObserver(function(entries) {
-
-      entries.forEach(function(entry) {
-
-        if (entry.isIntersecting) {
-          entry.target.classList.add("active");
-          observer.unobserve(entry.target);
-        }
-
-      });
-
-    }, {
-      threshold: 0.05,
-      rootMargin: "0px 0px 50px 0px"
-    });
-
-    revealElements.forEach(function(element) {
-      observer.observe(element);
-    });
-
-  } else {
-
-    revealElements.forEach(function(element) {
-      element.classList.add("active");
-    });
-
-  }
-
-  // MOBILE NAVIGATION
-  const menuToggle = document.getElementById("menuToggle");
-  const navLinks = document.getElementById("navLinks");
-
-  if (menuToggle && navLinks) {
-
-    menuToggle.addEventListener("click", function() {
-
-      const isOpen = navLinks.classList.toggle("show");
-
-      menuToggle.setAttribute("aria-expanded", isOpen);
-      menuToggle.textContent = isOpen ? "×" : "☰";
-
-    });
-
-    navLinks.querySelectorAll("a").forEach(function(link) {
-
-      link.addEventListener("click", function() {
-
-        navLinks.classList.remove("show");
-        menuToggle.setAttribute("aria-expanded", "false");
-        menuToggle.textContent = "☰";
-
-      });
-
-    });
-
-  }
-
-});
-</script>
-</body>
-</html>
-
-</body>
-</html>
 
 
-  
-
-
-
-  
-
-
-  
-
-
-
-  
-
+   
+   
