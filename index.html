@@ -2475,39 +2475,60 @@ img {
       </p>
 
 
-      <form id="customerOrderForm">
+      
+<form id="customerOrderForm">
 
-        <div class="order-grid">
+  <div class="order-grid">
 
-          <div class="form-group">
-            <label for="customerName">Full Name *</label>
-            <input
-              type="text"
-              id="customerName"
-              placeholder="Your full name"
-              required
-            >
-          </div>
+    <div class="form-group">
+      <label for="customerName">Full Name *</label>
+      <input
+        type="text"
+        id="customerName"
+        placeholder="Your full name"
+        required
+      >
+    </div>
 
-          <div class="form-group">
-            <label for="customerEmail">Email Address *</label>
-            <input
-              type="email"
-              id="customerEmail"
-              placeholder="your@email.com"
-              required
-            >
-          </div>
+    <div class="form-group">
+      <label for="customerEmail">Email Address *</label>
+      <input
+        type="email"
+        id="customerEmail"
+        placeholder="your@email.com"
+        required
+      >
+    </div>
 
-          <div class="form-group">
-            <label for="customerPhone">Contact Number *</label>
-            <input
-              type="tel"
-              id="customerPhone"
-              placeholder="+63"
-              required
-            >
-          </div>
+    <div class="form-group">
+      <label for="countryCode">Country Code *</label>
+      <select id="countryCode" required>
+        <option value="+63" selected>Philippines (+63)</option>
+        <option value="+1">United States (+1)</option>
+        <option value="+44">United Kingdom (+44)</option>
+        <option value="+61">Australia (+61)</option>
+        <option value="+65">Singapore (+65)</option>
+        <option value="+60">Malaysia (+60)</option>
+        <option value="+971">United Arab Emirates (+971)</option>
+        <option value="+81">Japan (+81)</option>
+        <option value="+82">South Korea (+82)</option>
+        <option value="+91">India (+91)</option>
+        <option value="+64">New Zealand (+64)</option>
+        <option value="+49">Germany (+49)</option>
+        <option value="+33">France (+33)</option>
+      </select>
+    </div>
+
+    <div class="form-group">
+      <label for="customerPhone">Contact Number *</label>
+      <input
+        type="tel"
+        id="customerPhone"
+        placeholder="Enter your phone number"
+        required
+      >
+    </div>
+
 
           <div class="form-group">
             <label for="customerCountry">Country</label>
@@ -3391,8 +3412,9 @@ document.getElementById("customerOrderForm")
 
   const email = document.getElementById("customerEmail").value.trim();
 
-  const phone = document.getElementById("customerPhone").value.trim();
-
+  const phoneNumber = document.getElementById("customerPhone").value.trim();
+const countryCode = document.getElementById("countryCode").value;
+const phone = countryCode + " " + phoneNumber;
   if(!name || !email || !phone) {
 
     alert("Please complete your contact information.");
@@ -3409,8 +3431,7 @@ document.getElementById("customerOrderForm")
 
     phone: phone,
 
-    country: document.getElementById("customerCountry").value,
-
+    country: document.getElementById("countryCode").selectedOptions[0].textContent.split(" (")[0],
     package: selectedPackage,
 
     price: selectedPrice,
