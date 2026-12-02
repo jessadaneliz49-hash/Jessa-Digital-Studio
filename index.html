@@ -4,810 +4,204 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<title>Jessa Digital Studio | Premium Web Design & Digital Solutions</title>
-
-<meta name="description" content="Jessa Digital Studio creates elegant, responsive and customized websites for businesses, entrepreneurs and personal brands.">
-
-<meta name="theme-color" content="#f8f4ed">
-
+<title>Jessa Digital Studio | Web Design & Digital Solutions</title>
+<meta name="description" content="Elegant, responsive websites and creative digital solutions for businesses and personal brands.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700;800&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
 
 <style>
-
-/* =================================
-   JESSA DIGITAL STUDIO
-   PREMIUM DESIGN SYSTEM
-================================= */
-
-:root {
-  --cream: #f8f4ed;
-  --cream-dark: #eee6d9;
-  --beige: #dfd0bd;
-  --gold: #b99a65;
-  --gold-light: #d8c29a;
-  --brown: #513b2d;
-  --brown-dark: #30231d;
-  --text: #47372e;
-  --muted: #88796c;
-  --white: #fffdf9;
-  --border: rgba(110,82,57,.15);
-  --shadow: 0 15px 45px rgba(68,45,29,.09);
-  --radius: 20px;
-}
-
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-}
-
-html {
-  scroll-behavior: smooth;
-  scroll-padding-top: 90px;
-}
-
-body {
-  font-family: 'DM Sans', sans-serif;
-  background: var(--cream);
-  color: var(--text);
-  overflow-x: hidden;
-}
-
-button, input, textarea, select {
-  font-family: inherit;
-}
-
-button, a {
-  -webkit-tap-highlight-color: transparent;
-}
-
-a {
-  color: inherit;
-  text-decoration: none;
-}
-
-img {
-  display: block;
-  max-width: 100%;
-}
-
-.container {
-  width: min(1160px, 90%);
-  margin: auto;
-}
-
-.section {
-  padding: 100px 0;
-}
-
-.section-label {
-  color: var(--gold);
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 3px;
-  text-transform: uppercase;
-  margin-bottom: 14px;
-}
-
-.section-title {
-  font-family: 'Playfair Display', serif;
-  font-size: clamp(32px, 5vw, 49px);
-  font-weight: 500;
-  line-height: 1.2;
-  color: var(--brown-dark);
-}
-
-.section-description {
-  color: var(--muted);
-  font-size: 14px;
-  line-height: 1.9;
-  max-width: 570px;
-  margin-top: 15px;
-}
-
-.gold-text {
-  color: var(--gold);
-}
-
-.btn {
-  display: inline-flex;
-  justify-content: center;
-  align-items: center;
-  gap: 10px;
-  padding: 15px 25px;
-  border-radius: 50px;
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: .5px;
-  border: 1px solid transparent;
-  cursor: pointer;
-  transition: .35s ease;
-}
-
-.btn-primary {
-  background: var(--brown);
-  color: white;
-  box-shadow: 0 8px 20px rgba(81,59,45,.16);
-}
-
-.btn-primary:hover {
-  background: var(--gold);
-  transform: translateY(-4px);
-  box-shadow: 0 12px 25px rgba(185,154,101,.25);
-}
-
-.btn-outline {
-  border-color: var(--gold);
-  color: var(--brown);
-  background: transparent;
-}
-
-.btn-outline:hover {
-  background: var(--gold);
-  color: white;
-  transform: translateY(-4px);
-}
-
-/* =================================
-   ANIMATIONS
-================================= */
-
-@keyframes fadeUp {
-  from {
-    opacity: 0;
-    transform: translateY(35px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-@keyframes fadeIn {
-  from { opacity: 0; }
-  to { opacity: 1; }
-}
-
-@keyframes float {
-  0%,100% { transform: translateY(0); }
-  50% { transform: translateY(-10px); }
-}
-
-@keyframes shimmer {
-  0% { background-position: -200% center; }
-  100% { background-position: 200% center; }
-}
-
-.animate-in {
-  animation: fadeUp .9s ease both;
-}
-
-.delay-1 { animation-delay: .15s; }
-.delay-2 { animation-delay: .3s; }
-.delay-3 { animation-delay: .45s; }
-
-.reveal {
-  opacity: 0;
-  transform: translateY(35px);
-  transition: opacity .8s ease, transform .8s ease;
-}
-
-.reveal.active {
-  opacity: 1;
-  transform: translateY(0);
-}
-
-/* =================================
-   NAVIGATION
-================================= */
-
-.navbar {
-  width: 100%;
-  position: sticky;
-  top: 0;
-  z-index: 1000;
-  background: rgba(248,244,237,.94);
-  backdrop-filter: blur(18px);
-  border-bottom: 1px solid var(--border);
-}
-
-.nav-inner {
-  min-height: 78px;
-  display: flex;
-
-  align-items: center;
-  justify-content: space-between;
-  gap: 20px;
-}
-
-.logo {
-  font-family: 'Playfair Display', serif;
-  color: var(--brown-dark);
-  font-size: 23px;
-  font-weight: 600;
-  white-space: nowrap;
-}
-
-.logo span {
-  color: var(--gold);
-}
-
-.logo small {
-  display: block;
-  font-family: 'DM Sans', sans-serif;
-  font-size: 8px;
-  letter-spacing: 4px;
-  text-transform: uppercase;
-  margin-top: 3px;
-  color: var(--muted);
-}
-
-.nav-links {
-  display: flex;
-  align-items: center;
-  gap: 27px;
-}
-
-.nav-links a {
-  font-size: 11px;
-  font-weight: 600;
-  color: var(--text);
-  transition: .3s;
-  position: relative;
-}
-
-.nav-links a::after {
-  content: "";
-  position: absolute;
-  bottom: -7px;
-  left: 0;
-  width: 0;
-  height: 1px;
-  background: var(--gold);
-  transition: .3s;
-}
-
-.nav-links a:hover {
-  color: var(--gold);
-}
-
-.nav-links a:hover::after {
-  width: 100%;
-}
-
-.nav-cta {
-  padding: 12px 20px;
-  font-size: 10px;
-}
-
-.menu-toggle {
-  display: none;
-  background: none;
-  border: none;
-  color: var(--brown);
-  font-size: 27px;
-  cursor: pointer;
-}
-
-/* =================================
-   HERO
-================================= */
-
-.hero {
-  min-height: 690px;
-  display: flex;
-  align-items: center;
-  position: relative;
-  overflow: hidden;
-  background:
-    radial-gradient(circle at 85% 20%, rgba(216,194,154,.28), transparent 30%),
-    linear-gradient(130deg, #faf7f1 0%, #f1e9dd 100%);
-}
-
-.hero::before {
-  content: "";
-  position: absolute;
-  width: 420px;
-  height: 420px;
-  border: 1px solid rgba(185,154,101,.2);
-  border-radius: 50%;
-  right: -130px;
-  top: 80px;
-}
-
-.hero-card img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center;
-  border-radius: 8px;
-}
-
-.hero::after {
-  content: "";
-  position: absolute;
-  width: 280px;
-  height: 280px;
-  border: 1px solid rgba(185,154,101,.18);
-  border-radius: 50%;
-  right: -65px;
-  top: 150px;
-}
-
-.hero-grid {
-  display: grid;
-  grid-template-columns: 1.15fr .85fr;
-  align-items: center;
-  gap: 65px;
-  position: relative;
-  z-index: 2;
-  padding: 85px 0;
-}
-
-.hero-eyebrow {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  font-size: 10px;
-  font-weight: 700;
-  letter-spacing: 3px;
-  text-transform: uppercase;
-  color: var(--gold);
-  margin-bottom: 25px;
-}
-
-.hero-eyebrow::before {
-  content: "";
-  width: 32px;
-  height: 1px;
-  background: var(--gold);
-}
-
-.hero h1 {
-  font-family: 'Playfair Display', serif;
-  font-size: clamp(43px, 6vw, 72px);
-  font-weight: 500;
-  line-height: 1.12;
-  letter-spacing: -1.5px;
-
-  color: var(--brown-dark);
-}
-
-.hero h1 span {
-  color: var(--gold);
-  font-style: italic;
-}
-
-.hero-description {
-  font-size: 14px;
-  line-height: 1.9;
-  color: var(--muted);
-  max-width: 490px;
-  margin: 25px 0 30px;
-}
-
-.hero-buttons {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 13px;
-}
-
-.hero-note {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  margin-top: 40px;
-  font-size: 10px;
-  color: var(--muted);
-  letter-spacing: 1px;
-}
-
-.hero-note span {
-  color: var(--gold);
-  font-size: 16px;
-}
-
-/* HERO VISUAL */
-
-.hero-visual {
-  position: relative;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  min-height: 460px;
-}
-
-.hero-decoration {
-  position: absolute;
-  width: 350px;
-  height: 390px;
-  border: 1px solid var(--gold-light);
-  border-radius: 180px 180px 15px 15px;
-  transform: rotate(7deg);
-}
-
-.hero-card {
-  width: 320px;
-  height: 320px;
-  background: var(--white);
-  padding: 12px;
-  border-radius: 8px;
-  overflow: hidden;
-  box-shadow: 0 25px 65px rgba(70,49,34,.16);
-  position: relative;
-  z-index: 2;
-  animation: float 5s ease-in-out infinite;
-}
-
-.hero-card img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center;
-  border-radius: 8px;
-}
-
-.hero-floating {
-  position: absolute;
-  z-index: 3;
-  background: rgba(255,253,249,.96);
-  padding: 15px 19px;
-  border: 1px solid var(--border);
-  box-shadow: var(--shadow);
-  border-radius: 12px;
-  font-size: 10px;
-  animation: float 4s ease-in-out infinite;
-}
-
-.hero-floating strong {
-  display: block;
-  font-size: 12px;
-  color: var(--brown);
-  margin-bottom: 4px;
-}
-
-.hero-floating small {
-  color: var(--muted);
-}
-
-.float-top {
-  top: 55px;
-  right: -15px;
-}
-
-.float-bottom {
-  bottom: 45px;
-  left: -25px;
-  animation-delay: 1s;
-}
-
-/* =================================
-   INTRODUCTION STRIP
-================================= */
-
-.intro-strip {
-  background: var(--brown);
-  padding: 22px 0;
-  color: white;
-  overflow: hidden;
-}
-
-.intro-strip-inner {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 35px;
-  flex-wrap: wrap;
-}
-
-.intro-strip span {
-  font-size: 10px;
-  font-weight: 600;
-  letter-spacing: 2px;
-  text-transform: uppercase;
-}
-
-.intro-strip i {
-  color: var(--gold-light);
-  font-style: normal;
-}
-
-/* =================================
-   ABOUT SECTION
-================================= */
-
-.about-grid {
-  display: grid;
-  grid-template-columns: .85fr 1.15fr;
-  gap: 80px;
-
-
-  align-items: center;
-}
-
-.about-photo-wrap {
-  position: relative;
-  padding: 15px;
-}
-
-.about-photo-border {
-  position: absolute;
-  inset: 0;
-  border: 1px solid var(--gold);
-  border-radius: 15px;
-  transform: rotate(-3deg);
-}
-
-.about-photo {
-  position: relative;
-  z-index: 1;
-  height: 440px;
-  width: 100%;
-  object-fit: cover;
-  object-position: center;
-  border-radius: 12px;
-  box-shadow: var(--shadow);
-}
-
-.about-content {
-  position: relative;
-}
-
-.about-content p {
-  font-size: 13px;
-  line-height: 2;
-  color: var(--muted);
-  margin-top: 17px;
-}
-
-.about-highlights {
-  display: grid;
-  grid-template-columns: repeat(2,1fr);
-  gap: 15px;
-  margin-top: 30px;
-}
-
-.highlight-card {
-  padding: 20px;
-  background: var(--white);
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  transition: .35s ease;
-}
-
-.highlight-card:hover {
-  transform: translateY(-6px);
-  box-shadow: var(--shadow);
-  border-color: var(--gold-light);
-}
-
-.highlight-card strong {
-  display: block;
-  font-family: 'Playfair Display', serif;
-  font-size: 20px;
-  color: var(--brown);
-  margin-bottom: 6px;
-}
-
-.highlight-card span {
-  font-size: 10px;
-  color: var(--muted);
-  letter-spacing: .5px;
-}
-
-/* =================================
-   RESPONSIVE DESIGN
-================================= */
-
-@media(max-width:900px) {
-
-  .nav-links {
-    gap: 15px;
-  }
-
-  .nav-links a {
-    font-size: 10px;
-  }
-
-  .hero-grid {
-    gap: 25px;
-  }
-
-  .hero-card {
-    width: 270px;
-    height: 340px;
-  }
-
-  .hero-decoration {
-    width: 300px;
-    height: 350px;
-  }
-
-  .about-grid {
-    gap: 40px;
-  }
-
-}
-
-@media(max-width:700px) {
-
-  .container {
-    width: 90%;
-  }
-
-  .section {
-    padding: 75px 0;
-  }
-
-  .nav-inner {
-    min-height: 68px;
-  }
-
-  .logo {
-    font-size: 20px;
-  }
-
-  .menu-toggle {
-    display: block;
-  }
-
-  .nav-cta {
-    display: none;
-  }
-
-  .nav-links {
-    display: none;
-    position: absolute;
-    top: 68px;
-    left: 0;
-    width: 100%;
-    background: var(--cream);
-    padding: 20px 5%;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 22px;
-    border-bottom: 1px solid var(--border);
-    box-shadow: var(--shadow);
-  }
-
-  .nav-links.show {
-    display: flex;
-
-    animation: fadeIn .3s ease;
-  }
-
-  .nav-links a {
-    font-size: 12px;
-  }
-
-  .hero {
-    min-height: auto;
-  }
-
-  .hero-grid {
-    grid-template-columns: 1fr;
-    padding: 75px 0 55px;
-    gap: 50px;
-  }
-
-  .hero h1 {
-    font-size: clamp(43px, 12vw, 59px);
-  }
-
-  .hero-description {
-    font-size: 13px;
-  }
-
-  .hero-visual {
-    min-height: 390px;
-  }
-
-  .hero-card {
-    width: 270px;
-    height: 340px;
-  }
-
-  .hero-decoration {
-    width: 290px;
-    height: 350px;
-  }
-
-  .float-top {
-    right: 0;
-  }
-
-  .float-bottom {
-    left: 0;
-  }
-
-  .intro-strip-inner {
-    gap: 15px;
-  }
-
-  .intro-strip span {
-    font-size: 8px;
-  }
-
-  .about-grid {
-    grid-template-columns: 1fr;
-    gap: 40px;
-  }
-
-  .about-photo {
-    height: 390px;
-  }
-
-  .about-content p {
-    font-size: 12px;
-  }
-
-}
-
-@media(max-width:380px) {
-
-  .hero h1 {
-    font-size: 40px;
-  }
-
-  .hero-card {
-    width: 235px;
-    height: 310px;
-  }
-
-  .hero-decoration {
-    width: 250px;
-    height: 320px;
-  }
-
-  .about-highlights {
-      grid-template-columns: 1fr;
-  }
-
-}
-/* SKILLS LOGO DESIGN */
-
-.skill-logo {
-  display: block;
-  width: 55px;
-  height: 55px;
-  object-fit: contain;
-  margin: 0 auto 16px;
-}
-
-.skill-card {
-  min-height: 170px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
-  padding: 25px 15px;
-}
-
-.skill-card h3 {
-  margin-bottom: 8px;
-}
-
-.skill-card span {
-  display: block;
-  text-align: center;
-}
-
-.skills-grid {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 20px;
-}
-
-@media (max-width: 700px) {
-  .skills-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 14px;
-  }
+:root{
+--cream:#f8f4ed;--white:#fffdf9;--brown:#49382e;--dark:#30241e;
+--gold:#b99a65;--muted:#82766d;--border:#e8dfd3;
+--shadow:0 15px 40px rgba(65,45,30,.08)
+}
+*{margin:0;padding:0;box-sizing:border-box;scroll-behavior:smooth}
+body{font-family:"DM Sans",sans-serif;background:var(--cream);color:var(--brown);line-height:1.7}
+a{text-decoration:none;color:inherit}
+button,input,textarea,select{font:inherit}
+.container{width:min(1120px,90%);margin:auto}
+.section{padding:85px 0}
+.section-label{color:var(--gold);text-transform:uppercase;letter-spacing:3px;font-size:11px;font-weight:700;margin-bottom:13px}
+.section-title{font-family:"Playfair Display",serif;font-size:clamp(32px,5vw,48px);line-height:1.2;color:var(--dark);margin-bottom:18px}
+.gold-text{color:var(--gold)}
+.section-description{color:var(--muted);max-width:650px}
+.btn{display:inline-flex;align-items:center;justify-content:center;padding:13px 23px;border:1px solid var(--gold);border-radius:4px;font-size:13px;font-weight:700;cursor:pointer;transition:.3s}
+.btn-primary{background:var(--brown);color:white}
+.btn-primary:hover{background:var(--gold);transform:translateY(-3px)}
+.btn-outline{color:var(--brown)}
+.btn-outline:hover{background:var(--brown);color:white}
+
+/* NAVIGATION */
+.navbar{position:sticky;top:0;z-index:1000;background:rgba(248,244,237,.97);backdrop-filter:blur(15px);border-bottom:1px solid var(--border)}
+.nav-inner{min-height:75px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.logo{font-family:"Playfair Display",serif;font-size:23px;font-weight:700}
+.logo span{color:var(--gold)}
+.nav-links{display:flex;align-items:center;gap:20px;list-style:none}
+.nav-links a{font-size:12px;font-weight:600}
+.nav-links a:hover{color:var(--gold)}
+.menu-toggle{display:none;border:0;background:none;font-size:28px;color:var(--brown);cursor:pointer}
+
+/* HERO */
+.hero{min-height:640px;display:flex;align-items:center;background:radial-gradient(circle at 85% 20%,rgba(185,154,101,.18),transparent 30%),linear-gradient(135deg,#f8f4ed,#f0e7da)}
+.hero-grid{display:grid;grid-template-columns:1.1fr .9fr;align-items:center;gap:50px;padding:70px 0}
+.hero-tag{display:inline-block;color:var(--gold);font-size:11px;font-weight:700;letter-spacing:3px;margin-bottom:20px}
+.hero h1{font-family:"Playfair Display",serif;font-size:clamp(43px,6vw,70px);line-height:1.12;color:var(--dark);margin-bottom:22px}
+.hero p{color:var(--muted);max-width:510px;font-size:14px;margin-bottom:28px}
+.hero-buttons{display:flex;flex-wrap:wrap;gap:12px}
+.hero-visual{min-height:390px;display:grid;place-items:center}
+.hero-card{width:310px;height:370px;background:linear-gradient(145deg,#d9c4a5,#a98b6a);border:10px solid rgba(255,255,255,.55);box-shadow:var(--shadow);display:grid;place-items:center;text-align:center;padding:30px;position:relative}
+.hero-card:before{content:"";position:absolute;inset:12px;border:1px solid rgba(255,255,255,.65)}
+.hero-card-content{position:relative;color:white}
+.hero-card-content span{display:block;font-size:11px;letter-spacing:4px;margin-bottom:15px}
+.hero-card-content h2{font-family:"Playfair Display",serif;font-size:42px;line-height:1.1}
+.hero-card-content p{color:white;margin:15px auto 0;font-size:12px}
+
+/* ABOUT */
+.about-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:60px;align-items:center}
+.profile-frame{min-height:420px;background:linear-gradient(145deg,#e9d8c2,#c7aa86);padding:12px;box-shadow:var(--shadow)}
+.profile-frame img{width:100%;height:396px;object-fit:cover;object-position:center}
+.about-content p{color:var(--muted);font-size:14px;margin-bottom:15px}
+.about-highlights{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin:24px 0}
+.highlight{background:var(--white);padding:16px;border-left:3px solid var(--gold)}
+.highlight strong{display:block;font-family:"Playfair Display",serif;color:var(--dark)}
+.highlight span{font-size:11px;color:var(--muted)}
+
+/* SERVICES */
+.services-section,.projects-section{background:var(--white)}
+.services-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:38px}
+.service-card{background:var(--cream);padding:27px 22px;border:1px solid var(--border);transition:.3s}
+.service-card:hover{transform:translateY(-6px);box-shadow:var(--shadow);border-color:var(--gold)}
+.service-icon{width:52px;height:52px;display:grid;place-items:center;background:#eee2d0;font-size:24px;border-radius:50%;margin-bottom:17px}
+.service-card h3{font-family:"Playfair Display",serif;font-size:20px;margin-bottom:9px}
+.service-card p{color:var(--muted);font-size:13px}
+
+/* SKILLS */
+.skills-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:38px}
+.skill-card{background:var(--white);border:1px solid var(--border);padding:23px 14px;text-align:center;transition:.3s}
+.skill-card:hover{transform:translateY(-5px);border-color:var(--gold)}
+.skill-symbol{font-size:32px;color:var(--gold);margin-bottom:8px}
+.skill-card h3{font-size:14px;color:var(--dark)}
+.skill-card p{font-size:11px;color:var(--muted)}
+
+/* PROJECTS */
+.projects-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:38px}
+.project-card{background:var(--cream);border:1px solid var(--border);overflow:hidden;transition:.3s}
+.project-card:hover{transform:translateY(-6px);box-shadow:var(--shadow)}
+.project-preview{height:190px;display:grid;place-items:center;text-align:center;padding:20px;color:white;position:relative}
+.project-preview:before{content:"";position:absolute;width:150px;height:150px;border:1px solid rgba(255,255,255,.4);border-radius:50%}
+.project-preview h3{position:relative;font-family:"Playfair Display",serif;font-size:28px}
+.aurelle{background:linear-gradient(135deg,#49382e,#a17d5d)}
+.maison{background:linear-gradient(135deg,#6d5144,#c4a17e)}
+.mille{background:linear-gradient(135deg,#526b52,#a4b18b)}
+.lumiere{background:linear-gradient(135deg,#9b7b75,#d9b9ae)}
+.project-info{padding:20px}
+.project-info h3{font-family:"Playfair Display",serif;font-size:20px;margin-bottom:8px}
+.project-info p{color:var(--muted);font-size:12px;min-height:65px;margin-bottom:14px}
+.project-link{color:var(--gold);font-size:12px;font-weight:700}
+
+/* PACKAGES */
+.packages-section{background:#f1e9de}
+.packages-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:38px;align-items:stretch}
+.package-card{background:var(--white);border:1px solid var(--border);padding:27px 22px;display:flex;flex-direction:column}
+.package-card.featured{border:2px solid var(--gold);box-shadow:var(--shadow)}
+.package-label{font-size:10px;letter-spacing:2px;color:var(--gold);font-weight:700}
+.package-card h3{font-family:"Playfair Display",serif;font-size:27px;margin:12px 0}
+.package-price{font-size:23px;font-weight:700;color:var(--dark);margin-bottom:12px}
+.package-card ul{list-style:none;margin:15px 0 23px;flex:1}
+.package-card li{font-size:12px;color:var(--muted);padding:8px 0;border-bottom:1px solid var(--border)}
+.package-card li:before{content:"✓ ";color:var(--gold);font-weight:bold}
+.package-card .btn{width:100%}
+
+/* PROCESS */
+.process-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:17px;margin-top:38px}
+.process-card{padding:22px;background:var(--white);border:1px solid var(--border)}
+.process-number{font-family:"Playfair Display",serif;font-size:35px;color:var(--gold)}
+.process-card h3{font-size:15px;margin:9px 0}
+.process-card p{font-size:12px;color:var(--muted)}
+
+/* ORDER FORM */
+.order-section{background:var(--white)}
+.order-layout{display:grid;grid-template-columns:1fr .8fr;gap:30px;margin-top:38px;align-items:start}
+.order-form{background:var(--cream);border:1px solid var(--border);padding:28px}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:15px}
+.form-group{margin-bottom:16px}
+.form-group label{display:block;font-size:12px;font-weight:700;margin-bottom:7px}
+.form-group input,.form-group select,.form-group textarea{width:100%;padding:12px;border:1px solid var(--border);background:var(--white);border-radius:3px;outline:none;color:var(--brown);font-size:13px}
+.form-group input:focus,.form-group select:focus,.form-group textarea:focus{border-color:var(--gold)}
+.form-group textarea{min-height:100px;resize:vertical}
+.order-form button{width:100%}
+.order-note{font-size:11px;color:var(--muted);margin-top:12px}
+.order-side{background:#f1e9de;padding:28px}
+.order-side h3{font-family:"Playfair Display",serif;font-size:24px;margin-bottom:13px}
+.order-side p{font-size:13px;color:var(--muted);margin-bottom:13px}
+
+/* PAYMENT */
+.payment-section{background:var(--cream)}
+.payment-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:17px;margin-top:35px}
+.payment-card{background:var(--white);border:1px solid var(--border);padding:17px;text-align:center}
+.payment-card h3{font-size:14px;margin-bottom:12px}
+.payment-card img{width:100%;max-width:190px;height:190px;object-fit:contain;margin:auto;background:white}
+.payment-card p{font-size:11px;color:var(--muted);margin-top:10px}
+.payment-terms{margin-top:28px;background:var(--white);padding:23px;border-left:3px solid var(--gold)}
+.payment-terms p{font-size:13px;color:var(--muted);margin:5px 0}
+
+/* CONTACT */
+.contact-section{background:#eee4d7}
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:35px;align-items:center}
+.contact-details{margin-top:22px}
+.contact-item{padding:12px 0;border-bottom:1px solid rgba(73,56,46,.15);font-size:13px}
+.contact-item strong{display:block;color:var(--dark)}
+.contact-item a{color:var(--gold);overflow-wrap:anywhere}
+.contact-card{background:var(--white);padding:30px;box-shadow:var(--shadow)}
+.contact-card h3{font-family:"Playfair Display",serif;font-size:26px;margin-bottom:12px}
+.contact-card p{color:var(--muted);font-size:13px;margin-bottom:20px}
+
+/* FOOTER */
+.footer{background:var(--dark);color:#f8f4ed;padding:35px 0}
+.footer-inner{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.footer .logo{color:white}
+.footer p{font-size:11px;color:#d1c5b8}
+.footer-links{display:flex;gap:16px;flex-wrap:wrap}
+.footer-links a{font-size:11px;color:#e3d7c8}
+.footer-links a:hover{color:var(--gold)}
+
+/* RESPONSIVE */
+@media(max-width:900px){
+.nav-links{gap:12px}
+.nav-links a{font-size:11px}
+.hero-grid{gap:25px}
+.services-grid,.projects-grid,.packages-grid{grid-template-columns:repeat(2,1fr)}
+.process-grid{grid-template-columns:repeat(2,1fr)}
+.payment-grid{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:700px){
+.section{padding:65px 0}
+.menu-toggle{display:block}
+.nav-links{display:none;position:absolute;top:75px;left:0;width:100%;background:var(--cream);padding:20px 5%;flex-direction:column;align-items:flex-start;border-bottom:1px solid var(--border)}
+.nav-links.active{display:flex}
+.nav-links a{font-size:13px}
+.hero{min-height:auto}
+.hero-grid{grid-template-columns:1fr;padding:65px 0;gap:35px}
+.hero-visual{min-height:320px}
+.hero-card{width:260px;height:310px}
+.hero-card-content h2{font-size:35px}
+.about-grid{grid-template-columns:1fr;gap:30px}
+.profile-frame{max-width:400px;margin:auto;width:100%;min-height:350px}
+.profile-frame img{height:326px}
+.services-grid,.projects-grid,.packages-grid{grid-template-columns:1fr}
+.skills-grid{grid-template-columns:repeat(2,1fr)}
+.process-grid{grid-template-columns:repeat(2,1fr)}
+.order-layout{grid-template-columns:1fr}
+.contact-grid{grid-template-columns:1fr}
+.footer-inner{flex-direction:column;text-align:center}
+}
+@media(max-width:430px){
+.form-grid{grid-template-columns:1fr}
+.payment-grid{grid-template-columns:1fr 1fr;gap:10px}
+.payment-card{padding:10px}
+.payment-card img{height:140px}
+.about-highlights{grid-template-columns:1fr 1fr}
+.process-grid{grid-template-columns:1fr 1fr}
 }
 </style>
 </head>
@@ -815,2715 +209,456 @@ img {
 <body>
 
 <!-- NAVIGATION -->
-
-<nav class="navbar">
+<header class="navbar">
   <div class="container nav-inner">
-
-    <a href="#home" class="logo">
-      Jessa <span>Digital Studio</span>
-      <small>WEB DESIGN & DIGITAL SOLUTIONS</small>
-    </a>
-
-    <button
-      class="menu-toggle"
-      id="menuToggle"
-
-      aria-label="Toggle navigation"
-      aria-expanded="false">
-      ☰
-    </button>
-
-    <div class="nav-links" id="navLinks">
-      <a href="#home">Home</a>
-      <a href="#about">About</a>
-      <a href="#services">Services</a>
-      <a href="#projects">Projects</a>
-      <a href="#packages">Packages</a>
-      <a href="#reviews">Reviews</a>
-      <a href="#contact">Contact</a>
-    </div>
-
-    <a href="#packages" class="btn btn-primary nav-cta">
-      Start Your Project ↗
-    </a>
-
+    <a href="#home" class="logo">Jessa <span>Digital Studio.</span></a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Open navigation">☰</button>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#home">Home</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#packages">Packages</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
   </div>
-</nav>
-
-   
-<!-- =================================
-     HERO SECTION
-================================= -->
-
-<header class="hero" id="home">
-
-  <div class="container hero-grid">
-
-    <div class="hero-content">
-
-      <div class="hero-eyebrow animate-in">
-        Web Design · Digital Solutions
-      </div>
-
-      <h1 class="animate-in delay-1">
-        Creating Digital
-        <span>Experiences</span>
-        with Purpose.
-      </h1>
-
-      <p class="hero-description animate-in delay-2">
-        Beautifully designed websites, thoughtful digital branding,
-        and creative solutions that help businesses and personal
-        brands establish a remarkable online presence.
-      </p>
-
-      <div class="hero-buttons animate-in delay-3">
-
-        <a href="#projects" class="btn btn-primary">
-          Explore My Work ↗
-        </a>
-
-        <a href="#packages" class="btn btn-outline">
-          View Packages
-        </a>
-
-      </div>
-
-      <div class="hero-note animate-in delay-3">
-        <span>✦</span>
-        Thoughtful Design. Meaningful Digital Experiences.
-      </div>
-
-    </div>
-
-
-    <div class="hero-visual">
-
-      <div class="hero-decoration"></div>
-
-      <div class="hero-card">
-
-        <img
-  src="jessa-profile.png"
-  alt="Jessa Digital Studio Web Developer"
-  onerror="this.style.display='none'; this.parentElement.style.background='linear-gradient(145deg,#e8dac8,#b99a65)'"
->
-
-      </div>
-
-      <div class="hero-floating float-top">
-        <strong>Creative Design</strong>
-        <small>Made with purpose</small>
-      </div>
-
-      <div class="hero-floating float-bottom">
-        <strong>Digital Solutions</strong>
-        <small>Designed for your growth</small>
-      </div>
-
-    </div>
-
-  </div>
-
 </header>
 
+<main>
 
-<!-- =================================
-     INTRODUCTION STRIP
-================================= -->
-
-<div class="intro-strip">
-
-  <div class="container intro-strip-inner">
-
-    <span>✦ Website Design</span>
-    <i>✧</i>
-    <span>Responsive Layout</span>
-    <i>✧</i>
-    <span>Digital Branding</span>
-    <i>✧</i>
-    <span>Creative Solutions</span>
-
-  </div>
-
-</div>
-
-
-<!-- =================================
-     ABOUT SECTION
-================================= -->
-
-<section class="section" id="about">
-
-  <div class="container about-grid">
-
-    <div class="about-photo-wrap reveal">
-
-      <div class="about-photo-border"></div>
-
-      <img
-  src="jessa-profile.png"
-  alt="About Jessa"
-  class="about-photo"
-  onerror="this.style.background='#dfd0bd'; this.style.minHeight='300px'"
->
-    </div>
-
-
-    <div class="about-content reveal">
-
-      <div class="section-label">
-        Get to know me
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="container hero-grid">
+    <div>
+      <span class="hero-tag">WEB DESIGN · DIGITAL SOLUTIONS</span>
+      <h1>Creating Digital Experiences with <span class="gold-text">Purpose.</span></h1>
+      <p>Beautiful, functional and responsive websites designed to help businesses, entrepreneurs and personal brands build a strong online presence.</p>
+      <div class="hero-buttons">
+        <a href="#projects" class="btn btn-primary">Explore My Work</a>
+        <a href="#order" class="btn btn-outline">Start a Project</a>
       </div>
-
-      <h2 class="section-title">
-        Turning Ideas Into
-
-        <span class="gold-text">Beautiful Websites.</span>
-      </h2>
-
-      <p>
-        Hello! I'm Jessa Dañeliz, a Junior Web Developer and
-        Social Media Manager passionate about creating beautiful,
-        functional, and user-friendly digital experiences.
-      </p>
-
-      <p>
-        Through Jessa Digital Studio, I aim to help small businesses,
-        entrepreneurs, and personal brands build their online presence
-        through thoughtfully designed websites and creative digital
-        solutions.
-      </p>
-
-      <p>
-        From personal portfolio websites to business websites,
-        every project is approached with attention to detail,
-        creativity, and a focus on delivering a meaningful
-        experience for visitors.
-      </p>
-
-      <div class="about-highlights">
-
-        <div class="highlight-card">
-          <strong>Creative</strong>
-          <span>DESIGN APPROACH</span>
-        </div>
-
-        <div class="highlight-card">
-          <strong>Responsive</strong>
-          <span>ALL DEVICES</span>
-        </div>
-
-        <div class="highlight-card">
-          <strong>Functional</strong>
-          <span>USER EXPERIENCE</span>
-        </div>
-
-        <div class="highlight-card">
-          <strong>Customized</strong>
-          <span>CLIENT REQUIREMENTS</span>
-        </div>
-
-      </div>
-
     </div>
-
+    <div class="hero-visual">
+      <div class="hero-card">
+        <div class="hero-card-content">
+          <span>JESSA DIGITAL STUDIO</span>
+          <h2>Design.<br>Build.<br>Grow.</h2>
+          <p>Thoughtful websites for modern brands.</p>
+        </div>
+      </div>
+    </div>
   </div>
-
 </section>
 
-<!-- =================================
-     SERVICES SECTION
-================================= -->
-
-<section class="section" id="services">
-  <div class="container">
-
-    <div class="reveal">
-      <div class="section-label">What I offer</div>
-      <h2 class="section-title">
-        Creative Services for
-        <span class="gold-text">Your Digital Growth.</span>
-      </h2>
-      <p class="section-description">
-        Thoughtfully crafted digital solutions designed to help
-        businesses, entrepreneurs, and personal brands stand out.
-      </p>
+<!-- ABOUT -->
+<section class="section" id="about">
+  <div class="container about-grid">
+    <div class="profile-frame">
+      <img src="jessa-profile.png" alt="Jessa Dañeliz profile photo" onerror="this.style.display='none'">
     </div>
+    <div class="about-content">
+      <div class="section-label">Get to know me</div>
+      <h2 class="section-title">A Creative Mind Behind <span class="gold-text">Digital Experiences.</span></h2>
+      <p>Hello! I'm Jessa Dañeliz, a Junior Web Developer and Social Media Manager with a passion for creating meaningful digital experiences.</p>
+      <p>I create responsive website demos and digital content using modern web technologies and creative tools. I enjoy turning ideas into clean, functional and visually appealing designs.</p>
+      <p>My goal is to help businesses and individuals present their brands professionally through thoughtful design, practical website features and engaging content.</p>
+      <div class="about-highlights">
+        <div class="highlight"><strong>Web Development</strong><span>Responsive website projects</span></div>
+        <div class="highlight"><strong>Digital Creativity</strong><span>Design and social content</span></div>
+      </div>
+      <a href="#contact" class="btn btn-primary">Let's Work Together</a>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="section services-section" id="services">
+  <div class="container">
+    <div class="section-label">What I offer</div>
+    <h2 class="section-title">Creative Services for <span class="gold-text">Your Digital Growth.</span></h2>
+    <p class="section-description">Practical digital services that help your business look professional and connect with your audience.</p>
 
     <div class="services-grid">
-
-      <div class="service-card reveal">
-        <img class="service-image"
-          src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=900&q=85"
-          alt="Website design and development" loading="lazy">
+      <article class="service-card">
+        <div class="service-icon">⌘</div>
         <h3>Website Design & Development</h3>
-        <p>Beautiful, responsive, and user-friendly websites designed to showcase your brand and services.</p>
-        <span class="service-number">01 / WEB DESIGN</span>
-      </div>
-
-      <div class="service-card reveal">
-        <img class="service-image"
-          src="https://images.unsplash.com/photo-1467232004584-a241de8bcf5d?auto=format&fit=crop&w=900&q=85"
-          alt="Personal portfolio website" loading="lazy">
+        <p>Responsive, elegant and user-friendly websites designed around your brand and business goals.</p>
+      </article>
+      <article class="service-card">
+        <div class="service-icon">▣</div>
         <h3>Personal Portfolio Websites</h3>
-        <p>Professional online portfolios for freelancers, professionals, creatives, and job seekers.</p>
-        <span class="service-number">02 / PORTFOLIO</span>
-      </div>
-
-      <div class="service-card reveal">
-        <img class="service-image"
-          src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=900&q=85"
-          alt="Business website workspace" loading="lazy">
-        <h3>Business Websites</h3>
-        <p>Online business platforms for cafés, restaurants, salons, and other small businesses.</p>
-        <span class="service-number">03 / BUSINESS</span>
-      </div>
-
-      <div class="service-card reveal">
-        <img class="service-image"
-          src="https://images.unsplash.com/photo-1611262588024-d12430b98920?auto=format&fit=crop&w=900&q=85"
-          alt="Social media content management" loading="lazy">
+        <p>Professional personal websites to showcase your skills, experience, projects and services.</p>
+      </article>
+      <article class="service-card">
+        <div class="service-icon">◎</div>
         <h3>Social Media Management</h3>
-        <p>Creative content planning, social media graphics, and digital branding to strengthen your online presence.</p>
-        <span class="service-number">04 / SOCIAL MEDIA</span>
-      </div>
-
-      <div class="service-card reveal">
-        <img class="service-image"
-          src="https://images.unsplash.com/photo-1574717024653-61fd2cf4d44d?auto=format&fit=crop&w=900&q=85"
-          alt="Video editing workspace" loading="lazy">
-        <h3>Video Editing</h3>
-        <p>Engaging short-form videos and promotional content for TikTok, Instagram Reels, and other platforms.</p>
-        <span class="service-number">05 / VIDEO CONTENT</span>
-      </div>
-
-      <div class="service-card reveal">
-        <img class="service-image"
-          src="https://images.unsplash.com/photo-1558655146-d09347e92766?auto=format&fit=crop&w=900&q=85"
-          alt="Creative digital solutions" loading="lazy">
-        <h3>Customized Digital Solutions</h3>
-        <p>Tailored website features, additional integrations, and personalized digital experiences based on your needs.</p>
-        <span class="service-number">06 / CUSTOM SOLUTIONS</span>
-      </div>
-
+        <p>Creative content planning, captions, post designs and social media support for your brand.</p>
+      </article>
+      <article class="service-card">
+        <div class="service-icon">✧</div>
+        <h3>Canva Graphic Design</h3>
+        <p>Promotional graphics, social media posts, stories and branded visual materials.</p>
+      </article>
+      <article class="service-card">
+        <div class="service-icon">▶</div>
+        <h3>Short-form Video Editing</h3>
+        <p>Engaging short videos for TikTok, Instagram Reels and other social media platforms.</p>
+      </article>
+      <article class="service-card">
+        <div class="service-icon">⚙</div>
+        <h3>Website Updates & Customization</h3>
+        <p>Content updates, layout improvements, styling adjustments and additional website features.</p>
+      </article>
     </div>
   </div>
 </section>
 
-<!-- =================================
-     SKILLS SECTION
-================================= -->
-
-<section class="section skills-section" id="skills">
+<!-- SKILLS -->
+<section class="section" id="skills">
   <div class="container">
-
-    <div class="skills-heading reveal">
-      <div class="section-label">My capabilities</div>
-      <h2 class="section-title">
-        Skills & <span class="gold-text">Creative Tools.</span>
-      </h2>
-      <p class="section-description">
-        A combination of technical skills and creative tools
-        used to build engaging digital experiences.
-      </p>
-    </div>
+    <div class="section-label">My capabilities</div>
+    <h2 class="section-title">Tools & <span class="gold-text">Technical Skills.</span></h2>
+    <p class="section-description">Technologies and creative tools I use to build websites and produce digital content.</p>
 
     <div class="skills-grid">
-
-      <div class="skill-card reveal">
-        <img class="skill-logo" src="https://cdn.simpleicons.org/html5/E34F26" alt="HTML5 logo" loading="lazy">
-        <h3>HTML5</h3>
-        <span>Website Structure</span>
-      </div>
-
-      <div class="skill-card reveal">
-        <img class="skill-logo" src="https://cdn.simpleicons.org/css/1572B6" alt="CSS3 logo" loading="lazy">
-        <h3>CSS3</h3>
-        <span>Styling & Layout</span>
-      </div>
-
-      <div class="skill-card reveal">
-        <img class="skill-logo" src="https://cdn.simpleicons.org/javascript/F7DF1E" alt="JavaScript logo" loading="lazy">
-        <h3>JavaScript</h3>
-        <span>Website Interactivity</span>
-      </div>
-
-      <div class="skill-card reveal">
-        <img class="skill-logo" src="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6/svgs/solid/mobile-screen-button.svg" alt="Responsive design icon" loading="lazy">
-        <h3>Responsive Design</h3>
-        <span>Mobile-Friendly Layouts</span>
-      </div>
-
-      <div class="skill-card reveal">
-        <img class="skill-logo" src="https://cdn.simpleicons.org/supabase/3FCF8E" alt="Supabase logo" loading="lazy">
-        <h3>Supabase</h3>
-        <span>Database Integration</span>
-      </div>
-
-      <div class="skill-card reveal">
-        <img class="skill-logo" src="https://cdn.simpleicons.org/canva/00C4CC" alt="Canva logo" loading="lazy">
-        <h3>Canva</h3>
-        <span>Graphic Design</span>
-      </div>
-
-      <div class="skill-card reveal">
-        <img class="skill-logo" src="https://cdn.simpleicons.org/capcut/000000" alt="CapCut logo" loading="lazy">
-        <h3>CapCut</h3>
-        <span>Video Editing</span>
-      </div>
-
-      <div class="skill-card reveal">
-        <img class="skill-logo" src="https://cdn.simpleicons.org/instagram/E4405F" alt="Social media icon" loading="lazy">
-        <h3>Social Media</h3>
-        <span>Content Creation</span>
-      </div>
-
+      <div class="skill-card"><div class="skill-symbol">5</div><h3>HTML5</h3><p>Website structure</p></div>
+      <div class="skill-card"><div class="skill-symbol">3</div><h3>CSS3</h3><p>Styling and layouts</p></div>
+      <div class="skill-card"><div class="skill-symbol">JS</div><h3>JavaScript</h3><p>Interactive features</p></div>
+      <div class="skill-card"><div class="skill-symbol">▣</div><h3>Responsive Design</h3><p>Mobile-friendly layouts</p></div>
+      <div class="skill-card"><div class="skill-symbol">◆</div><h3>Supabase</h3><p>Database integration</p></div>
+      <div class="skill-card"><div class="skill-symbol">✿</div><h3>Canva</h3><p>Graphic design</p></div>
+      <div class="skill-card"><div class="skill-symbol">▶</div><h3>Motion Graphics</h3><p>Short video content</p></div>
+      <div class="skill-card"><div class="skill-symbol">◎</div><h3>Social Media Content</h3><p>Digital content creation</p></div>
+      <div class="skill-card"><div class="skill-symbol">⌘</div><h3>GitHub</h3><p>Code and deployment</p></div>
     </div>
   </div>
 </section>
 
-<!-- =================================
-     PROJECTS SECTION
-================================= -->
-
+<!-- PROJECTS -->
 <section class="section projects-section" id="projects">
   <div class="container">
-
-    <div class="reveal">
-      <div class="section-label">Selected projects</div>
-
-      <h2 class="section-title">
-        Designed with Purpose.
-        <span class="gold-text">Created with Passion.</span>
-      </h2>
-
-      <p class="section-description">
-        Explore website demonstrations showcasing different
-        styles, layouts, and digital experiences for businesses.
-      </p>
-    </div>
+    <div class="section-label">Selected work</div>
+    <h2 class="section-title">Website <span class="gold-text">Projects & Demos.</span></h2>
+    <p class="section-description">A selection of website concepts and demos created to explore responsive design, branding and useful website features.</p>
 
     <div class="projects-grid">
-
-      <!-- PROJECT 1: AURELLE -->
-
-      <article class="project-card reveal">
-        <div class="project-image">
-          <img
-  src="https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?auto=format&fit=crop&w=1000&q=85"
-  alt="Aurelle Coffee House website preview"
-  loading="lazy"
->
-          <span class="project-category">COFFEE SHOP</span>
-        </div>
-
+      <article class="project-card">
+        <div class="project-preview aurelle"><h3>Aurelle<br>Coffee House</h3></div>
         <div class="project-info">
-          <div class="project-top">
-            <span>01 / WEBSITE DEMO</span>
-            <span>✦</span>
-          </div>
-
           <h3>Aurelle Coffee House</h3>
-
-          <p>
-            An elegant café ordering website featuring product
-            categories, shopping cart, online orders, and an
-            administrative order dashboard.
-          </p>
-
-          <div class="project-tags">
-            <span>HTML</span>
-            <span>CSS</span>
-            <span>JavaScript</span>
-            <span>Supabase</span>
-          </div>
-
-          <a
-            href="https://aurelle-coffee-house.netlify.app/"
-            target="_blank"
-            rel="noopener"
-            class="project-link"
-          >
-            View Live Website ↗
-          </a>
+          <p>A café ordering website concept with product categories, shopping cart, order form and Supabase integration.</p>
+          <a class="project-link" href="https://aurelle-coffee-house.netlify.app/" target="_blank" rel="noopener">View Live Demo ↗</a>
         </div>
       </article>
 
-
-      <!-- PROJECT 2: MAISON CAFE -->
-
-      <article class="project-card reveal">
-        <div class="project-image">
-          <img
-  src="https://images.unsplash.com/photo-1559925393-8be0ec4767c8?auto=format&fit=crop&w=1000&q=85"
-  alt="Maison Café website preview"
-  loading="lazy"
->
-          <span class="project-category">PREMIUM CAFÉ</span>
-        </div>
-
+      <article class="project-card">
+        <div class="project-preview maison"><h3>Maison<br>Café</h3></div>
         <div class="project-info">
-          <div class="project-top">
-            <span>02 / WEBSITE DEMO</span>
-            <span>✦</span>
-          </div>
-
           <h3>Maison Café</h3>
-
-          <p>
-            A premium café website concept with an elegant
-            presentation, product showcase, shopping cart,
-            and online ordering experience.
-          </p>
-
-          <div class="project-tags">
-            <span>HTML</span>
-            <span>CSS</span>
-            <span>JavaScript</span>
-            <span>Responsive</span>
-          </div>
-
-          <a
-            href="https://maison-cafe-jessa.netlify.app/"
-            target="_blank"
-            rel="noopener"
-            class="project-link"
-          >
-            View Live Website ↗
-          </a>
+          <p>A premium café website concept featuring an elegant visual style and online ordering experience.</p>
+          <a class="project-link" href="https://maison-cafe-jessa.netlify.app/" target="_blank" rel="noopener">View Live Demo ↗</a>
         </div>
       </article>
 
-
-      <!-- PROJECT 3: MILLE MATCHA -->
-
-      <article class="project-card reveal">
-        <div class="project-image">
-          <img
-  src="https://images.unsplash.com/photo-1515823064-d6e0c04616a7?auto=format&fit=crop&w=1000&q=85"
-  alt="Mille Matcha DGT website preview"
-  loading="lazy"
->
-          <span class="project-category">MATCHA CAFÉ</span>
-        </div>
-
+      <article class="project-card">
+        <div class="project-preview mille"><h3>Mille<br>Matcha</h3></div>
         <div class="project-info">
-          <div class="project-top">
-            <span>03 / WEBSITE DEMO</span>
-            <span>✦</span>
-          </div>
-
           <h3>Mille Matcha DGT</h3>
-
-          <p>
-            A matcha-inspired café website concept featuring
-            product categories, menu presentation, shopping cart,
-            and ordering functionality.
-          </p>
-
-          <div class="project-tags">
-            <span>HTML</span>
-            <span>CSS</span>
-            <span>JavaScript</span>
-            <span>Responsive</span>
-          </div>
-
-          <a
-            href="https://mille-matcha-dgt.netlify.app/"
-            target="_blank"
-            rel="noopener"
-            class="project-link"
-          >
-            View Live Website ↗
-          </a>
+          <p>A matcha café website concept with product categories, shopping cart and ordering features.</p>
+          <a class="project-link" href="https://mille-matcha-dgt.netlify.app/" target="_blank" rel="noopener">View Live Demo ↗</a>
         </div>
       </article>
 
-
-      <!-- PROJECT 4: LUMIERE SALON -->
-
-      <article class="project-card reveal">
-        <div class="project-image">
-          <img
-  src="https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&w=1000&q=85"
-  alt="Lumière Beauty and Spa salon website preview"
-  loading="lazy"
->
-          <span class="project-category">BEAUTY & SPA</span>
-        </div>
-
+      <article class="project-card">
+        <div class="project-preview lumiere"><h3>Lumière<br>Beauty & Spa</h3></div>
         <div class="project-info">
-          <div class="project-top">
-            <span>04 / WEBSITE DEMO</span>
-            <span>✦</span>
-          </div>
-
           <h3>Lumière Beauty & Spa</h3>
-
-          <p>
-            A luxury beauty and wellness website concept
-            designed to showcase salon services, treatments,
-            and appointment booking.
-          </p>
-
-          <div class="project-tags">
-            <span>HTML</span>
-            <span>CSS</span>
-            <span>JavaScript</span>
-            <span>Supabase</span>
-          </div>
-
-          <a
-            href="https://jessadaneliz49-hash.github.io/Lumiere-Beauty-Spa/"
-            class="project-link"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Explore Salon Demo ↗
-          </a>
+          <p>A luxury beauty and spa website concept focused on elegant branding and appointment presentation.</p>
+          <span class="project-link">Concept project</span>
         </div>
       </article>
-
     </div>
-
-    <div class="projects-note reveal">
-      <span>✦</span>
-      These are website demonstrations created to showcase
-      design concepts and development capabilities.
-    </div>
-
   </div>
 </section>
 
-<!-- =================================
-     PRICING & PACKAGES SECTION
-================================= -->
-
+<!-- PACKAGES -->
 <section class="section packages-section" id="packages">
-
   <div class="container">
-
-    <div class="reveal">
-      <div class="section-label">Investment & packages</div>
-
-      <h2 class="section-title">
-        Find the Perfect
-        <span class="gold-text">Package for You.</span>
-      </h2>
-
-      <p class="section-description">
-        Choose a package that matches your goals, or create
-        a customized website experience tailored to your needs.
-      </p>
-    </div>
+    <div class="section-label">Website services</div>
+    <h2 class="section-title">Choose Your <span class="gold-text">Website Package.</span></h2>
+    <p class="section-description">Choose a starting package for your project. Final pricing and features will be confirmed after discussing your requirements.</p>
 
     <div class="packages-grid">
-
-      <!-- BASIC PACKAGE -->
-
-      <div class="package-card reveal">
-
-        <div class="package-top">
-          <span class="package-label">STARTER</span>
-          <span class="package-number">01</span>
-        </div>
-
+      <article class="package-card">
+        <span class="package-label">01 · STARTER</span>
         <h3>Basic</h3>
-
-        <p class="package-description">
-          Perfect for individuals and small businesses
-          who need a simple online presence.
-        </p>
-
-        <div class="package-price">
-          <small>Starting at</small>
-          <strong>₱3,500</strong>
-        </div>
-
-        <div class="package-divider"></div>
-
-        <ul class="package-features">
-          <li>✓ Up to 3 website pages</li>
-          <li>✓ Responsive mobile design</li>
-          <li>✓ Basic website customization</li>
-          <li>✓ Contact information section</li>
-          <li>✓ Social media links</li>
-          <li>✓ Basic SEO setup</li>
+        <div class="package-price">₱3,500+</div>
+        <p class="section-description">For individuals and small businesses starting online.</p>
+        <ul>
+          <li>One-page website</li>
+          <li>Mobile responsive layout</li>
+          <li>Basic brand styling</li>
+          <li>Contact information</li>
+          <li>Basic content sections</li>
         </ul>
+        <button class="btn btn-outline package-button" type="button" onclick="selectPackage('Basic')">Choose Basic</button>
+      </article>
 
-        <button
-          class="btn btn-outline package-button"
-          onclick="selectPackage('Basic')"
-        >
-          Choose Basic →
-        </button>
-
-      </div>
-
-
-      <!-- PREMIUM PACKAGE -->
-
-      <div class="package-card featured-package reveal">
-
-        <div class="popular-label">MOST POPULAR</div>
-
-        <div class="package-top">
-          <span class="package-label">PROFESSIONAL</span>
-          <span class="package-number">02</span>
-        </div>
-
+      <article class="package-card featured">
+        <span class="package-label">02 · BUSINESS</span>
         <h3>Premium</h3>
-
-        <p class="package-description">
-          Ideal for brands and businesses that need
-          a more complete and engaging website.
-        </p>
-
-        <div class="package-price">
-          <small>Starting at</small>
-          <strong>₱8,500</strong>
-        </div>
-
-        <div class="package-divider"></div>
-
-        <ul class="package-features">
-          <li>✓ Up to 6 website pages</li>
-          <li>✓ Premium responsive design</li>
-          <li>✓ Advanced visual customization</li>
-          <li>✓ Enhanced animations</li>
-          <li>✓ Contact and inquiry forms</li>
-          <li>✓ Social media integration</li>
-          <li>✓ Basic SEO setup</li>
+        <div class="package-price">₱7,500+</div>
+        <p class="section-description">For growing brands that need a richer website experience.</p>
+        <ul>
+          <li>Multi-section website</li>
+          <li>Responsive design</li>
+          <li>Customized visual styling</li>
+          <li>Contact or inquiry form</li>
+          <li>Additional website features</li>
         </ul>
+        <button class="btn btn-primary package-button" type="button" onclick="selectPackage('Premium')">Choose Premium</button>
+      </article>
 
-        <button
-          class="btn btn-primary package-button"
-          onclick="selectPackage('Premium')"
-        >
-          Choose Premium →
-        </button>
-
-      </div>
-
-
-      <!-- CUSTOM PACKAGE -->
-
-      <div class="package-card reveal">
-
-        <div class="package-top">
-          <span class="package-label">PERSONALIZED</span>
-          <span class="package-number">03</span>
-        </div>
-
-        <h3>Customized</h3>
-
-        <p class="package-description">
-          Build your own website package with custom
-          features, integrations, and combined projects.
-        </p>
-
-        <div class="package-price">
-          <small>Estimated pricing</small>
-          <strong>Flexible</strong>
-        </div>
-
-        <div class="package-divider"></div>
-
-        <ul class="package-features">
-          <li>✓ Choose your website type</li>
-          <li>✓ Combine multiple website projects</li>
-          <li>✓ Select additional features</li>
-          <li>✓ Custom pages and layouts</li>
-          <li>✓ Advanced integrations</li>
-          <li>✓ Personalized project quotation</li>
+      <article class="package-card">
+        <span class="package-label">03 · PERSONALIZED</span>
+        <h3>Custom</h3>
+        <div class="package-price">Let's Discuss</div>
+        <p class="section-description">For projects with specific requirements and features.</p>
+        <ul>
+          <li>Personalized project scope</li>
+          <li>Custom design direction</li>
+          <li>Special website features</li>
+          <li>Project-based quotation</li>
+          <li>Custom functionality options</li>
         </ul>
-
-        <button
-          class="btn btn-outline package-button"
-          onclick="selectPackage('Customized')"
-        >
-          Customize My Website →
-        </button>
-
-      </div>
-
+        <button class="btn btn-outline package-button" type="button" onclick="selectPackage('Custom')">Choose Custom</button>
+      </article>
     </div>
-
-
-    <!-- PACKAGE SELECTION SUMMARY -->
-
-    <div class="selection-panel" id="selectionPanel">
-
-      <div class="section-label">Your selected package</div>
-
-      <h3 id="selectedPackageTitle">
-        No package selected yet
-      </h3>
-
-      <p id="selectedPackageDescription">
-        Choose a package above to see your selection here.
-      </p>
-
-      <div class="selection-price" id="selectionPrice">
-        Select a package
-      </div>
-
-      <button
-        type="button"
-        class="btn btn-primary"
-        onclick="document.getElementById('orderForm').scrollIntoView({behavior:'smooth'})"
-      >
-        Continue to Order ↓
-      </button>
-
-    </div>
-
-            <input
-              type="checkbox"
-              class="feature-check"
-              value="Admin Dashboard"
-              data-price="4000"
-              onchange="calculateCustom()"
-            >
-            <span>
-              <strong>Admin Dashboard</strong>
-              <small>+ ₱4,000</small>
-            </span>
-          </label>
-
-          <label class="custom-option">
-            <input
-              type="checkbox"
-              class="feature-check"
-              value="Payment Integration"
-              data-price="2500"
-              onchange="calculateCustom()"
-            >
-            <span>
-              <strong>Payment Integration</strong>
-              <small>+ ₱2,500</small>
-            </span>
-          </label>
-
-          <label class="custom-option">
-            <input
-              type="checkbox"
-              class="feature-check"
-              value="Product Catalog"
-              data-price="2500"
-              onchange="calculateCustom()"
-            >
-            <span>
-              <strong>Product / Service Catalog</strong>
-              <small>+ ₱2,500</small>
-            </span>
-          </label>
-
-          <label class="custom-option">
-            <input
-              type="checkbox"
-              class="feature-check"
-              value="Advanced Animations"
-              data-price="2000"
-              onchange="calculateCustom()"
-            >
-            <span>
-              <strong>Advanced Animations</strong>
-              <small>+ ₱2,000</small>
-            </span>
-          </label>
-
-          <div class="custom-divider"></div>
-
-          <h3>03. Website complexity</h3>
-
-          <select id="customComplexity" onchange="calculateCustom()">
-            <option value="1">Standard – Basic customization</option>
-            <option value="1.25">Advanced – More features and design</option>
-            <option value="1.5">Premium – Complex functionality</option>
-          </select>
-
-          <h3 class="pages-heading">04. Number of pages</h3>
-
-          <div class="page-counter">
-            <button type="button" onclick="changePages(-1)">−</button>
-            <strong id="pageCount">5</strong>
-            <button type="button" onclick="changePages(1)">+</button>
-          </div>
-
-          <small class="custom-help">
-            First 5 pages included in the base website prices.
-            Each additional page: ₱1,000.
-          </small>
-
-          <h3 class="pages-heading">05. Describe your customization</h3>
-
-          <textarea
-            id="customDescription"
-            placeholder="Example: I want a personal portfolio and business website combined, with booking, product display, animations and admin dashboard..."
-            rows="5"
-            oninput="calculateCustom()"
-          ></textarea>
-
-        </div>
-
-        <!-- CUSTOM PRICE SUMMARY -->
-
-        <div class="custom-summary">
-
-          <div class="summary-label">
-            YOUR PROJECT ESTIMATE
-          </div>
-
-          <h3>Customized Website</h3>
-
-          <p>
-            Your estimated project cost based on your selected
-            website types and features.
-          </p>
-
-          <div class="summary-divider"></div>
-
-          <div class="summary-row">
-            <span>Website types</span>
-            <strong id="customWebsiteCount">0 selected</strong>
-          </div>
-
-          <div class="summary-row">
-            <span>Additional features</span>
-            <strong id="customFeatureCount">0 selected</strong>
-          </div>
-
-          <div class="summary-row">
-            <span>Website pages</span>
-            <strong id="customPageSummary">5 pages</strong>
-          </div>
-
-          <div class="summary-divider"></div>
-
-          <div class="summary-total-label">
-            Estimated Total
-          </div>
-
-          <div class="summary-total" id="customTotal">
-            ₱0
-          </div>
-
-          <div class="summary-payment">
-            <div>
-              <span>50% Downpayment</span>
-              <strong id="customDownpayment">₱0</strong>
-            </div>
-
-            <div>
-              <span>Remaining 50%</span>
-              <strong id="customBalance">₱0</strong>
-            </div>
-          </div>
-
-          <button
-            type="button"
-            class="btn btn-primary summary-button"
-            onclick="useCustomPackage()"
-          >
-            Select This Custom Package →
-          </button>
-
-          <small class="summary-note">
-            Final pricing is subject to review and approval.
-            The estimate is not a binding quotation.
-          </small>
-
-        </div>
-
-      </div>
-
-    </div>
-
-<!-- =================================
-     PART 12 – CUSTOMER ORDER FORM
-================================= -->
-
-<div class="order-section" id="orderForm">
-
-  <div class="section-label">Let's work together</div>
-
-  <h2 class="section-title">
-    Start Your <span class="gold-text">Project.</span>
-  </h2>
-
-  <p class="section-description">
-    Tell us about your project. Complete the details
-    below to prepare your website order.
-  </p>
-
-  <form id="customerOrderForm">
-
-    <div class="order-grid">
-
-      <!-- FULL NAME -->
-
-      <div class="form-group">
-        <label for="customerName">Full Name *</label>
-        <input
-          type="text"
-          id="customerName"
-          placeholder="Your full name"
-          autocomplete="name"
-          required
-        >
-      </div>
-
-      <!-- EMAIL -->
-
-      <div class="form-group">
-        <label for="customerEmail">Email Address *</label>
-        <input
-          type="email"
-          id="customerEmail"
-          placeholder="your@email.com"
-          autocomplete="email"
-          required
-        >
-      </div>
-
-      <!-- COUNTRY AND INTERNATIONAL CODE -->
-
-      <div class="form-group">
-        <label for="countryCode">Country / Calling Code *</label>
-
-        <select id="countryCode" required>
-
-          <option value="+63" selected>Philippines (+63)</option>
-          <option value="+1">United States / Canada (+1)</option>
-          <option value="+44">United Kingdom (+44)</option>
-          <option value="+61">Australia (+61)</option>
-          <option value="+64">New Zealand (+64)</option>
-          <option value="+65">Singapore (+65)</option>
-          <option value="+60">Malaysia (+60)</option>
-          <option value="+62">Indonesia (+62)</option>
-          <option value="+66">Thailand (+66)</option>
-          <option value="+84">Vietnam (+84)</option>
-          <option value="+855">Cambodia (+855)</option>
-          <option value="+856">Laos (+856)</option>
-          <option value="+95">Myanmar (+95)</option>
-          <option value="+673">Brunei (+673)</option>
-          <option value="+81">Japan (+81)</option>
-          <option value="+82">South Korea (+82)</option>
-          <option value="+86">China (+86)</option>
-          <option value="+852">Hong Kong (+852)</option>
-          <option value="+853">Macau (+853)</option>
-          <option value="+886">Taiwan (+886)</option>
-          <option value="+91">India (+91)</option>
-          <option value="+92">Pakistan (+92)</option>
-          <option value="+880">Bangladesh (+880)</option>
-          <option value="+94">Sri Lanka (+94)</option>
-          <option value="+977">Nepal (+977)</option>
-          <option value="+971">United Arab Emirates (+971)</option>
-          <option value="+966">Saudi Arabia (+966)</option>
-          <option value="+974">Qatar (+974)</option>
-          <option value="+965">Kuwait (+965)</option>
-          <option value="+973">Bahrain (+973)</option>
-          <option value="+968">Oman (+968)</option>
-          <option value="+962">Jordan (+962)</option>
-          <option value="+972">Israel (+972)</option>
-          <option value="+90">Turkey (+90)</option>
-          <option value="+49">Germany (+49)</option>
-          <option value="+33">France (+33)</option>
-          <option value="+39">Italy (+39)</option>
-          <option value="+34">Spain (+34)</option>
-          <option value="+31">Netherlands (+31)</option>
-          <option value="+32">Belgium (+32)</option>
-          <option value="+41">Switzerland (+41)</option>
-          <option value="+43">Austria (+43)</option>
-          <option value="+46">Sweden (+46)</option>
-          <option value="+47">Norway (+47)</option>
-          <option value="+45">Denmark (+45)</option>
-          <option value="+358">Finland (+358)</option>
-          <option value="+353">Ireland (+353)</option>
-          <option value="+351">Portugal (+351)</option>
-          <option value="+30">Greece (+30)</option>
-          <option value="+48">Poland (+48)</option>
-          <option value="+7">Russia / Kazakhstan (+7)</option>
-          <option value="+52">Mexico (+52)</option>
-          <option value="+55">Brazil (+55)</option>
-          <option value="+54">Argentina (+54)</option>
-          <option value="+56">Chile (+56)</option>
-          <option value="+57">Colombia (+57)</option>
-          <option value="+27">South Africa (+27)</option>
-          <option value="+20">Egypt (+20)</option>
-          <option value="+234">Nigeria (+234)</option>
-          <option value="+254">Kenya (+254)</option>
-          <option value="+233">Ghana (+233)</option>
-          <option value="+212">Morocco (+212)</option>
-
-        </select>
-      </div>
-
-      <!-- PHONE NUMBER -->
-
-      <div class="form-group">
-        <label for="customerPhone">Contact Number *</label>
-
-        <input
-          type="tel"
-          id="customerPhone"
-          placeholder="Enter phone number without country code"
-          autocomplete="tel-national"
-          inputmode="tel"
-          pattern="[0-9\s().-]{5,20}"
-          title="Enter a valid phone number using digits, spaces, parentheses or hyphens."
-          required
-        >
-
-        <small>
-          Select your country code above. Enter your phone number
-          without repeating the country code.
-        </small>
-      </div>
-
-    </div>
-
-    <!-- SELECTED PACKAGE -->
-
-    <div class="form-group">
-      <label for="orderPackage">Selected Package *</label>
-
-      <input
-        type="text"
-        id="orderPackage"
-        placeholder="Select your package above"
-        readonly
-        required
-      >
-    </div>
-
-    <!-- PROJECT REQUIREMENTS -->
-
-    <div class="form-group">
-      <label for="orderRequirements">
-        Project Requirements
-      </label>
-
-      <textarea
-        id="orderRequirements"
-        rows="5"
-        placeholder="Tell us more about the website you want..."
-      ></textarea>
-    </div>
-
-    <!-- PRICE PREVIEW -->
-
-    <div class="order-price-preview">
-
-      <span>Estimated Project Total</span>
-
-      <strong id="orderTotal">₱0</strong>
-
-      <small>
-        50% downpayment required to begin the approved project.
-      </small>
-
-    </div>
-
-    <!-- SUBMIT -->
-
-    <button
-      type="submit"
-      class="btn btn-primary order-submit"
-    >
-      Continue to Payment →
-    </button>
-
-    <p class="order-disclaimer">
-      Submitting your inquiry does not automatically confirm
-      your project. Final pricing, scope, and timeline will
-      be reviewed and approved before payment.
-    </p>
-
-  </form>
-
-</div>
-
-<!-- =================================
-     PART 13 – PAYMENT SECTION
-================================= -->
-
-<section class="section payment-section" id="payment">
-
-  <div class="container">
-
-    <div class="reveal">
-
-      <div class="section-label">Secure project payment</div>
-
-      <h2 class="section-title">
-        Complete Your
-        <span class="gold-text">Project Payment.</span>
-      </h2>
-
-      <p class="section-description">
-        Choose your preferred payment method and submit
-        your payment details for manual verification.
-      </p>
-
-    </div>
-
-    <!-- PAYMENT SUMMARY -->
-
-    <div class="payment-summary reveal">
-
-      <div>
-        <span>Selected Project</span>
-        <strong id="paymentPackage">No package selected</strong>
-      </div>
-
-      <div>
-        <span>Project Total</span>
-        <strong id="paymentTotal">₱0</strong>
-      </div>
-
-      <div>
-        <span>50% Downpayment</span>
-        <strong id="paymentDownpayment">₱0</strong>
-      </div>
-
-      <div>
-        <span>Remaining Balance</span>
-        <strong id="paymentBalance">₱0</strong>
-      </div>
-
-    </div>
-
-    <div class="payment-layout">
-
-      <!-- PAYMENT FORM -->
-
-      <div class="payment-form-card reveal">
-
-        <h3>Payment Details</h3>
-
-        <p class="payment-intro">
-          Select your currency and preferred payment method.
-        </p>
-
-        <div class="form-group">
-
-          <label for="paymentCurrency">Select Currency</label>
-
-          <select id="paymentCurrency">
-            <option value="PHP">PHP – Philippine Peso</option>
-            <option value="USD">USD – US Dollar</option>
-          </select>
-
-        </div>
-
-        <div class="form-group">
-
-          <label for="paymentMethod">Choose Payment Method</label>
-
-          <select id="paymentMethod">
-
-            <option value="">Select payment method</option>
-            <option value="GCash">GCash</option>
-            <option value="MariBank">MariBank</option>
-            <option value="HelloMoney">HelloMoney</option>
-            <option value="PayPal">PayPal (USD)</option>
-
-          </select>
-
-        </div>
-
-        <!-- QR CODE DISPLAY -->
-
-        <div class="qr-container" id="qrContainer">
-
-          <div class="qr-placeholder">
-
-            <div class="qr-placeholder-icon">▦</div>
-
-            <h4>Choose a Payment Method</h4>
-
-            <p>
-              Your selected payment QR code or payment
-              instructions will appear here.
-            </p>
-
-          </div>
-
-        </div>
-
-        <p class="qr-reading-note">
-          Make sure the QR code is fully visible before scanning.
-          Use your banking or payment app to scan it.
-        </p>
-
-        <!-- PAYMENT AMOUNT -->
-
-        <div class="payment-amount-box">
-
-          <span>Amount to Pay Now</span>
-
-          <strong id="paymentAmount">₱0</strong>
-
-          <small>Initial 50% project downpayment</small>
-
-        </div>
-
-        <!-- REFERENCE NUMBER -->
-
-        <div class="form-group">
-
-          <label for="paymentReference">
-            Transaction Reference Number *
-          </label>
-
-          <input
-            type="text"
-            id="paymentReference"
-            placeholder="Enter transaction reference"
-          >
-
-        </div>
-
-        <!-- PROOF OF PAYMENT -->
-
-        <div class="form-group">
-
-          <label for="paymentProof">
-            Upload Proof of Payment *
-          </label>
-
-          <div class="upload-area">
-
-            <input
-              type="file"
-              id="paymentProof"
-              accept="image/png,image/jpeg,image/webp,application/pdf"
-            >
-
-            <div class="upload-content">
-
-              <span class="upload-icon">↑</span>
-
-              <strong>Upload Payment Screenshot</strong>
-
-              <small>
-                JPG, PNG, WEBP or PDF · Maximum 5MB
-              </small>
-
-            </div>
-
-          </div>
-
-          <div id="proofPreview" class="proof-preview"></div>
-
-        </div>
-
-        <!-- PAYMENT CONFIRMATION -->
-
-        <label class="payment-confirmation">
-
-          <input type="checkbox" id="paymentAgreement">
-
-          <span>
-            I confirm that the payment information and uploaded
-            proof are accurate.
-          </span>
-
-        </label>
-
-        <button
-          type="button"
-          class="btn btn-primary payment-submit"
-          onclick="submitPaymentForReview()"
-        >
-          Submit Payment for Verification →
-        </button>
-
-        <p class="payment-disclaimer">
-          Payment submissions are subject to manual verification.
-          Do not send sensitive banking passwords, PINs, or OTPs.
-        </p>
-
-      </div>
-
-      <!-- PAYMENT INFORMATION -->
-
-      <div class="payment-information reveal">
-
-        <div class="payment-info-icon">✦</div>
-
-        <h3>Simple & Transparent Payment Process</h3>
-
-        <p>
-          We want your website project to be clear and
-          straightforward from the beginning.
-        </p>
-
-        <div class="payment-steps">
-
-          <div class="payment-step">
-            <span>01</span>
-            <div>
-              <strong>Choose Your Package</strong>
-              <small>Select Basic, Premium, or Customized.</small>
-            </div>
-          </div>
-
-          <div class="payment-step">
-            <span>02</span>
-            <div>
-              <strong>Pay 50% Downpayment</strong>
-              <small>
-                The project begins after the scope,
-                quotation, and payment are approved.
-              </small>
-            </div>
-          </div>
-
-          <div class="payment-step">
-            <span>03</span>
-            <div>
-              <strong>Project Development</strong>
-              <small>
-                Your website will be developed based
-                on the approved requirements.
-              </small>
-            </div>
-          </div>
-
-          <div class="payment-step">
-            <span>04</span>
-            <div>
-              <strong>Pay Remaining 50%</strong>
-              <small>
-                Final payment is required before receiving
-                the live website link.
-              </small>
-            </div>
-          </div>
-
-          <div class="payment-step">
-            <span>05</span>
-            <div>
-              <strong>Receive Your Website</strong>
-              <small>
-                Receive your completed website link
-                after final payment confirmation.
-              </small>
-            </div>
-          </div>
-
-        </div>
-
-        <div class="payment-policy">
-
-          <strong>Payment Policy</strong>
-
-          <p>
-            For Jessa Digital Studio:
-            Remaining 50% payment is due before receiving
-            the live website link.
-          </p>
-
-          <p>
-            Currency: Philippine Peso for local projects.
-            USD payment is available through PayPal for
-            international projects.
-          </p>
-
-        </div>
-
-      </div>
-
-    </div>
-
+    <p class="order-note">Prices are starting estimates, not final quotations. Final scope, timeline and cost will be agreed upon before work begins.</p>
   </div>
-
 </section>
 
-/* =================================
-   PAYMENT QR CODE SETTINGS
-================================= */
-
-const paymentQR = {
-
-  GCash: {
-    image: "GCash-MyQR-01122026204045.PNG.jpg",
-    name: "GCash",
-    description: "Scan this QR code using your GCash app."
-  },
-
-  MariBank: {
-    image: "maribank-qr.png",
-    name: "MariBank",
-    description: "Scan this QR code using your MariBank app."
-  },
-
-  HelloMoney: {
-    image: "hellomoney-qr.png",
-    name: "HelloMoney",
-    description: "Scan this QR code using your HelloMoney app."
-  },
-
-  PayPal: {
-    image: "paypal-qr.png",
-    name: "PayPal",
-    description: "Scan this QR code using your PayPal app."
-  }
-
-};
-
-
-/* =================================
-   PAYMENT CURRENCY
-================================= */
-
-const paymentCurrencySelect =
-  document.getElementById("paymentCurrency");
-
-const paymentMethodSelect =
-  document.getElementById("paymentMethod");
-
-if (paymentCurrencySelect && paymentMethodSelect) {
-
-  paymentCurrencySelect.addEventListener("change", function() {
-
-    if (this.value === "USD") {
-
-      paymentMethodSelect.value = "PayPal";
-
-    } else if (paymentMethodSelect.value === "PayPal") {
-
-      paymentMethodSelect.value = "";
-
-    }
-
-    updatePaymentDisplay();
-
-  });
-
-}
-
-
-/* =================================
-   PAYMENT METHOD
-================================= */
-
-if (paymentMethodSelect) {
-
-  paymentMethodSelect.addEventListener(
-    "change",
-    updatePaymentDisplay
-  );
-
-}
-
-
-/* =================================
-   UPDATE PAYMENT DISPLAY
-================================= */
-
-function updatePaymentDisplay() {
-
-  const method = document.getElementById("paymentMethod")?.value || "";
-
-  const currency =
-    document.getElementById("paymentCurrency")?.value || "PHP";
-
-  const qrContainer = document.getElementById("qrContainer");
-
-  if (!qrContainer) return;
-
-  const amount = window.pendingWebsiteOrder
-    ? window.pendingWebsiteOrder.downpayment
-    : Math.ceil((selectedPrice || 0) / 2);
-
-  const balance = window.pendingWebsiteOrder
-    ? window.pendingWebsiteOrder.balance
-    : Math.floor((selectedPrice || 0) / 2);
-
-  const total = selectedPrice || 0;
-
-  const packageElement = document.getElementById("paymentPackage");
-  const totalElement = document.getElementById("paymentTotal");
-  const downpaymentElement = document.getElementById("paymentDownpayment");
-  const balanceElement = document.getElementById("paymentBalance");
-  const amountElement = document.getElementById("paymentAmount");
-
-  if (packageElement) {
-    packageElement.textContent =
-      selectedPackage || "No package selected";
-  }
-
-  if (totalElement) {
-    totalElement.textContent = currency === "USD"
-      ? "USD equivalent – confirm exchange rate"
-      : "₱" + total.toLocaleString("en-PH");
-  }
-
-  if (downpaymentElement) {
-    downpaymentElement.textContent = currency === "USD"
-      ? "USD equivalent"
-      : "₱" + amount.toLocaleString("en-PH");
-  }
-
-  if (balanceElement) {
-    balanceElement.textContent = currency === "USD"
-      ? "USD equivalent"
-      : "₱" + balance.toLocaleString("en-PH");
-  }
-
-  if (amountElement) {
-    amountElement.textContent = currency === "USD"
-      ? "USD equivalent – confirm amount"
-      : "₱" + amount.toLocaleString("en-PH");
-  }
-
-
-  /* NO PAYMENT METHOD SELECTED */
-
-  if (!method) {
-
-    qrContainer.innerHTML = `
-      <div class="qr-placeholder">
-
-        <div class="qr-placeholder-icon">▦</div>
-
-        <h4>Choose a Payment Method</h4>
-
-        <p>
-          Your selected payment QR code or instructions
-          will appear here.
-        </p>
-
-      </div>
-    `;
-
-    return;
-
-  }
-
-/* PAYMENT METHOD INFORMATION */
-
-  const info = paymentQR[method];
-
-  if (!info) {
-
-    qrContainer.innerHTML = `
-      <div class="qr-missing">
-        Payment method information is unavailable.
-        Please select another payment method.
-      </div>
-    `;
-
-    return;
-  }
-
-
-  /* DISPLAY QR CODE */
-
-  qrContainer.innerHTML = `
-    <div class="qr-display">
-
-      <h4>${info.name} Payment QR</h4>
-
-      <p>${info.description}</p>
-  <img
-        src="${info.image}"
-        alt="${info.name} payment QR code"
-        loading="eager"
-        onerror="
-          this.style.display='none';
-          this.nextElementSibling.style.display='block';
-        "
-      >
-
-      <div class="qr-missing" style="display:none;">
-  <strong>QR Image Not Found</strong>
-
-        <p>
-          Please check that the image filename matches
-          the file uploaded to your GitHub repository.
-        </p>
-
-        <p>
-          Expected file: ${info.image}
-        </p>
-
-      </div>
-
-      <p>
-        Before sending payment, verify the recipient name
-        and amount in your payment app.
-      </p>
-
+<!-- PROCESS -->
+<section class="section" id="process">
+  <div class="container">
+    <div class="section-label">How it works</div>
+    <h2 class="section-title">A Simple <span class="gold-text">Project Process.</span></h2>
+    <div class="process-grid">
+      <div class="process-card"><div class="process-number">01</div><h3>Send an Inquiry</h3><p>Share your project idea, goals and preferred package.</p></div>
+      <div class="process-card"><div class="process-number">02</div><h3>Confirm Details</h3><p>Discuss design, features, timeline and final quotation.</p></div>
+      <div class="process-card"><div class="process-number">03</div><h3>Design & Development</h3><p>Work begins after project details and downpayment are confirmed.</p></div>
+      <div class="process-card"><div class="process-number">04</div><h3>Review & Delivery</h3><p>Review the completed project and settle the remaining balance before delivery.</p></div>
     </div>
-  `;
-}
-
-
-/* INITIAL PAYMENT DISPLAY */
-
-updatePaymentDisplay();
-   
-   </script>
-
-<!-- =========================================
-     PART 14 — COMPLETE PAYMENT DISPLAY
-========================================= -->
-
-<style>
-.qr-container {
-  width: 100%;
-  min-height: 320px;
-  margin: 20px 0 10px;
-  padding: 22px 15px;
-  background: #fff;
-  border: 1px solid var(--border);
-  border-radius: 14px;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  text-align: center;
-  overflow: hidden;
-}
-
-.qr-display {
-  width: 100%;
-  max-width: 420px;
-  margin: 0 auto;
-  text-align: center;
-}
-
-.qr-display img {
-  display: block;
-  width: min(100%, 300px);
-  height: auto;
-  aspect-ratio: 1 / 1;
-  object-fit: contain;
-  background: #fff;
-  padding: 8px;
-  margin: 18px auto;
-  border: 1px solid #e5dfd5;
-  border-radius: 10px;
-}
-
-.qr-display h4 {
-  font-family: 'Playfair Display', serif;
-  color: var(--brown);
-  font-size: 20px;
-  margin-bottom: 10px;
-}
-
-.qr-display p {
-  font-size: 12px;
-  line-height: 1.8;
-  color: var(--muted);
-}
-
-.qr-placeholder {
-  width: 100%;
-  padding: 25px 15px;
-  text-align: center;
-}
-
-.qr-placeholder-icon {
-  font-size: 42px;
-  margin-bottom: 12px;
-  color: var(--gold);
-}
-
-.qr-placeholder h4 {
-  color: var(--brown);
-  margin-bottom: 10px;
-}
-
-.qr-placeholder p {
-  color: var(--muted);
-  font-size: 12px;
-  line-height: 1.8;
-}
-
-.qr-missing {
-  padding: 15px;
-  color: #a34d3e;
-  font-size: 11px;
-  line-height: 1.8;
-}
-
-@media (max-width: 600px) {
-  .payment-form-card,
-  .payment-information {
-    padding: 20px 16px;
-  }
-
-  .qr-container {
-    min-height: 280px;
-    padding: 15px 10px;
-  }
-
-  .qr-display img {
-    width: min(100%, 270px);
-  }
-}
-</style>
-
-<script>
-/* =================================
-   PAYMENT QR CODE SETTINGS
-================================= */
-
-const paymentQR = {
-  GCash: {
-    image: "GCash-MyQR-01122026204045.PNG.jpg",
-    name: "GCash",
-    description: "Scan this QR code using your GCash app."
-  },
-
-  MariBank: {
-    image: "maribank-qr.png",
-    name: "MariBank",
-    description: "Scan this QR code using your MariBank app."
-  },
-
-  HelloMoney: {
-    image: "hellomoney-qr.png",
-    name: "HelloMoney",
-    description: "Scan this QR code using your HelloMoney app."
-  },
-
-  PayPal: {
-    image: "paypal-qr.png",
-    name: "PayPal",
-    description: "Scan this QR code using your PayPal app."
-  }
-};
-
-
-/* =================================
-   PAYMENT ELEMENTS
-================================= */
-
-const paymentCurrencySelect =
-  document.getElementById("paymentCurrency");
-
-const paymentMethodSelect =
-  document.getElementById("paymentMethod");
-
-
-/* =================================
-   UPDATE PAYMENT DISPLAY
-================================= */
-
-function updatePaymentDisplay() {
-
-  const method = paymentMethodSelect?.value || "";
-  const currency = paymentCurrencySelect?.value || "PHP";
-
-  const qrContainer =
-    document.getElementById("qrContainer");
-
-  const packageElement =
-    document.getElementById("paymentPackage");
-
-  const totalElement =
-    document.getElementById("paymentTotal");
-
-  const downpaymentElement =
-    document.getElementById("paymentDownpayment");
-
-  const balanceElement =
-    document.getElementById("paymentBalance");
-
-  const amountElement =
-    document.getElementById("paymentAmount");
-
-  const currentPrice =
-    typeof selectedPrice !== "undefined"
-      ? Number(selectedPrice) || 0
-      : 0;
-
-  const currentPackage =
-    typeof selectedPackage !== "undefined"
-      ? selectedPackage
-      : "";
-
-  const amount = window.pendingWebsiteOrder
-    ? Number(window.pendingWebsiteOrder.downpayment) || 0
-    : Math.ceil(currentPrice / 2);
-
-  const balance = window.pendingWebsiteOrder
-    ? Number(window.pendingWebsiteOrder.balance) || 0
-    : currentPrice - amount;
-
-  const total = currentPrice;
-
-
-  if (packageElement) {
-    packageElement.textContent =
-      currentPackage || "No package selected";
-  }
-
-  if (totalElement) {
-    totalElement.textContent =
-      currency === "USD"
-        ? "USD equivalent – confirm exchange rate"
-        : "₱" + total.toLocaleString("en-PH");
-  }
-
-  if (downpaymentElement) {
-    downpaymentElement.textContent =
-      currency === "USD"
-        ? "USD equivalent"
-        : "₱" + amount.toLocaleString("en-PH");
-  }
-
-  if (balanceElement) {
-    balanceElement.textContent =
-      currency === "USD"
-        ? "USD equivalent"
-        : "₱" + balance.toLocaleString("en-PH");
-  }
-
-  if (amountElement) {
-    amountElement.textContent =
-      currency === "USD"
-        ? "USD equivalent – confirm amount"
-        : "₱" + amount.toLocaleString("en-PH");
-  }
-
-
-  if (!qrContainer) return;
-
-
-  /* NO PAYMENT METHOD */
-
-  if (!method) {
-    qrContainer.innerHTML = `
-      <div class="qr-placeholder">
-        <div class="qr-placeholder-icon">▦</div>
-        <h4>Choose a Payment Method</h4>
-        <p>
-          Your selected payment QR code or instructions
-          will appear here.
-        </p>
-      </div>
-    `;
-    return;
-  }
-
-
-  /* PAYMENT INFORMATION */
-
-  const info = paymentQR[method];
-
-  if (!info) {
-    qrContainer.innerHTML = `
-      <div class="qr-missing">
-        Payment method information is unavailable.
-        Please select another payment method.
-      </div>
-    `;
-    return;
-  }
-
-
-  /* DISPLAY QR CODE */
-
-  qrContainer.innerHTML = `
-    <div class="qr-display">
-
-      <h4>${info.name} Payment QR</h4>
-
-      <p>${info.description}</p>
-
-      <img
-        src="${info.image}"
-        alt="${info.name} payment QR code"
-        loading="eager"
-        onerror="
-          this.style.display='none';
-          this.nextElementSibling.style.display='block';
-        "
-      >
-
-      <div class="qr-missing" style="display:none;">
-        <strong>QR Image Not Found</strong>
-        <p>
-          Please check the image filename in your GitHub repository.
-        </p>
-        <p>Expected file: ${info.image}</p>
-      </div>
-
-      <p>
-        Before sending payment, verify the recipient name
-        and amount in your payment app.
-      </p>
-
-    </div>
-  `;
-}
-
-
-/* =================================
-   CURRENCY CHANGE
-================================= */
-
-if (paymentCurrencySelect) {
-  paymentCurrencySelect.addEventListener("change", function() {
-
-    if (this.value === "USD") {
-      if (paymentMethodSelect) {
-        paymentMethodSelect.value = "PayPal";
-      }
-    } else if (
-      paymentMethodSelect &&
-      paymentMethodSelect.value === "PayPal"
-    ) {
-      paymentMethodSelect.value = "";
-    }
-
-    updatePaymentDisplay();
-  });
-}
-
-
-/* =================================
-   PAYMENT METHOD CHANGE
-================================= */
-
-if (paymentMethodSelect) {
-  paymentMethodSelect.addEventListener(
-    "change",
-    updatePaymentDisplay
-  );
-}
-
-
-/* =================================
-   INITIAL PAYMENT DISPLAY
-================================= */
-
-updatePaymentDisplay();
-
-</script>
-
-<!-- =========================================
-     PART 15 — SUPABASE PAYMENT SUBMISSION
-========================================= -->
-
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-
-<script>
-/* =========================================
-   SUPABASE CONNECTION
-========================================= */
-
-const SUPABASE_URL =
-  "https://eoqjxqpdvwnlwvaehbfq.supabase.co";
-
-const SUPABASE_KEY =
-  "PASTE_YOUR_SUPABASE_PUBLISHABLE_KEY_HERE";
-
-const supabaseClient = window.supabase.createClient(
-  SUPABASE_URL,
-  SUPABASE_KEY
-);
-
-
-/* =========================================
-   PAYMENT FORM SUBMISSION
-========================================= */
-
-document.addEventListener("DOMContentLoaded", function () {
-
-  const orderForm =
-    document.getElementById("customerOrderForm");
-
-  if (!orderForm) {
-    console.error("Customer order form not found.");
-    return;
-  }
-
-  orderForm.addEventListener("submit", async function (event) {
-
-    event.preventDefault();
-
-    const submitButton =
-      orderForm.querySelector('[type="submit"]');
-
-    if (submitButton) {
-      submitButton.disabled = true;
-      submitButton.textContent = "Submitting...";
-    }
-
-    try {
-
-      /* CUSTOMER DETAILS */
-
-      const customerName =
-        document.getElementById("customerName")?.value.trim() || "";
-
-      const customerEmail =
-        document.getElementById("customerEmail")?.value.trim() || "";
-
-      const customerPhone =
-        document.getElementById("customerPhone")?.value.trim() || "";
-
-      const customerCountry =
-        document.getElementById("customerCountry")?.value.trim() || "";
-
-      /* PAYMENT DETAILS */
-
-      const paymentCurrency =
-        document.getElementById("paymentCurrency")?.value || "PHP";
-
-      const paymentMethod =
-        document.getElementById("paymentMethod")?.value || "";
-
-      const paymentReference =
-        document.getElementById("paymentReference")?.value.trim() || "";
-
-      const proofInput =
-        document.getElementById("paymentProof");
-
-      const proofFile =
-        proofInput?.files?.[0] || null;
-
-      /* ORDER DETAILS */
-
-      const packageName =
-        typeof selectedPackage !== "undefined"
-          ? selectedPackage
-          : "";
-
-      const projectTotal =
-        typeof selectedPrice !== "undefined"
-          ? Number(selectedPrice) || 0
-          : 0;
-
-      const amountPaid =
-        window.pendingWebsiteOrder
-          ? Number(window.pendingWebsiteOrder.downpayment) || 0
-          : Math.ceil(projectTotal / 2);
-
-      const orderRequirements =
-        document.getElementById("orderRequirements")?.value.trim() || "";
-
-      /* VALIDATION */
-
-      if (!customerName || !customerEmail || !customerPhone) {
-        alert("Please complete all required customer details.");
-        return;
-      }
-
-      if (!packageName || projectTotal <= 0) {
-        alert("Please select a website package first.");
-        return;
-      }
-
-      if (!paymentMethod) {
-        alert("Please select a payment method.");
-        return;
-      }
-
-      if (!paymentReference) {
-        alert("Please enter your payment reference number.");
-        return;
-      }
-
-      if (!proofFile) {
-        alert("Please upload your payment proof.");
-        return;
-      }
-
-      const allowedTypes = [
-        "image/jpeg",
-        "image/png",
-        "image/webp",
-        "application/pdf"
-      ];
-
-      if (!allowedTypes.includes(proofFile.type)) {
-        alert("Please upload JPG, PNG, WEBP, or PDF only.");
-        return;
-      }
-
-      if (proofFile.size > 5 * 1024 * 1024) {
-        alert("Payment proof must not exceed 5 MB.");
-        return;
-      }
-
-      if (paymentCurrency === "USD" && paymentMethod !== "PayPal") {
-        alert("Please use PayPal for USD payments.");
-        return;
-      }
-
-      if (paymentCurrency === "PHP" && paymentMethod === "PayPal") {
-        alert("Please select a PHP payment method.");
-        return;
-      }
-
-
-      /* =================================
-         UPLOAD PAYMENT PROOF
-      ================================= */
-
-      const fileExtension =
-        proofFile.name.split(".").pop().toLowerCase();
-
-      const safeFileName =
-        "proof-" +
-        Date.now() +
-        "-" +
-        Math.random().toString(36).slice(2, 10) +
-        "." +
-        fileExtension;
-
-      const proofFilePath = safeFileName;
-
-      const { data: uploadData, error: uploadError } =
-        await supabaseClient.storage
-          .from("payment-proofs")
-          .upload(proofFilePath, proofFile, {
-            cacheControl: "3600",
-            upsert: false,
-            contentType: proofFile.type
-          });
-
-      if (uploadError) {
-        throw new Error(
-          "Payment proof upload failed: " + uploadError.message
-        );
-      }
-
-
-      /* =================================
-         SAVE CUSTOMER ORDER
-      ================================= */
-
-      const orderData = {
-        customer_name: customerName,
-        customer_email: customerEmail,
-        customer_phone: customerPhone,
-        customer_country: customerCountry,
-
-        package_name: packageName,
-        project_total: projectTotal,
-        amount_paid: amountPaid,
-        currency: paymentCurrency,
-
-        payment_method: paymentMethod,
-        payment_reference: paymentReference,
-        proof_file_path: uploadData.path,
-
-        order_requirements: orderRequirements,
-        status: "Pending"
-      };
-
-      const { data: savedOrder, error: orderError } =
-        await supabaseClient
-          .from("website_payments")
-          .insert([orderData])
-          .select("id")
-          .single();
-
-      if (orderError) {
-        throw new Error(
-          "Order submission failed: " + orderError.message
-        );
-      }
-
-
-      /* =================================
-         SUCCESS MESSAGE
-      ================================= */
-
-      alert(
-        "Your website order has been submitted successfully!\n\n" +
-        "Order Reference: " + savedOrder.id + "\n" +
-        "Package: " + packageName + "\n" +
-        "Payment Status: Pending\n\n" +
-        "Your payment will be reviewed before your project is confirmed."
-      );
-
-      orderForm.reset();
-
-      if (typeof updatePaymentDisplay === "function") {
-        updatePaymentDisplay();
-      }
-
-    } catch (error) {
-
-      console.error("Payment submission error:", error);
-
-      alert(
-        "Unable to submit your order.\n\n" +
-        error.message +
-        "\n\nPlease check your information and try again."
-      );
-
-    } finally {
-
-      if (submitButton) {
-        submitButton.disabled = false;
-        submitButton.textContent = "Submit Order";
-      }
-
-    }
-
-  });
-
-});
-</script>
-<!-- =========================================
-     PART 16 — PAYMENT PROOF PREVIEW
-========================================= -->
-
-<style>
-.proof-preview {
-  display: none;
-  margin-top: 15px;
-  padding: 15px;
-  background: #fff;
-  border: 1px solid var(--border);
-  border-radius: 12px;
-}
-
-.proof-preview.active {
-  display: block;
-}
-
-.proof-preview img {
-  display: block;
-  width: 100%;
-  max-width: 260px;
-  max-height: 300px;
-  object-fit: contain;
-  margin: 15px auto;
-  border-radius: 8px;
-}
-
-.proof-file-info {
-  text-align: center;
-  font-size: 12px;
-  color: var(--muted);
-  line-height: 1.8;
-  overflow-wrap: anywhere;
-}
-
-.proof-remove {
-  display: block;
-  margin: 12px auto 0;
-  padding: 9px 16px;
-  border: 1px solid #b77b68;
-  border-radius: 7px;
-  background: transparent;
-  color: #9b5545;
-  cursor: pointer;
-}
-
-.proof-error {
-  color: #a34d3e;
-  font-size: 12px;
-  line-height: 1.7;
-  text-align: center;
-}
-
-.payment-submit:disabled {
-  opacity: .6;
-  cursor: not-allowed;
-}
-</style>
-
-<script>
-/* =========================================
-   PAYMENT PROOF PREVIEW
-========================================= */
-
-document.addEventListener("DOMContentLoaded", function () {
-
-  const proofInput = document.getElementById("paymentProof");
-  const preview = document.getElementById("proofPreview");
-
-  if (!proofInput || !preview) return;
-
-  const allowedTypes = [
-    "image/jpeg",
-    "image/png",
-    "image/webp",
-    "application/pdf"
-  ];
-
-  const maxSize = 5 * 1024 * 1024;
-  let previewURL = null;
-
-  function clearPreview() {
-    if (previewURL) {
-      URL.revokeObjectURL(previewURL);
-      previewURL = null;
-    }
-
-    preview.innerHTML = "";
-    preview.classList.remove("active");
-  }
-
-  proofInput.addEventListener("change", function () {
-
-    clearPreview();
-
-    const file = this.files && this.files[0];
-
-    if (!file) return;
-
-    if (!allowedTypes.includes(file.type)) {
-      this.value = "";
-      preview.innerHTML =
-        '<p class="proof-error">Invalid file. Please upload JPG, PNG, WEBP, or PDF.</p>';
-      preview.classList.add("active");
-      return;
-    }
-
-    if (file.size > maxSize) {
-      this.value = "";
-      preview.innerHTML =
-        '<p class="proof-error">File exceeds the maximum size of 5 MB.</p>';
-      preview.classList.add("active");
-      return;
-    }
-
-    previewURL = URL.createObjectURL(file);
-
-    const fileSize = (file.size / 1024 / 1024).toFixed(2);
-
-    let previewContent = `
-      <div class="proof-file-info">
-        <strong>Selected Payment Proof</strong>
-        <p>${file.name.replace(/[&<>"']/g, "")}</p>
-        <p>${fileSize} MB</p>
-      </div>
-    `;
-
-    if (file.type === "application/pdf") {
-      previewContent += `
-        <div style="text-align:center;font-size:42px;margin:15px;">
-          📄
+  </div>
+</section>
+
+<!-- ORDER FORM -->
+<section class="section order-section" id="order">
+  <div class="container">
+    <div class="section-label">Start your project</div>
+    <h2 class="section-title">Let's Build Something <span class="gold-text">Beautiful.</span></h2>
+    <p class="section-description">Complete the inquiry form below. It will prepare an email with your project details for review.</p>
+
+    <div class="order-layout">
+      <form class="order-form" id="customerOrderForm">
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="customerName">Full Name *</label>
+            <input type="text" id="customerName" required placeholder="Your full name">
+          </div>
+          <div class="form-group">
+            <label for="customerEmail">Email Address *</label>
+            <input type="email" id="customerEmail" required placeholder="you@example.com">
+          </div>
+          <div class="form-group">
+            <label for="customerPhone">Contact Number</label>
+            <input type="tel" id="customerPhone" placeholder="+63">
+          </div>
+          <div class="form-group">
+            <label for="customerPackage">Selected Package *</label>
+            <select id="customerPackage" required>
+              <option value="">Select package</option>
+              <option value="Basic">Basic</option>
+              <option value="Premium">Premium</option>
+              <option value="Custom">Custom</option>
+              <option value="Social Media Service">Social Media Service</option>
+              <option value="Video Editing">Video Editing</option>
+              <option value="Other">Other</option>
+            </select>
+          </div>
         </div>
-        <p class="proof-file-info">PDF ready for submission.</p>
-      `;
-    } else {
-      previewContent += `
-        <img src="${previewURL}" alt="Payment proof preview">
-      `;
-    }
 
-    previewContent += `
-      <button type="button" class="proof-remove">
-        Remove File
-      </button>
-    `;
+        <div class="form-group">
+          <label for="projectType">Project / Business Type *</label>
+          <input type="text" id="projectType" required placeholder="e.g. Café, salon, personal website">
+        </div>
 
-    preview.innerHTML = previewContent;
-    preview.classList.add("active");
+        <div class="form-group">
+          <label for="customerNotes">Project Details *</label>
+          <textarea id="customerNotes" required placeholder="Describe your preferred design, features and requirements..."></textarea>
+        </div>
 
-    const removeButton = preview.querySelector(".proof-remove");
+        <div class="form-group">
+          <label for="customerCurrency">Preferred Currency</label>
+          <select id="customerCurrency">
+            <option value="PHP">Philippine Peso (PHP)</option>
+            <option value="USD">US Dollar (USD)</option>
+          </select>
+        </div>
 
-    removeButton.addEventListener("click", function () {
-      proofInput.value = "";
-      clearPreview();
-    });
+        <button type="submit" class="btn btn-primary">Prepare My Inquiry Email</button>
+        <p class="order-note">Submitting opens your email app. No payment is collected through this form.</p>
+      </form>
 
-  });
+      <aside class="order-side">
+        <h3>Before We Begin</h3>
+        <p>Every project starts with a discussion of your goals, preferred design, required features and budget.</p>
+        <p><strong>Payment arrangement:</strong> 50% downpayment to begin the project and the remaining 50% before receiving the final live website link.</p>
+        <p><strong>Project confirmation:</strong> Work begins after the scope, quotation and payment arrangement are agreed upon.</p>
+        <a href="#payment" class="btn btn-outline">View Payment Methods</a>
+      </aside>
+    </div>
+  </div>
+</section>
 
+<!-- PAYMENT -->
+<section class="section payment-section" id="payment">
+  <div class="container">
+    <div class="section-label">Payment information</div>
+    <h2 class="section-title">Available <span class="gold-text">Payment Methods.</span></h2>
+    <p class="section-description">Payment details will be confirmed directly before sending any payment. Use only the verified QR or account details provided for your project.</p>
+
+    <div class="payment-grid">
+      <div class="payment-card">
+        <h3>GCash</h3>
+        <img src="GCash-MyQR-01122026204045.PNG.jpg" alt="GCash QR code" onerror="this.style.display='none'">
+        <p>Philippine Peso payments</p>
+      </div>
+      <div class="payment-card">
+        <h3>HelloMoney</h3>
+        <img src="hellomoney-qr.png" alt="HelloMoney QR code" onerror="this.style.display='none'">
+        <p>Philippine Peso payments</p>
+      </div>
+      <div class="payment-card">
+        <h3>MariBank</h3>
+        <img src="maribank-qr.png" alt="MariBank QR code" onerror="this.style.display='none'">
+        <p>Philippine Peso payments</p>
+      </div>
+      <div class="payment-card">
+        <h3>PayPal</h3>
+        <img src="paypal-qr.png" alt="PayPal QR code" onerror="this.style.display='none'">
+        <p>International payments in USD</p>
+      </div>
+    </div>
+
+    <div class="payment-terms">
+      <p><strong>Payment terms</strong></p>
+      <p>• 50% downpayment before project work begins.</p>
+      <p>• Remaining 50% payment is due before receiving the live website link.</p>
+      <p>• Currency: Philippine Peso for local projects. USD may be used for international projects.</p>
+      <p>• Final quotation and payment instructions will be confirmed before payment.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="section contact-section" id="contact">
+  <div class="container contact-grid">
+    <div>
+      <div class="section-label">Get in touch</div>
+      <h2 class="section-title">Have a Project in <span class="gold-text">Mind?</span></h2>
+      <p class="section-description">Let's talk about your website, brand or digital content needs. Send an inquiry and let's explore how we can work together.</p>
+
+      <div class="contact-details">
+        <div class="contact-item"><strong>Email</strong><a href="mailto:jessadaneliz49@gmail.com">jessadaneliz49@gmail.com</a></div>
+        <div class="contact-item"><strong>TikTok</strong><a href="https://www.tiktok.com/@jessa.web.studio" target="_blank" rel="noopener">@jessa.web.studio</a></div>
+        <div class="contact-item"><strong>Services</strong><span>Web Design · Development · Digital Content</span></div>
+      </div>
+    </div>
+
+    <div class="contact-card">
+      <h3>Let's Create Together.</h3>
+      <p>Tell me what you have in mind. I'm open to discussing website projects, collaborations and creative digital work.</p>
+      <a href="mailto:jessadaneliz49@gmail.com?subject=Project%20Inquiry%20-%20Jessa%20Digital%20Studio" class="btn btn-primary">Send an Email</a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="container footer-inner">
+    <a href="#home" class="logo">Jessa <span>Digital Studio.</span></a>
+    <p>© <span id="currentYear"></span> Jessa Digital Studio. All rights reserved.</p>
+    <div class="footer-links">
+      <a href="#home">Home</a>
+      <a href="#services">Services</a>
+      <a href="#projects">Projects</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+/* MOBILE NAVIGATION */
+const menuToggle = document.getElementById("menuToggle");
+const navLinks = document.getElementById("navLinks");
+
+menuToggle.addEventListener("click", function () {
+  navLinks.classList.toggle("active");
+  menuToggle.textContent = navLinks.classList.contains("active") ? "×" : "☰";
 });
 
+document.querySelectorAll(".nav-links a").forEach(function (link) {
+  link.addEventListener("click", function () {
+    navLinks.classList.remove("active");
+    menuToggle.textContent = "☰";
+  });
+});
 
-/* =========================================
-   PART 17 — PAYMENT FORM CONNECTION
-========================================= */
+/* PACKAGE SELECTION */
+function selectPackage(packageName) {
+  const packageSelect = document.getElementById("customerPackage");
+  packageSelect.value = packageName;
+  document.getElementById("order").scrollIntoView({ behavior: "smooth" });
+}
 
-/*
-  The payment button in Part 13 uses:
-  onclick="submitPaymentForReview()"
+/* ORDER INQUIRY EMAIL */
+document.getElementById("customerOrderForm").addEventListener("submit", function (event) {
+  event.preventDefault();
 
-  This function connects that button to the
-  customer order form handled in Part 15.
-*/
+  const name = document.getElementById("customerName").value.trim();
+  const email = document.getElementById("customerEmail").value.trim();
+  const phone = document.getElementById("customerPhone").value.trim();
+  const selectedPackage = document.getElementById("customerPackage").value;
+  const projectType = document.getElementById("projectType").value.trim();
+  const notes = document.getElementById("customerNotes").value.trim();
+  const currency = document.getElementById("customerCurrency").value;
 
-window.submitPaymentForReview = function () {
+  const subject = encodeURIComponent("New Project Inquiry - " + selectedPackage);
 
-  const orderForm =
-    document.getElementById("customerOrderForm");
-
-  const agreement =
-    document.getElementById("paymentAgreement");
-
-  const paymentReference =
-    document.getElementById("paymentReference");
-
-  const paymentProof =
-    document.getElementById("paymentProof");
-
-  const paymentMethod =
-    document.getElementById("paymentMethod");
-
-  if (!orderForm) {
-    alert("Customer order form was not found. Please check the form section.");
-    return;
-  }
-
-  if (!agreement || !agreement.checked) {
-    alert("Please confirm the payment information before submitting.");
-    return;
-  }
-
-  if (!paymentMethod || !paymentMethod.value) {
-    alert("Please select a payment method.");
-    return;
-  }
-
-  if (!paymentReference || !paymentReference.value.trim()) {
-    alert("Please enter your transaction reference number.");
-    return;
-  }
-
-  if (!paymentProof || !paymentProof.files.length) {
-    alert("Please upload your proof of payment.");
-    return;
-  }
-
-  /*
-    Trigger the submit listener from Part 15.
-    That listener handles validation and upload.
-  */
-
-  orderForm.dispatchEvent(
-    new Event("submit", {
-      bubbles: true,
-      cancelable: true
-    })
+  const body = encodeURIComponent(
+    "Hello Jessa Digital Studio,\n\n" +
+    "I would like to inquire about a project.\n\n" +
+    "Full Name: " + name + "\n" +
+    "Email: " + email + "\n" +
+    "Contact Number: " + phone + "\n" +
+    "Selected Package: " + selectedPackage + "\n" +
+    "Project Type: " + projectType + "\n" +
+    "Preferred Currency: " + currency + "\n\n" +
+    "Project Details:\n" + notes + "\n\n" +
+    "Thank you."
   );
 
-};
-
-
-/* =========================================
-   PART 18 — PAYMENT CURRENCY PROTECTION
-========================================= */
-
-document.addEventListener("DOMContentLoaded", function () {
-
-  const currency =
-    document.getElementById("paymentCurrency");
-
-  const method =
-    document.getElementById("paymentMethod");
-
-  if (!currency || !method) return;
-
-  function validateCurrencyMethod() {
-
-    if (currency.value === "USD") {
-      method.value = "PayPal";
-    }
-
-    if (
-      currency.value === "PHP" &&
-      method.value === "PayPal"
-    ) {
-      method.value = "";
-    }
-
-    if (typeof updatePaymentDisplay === "function") {
-      updatePaymentDisplay();
-    }
-  }
-
-  currency.addEventListener("change", validateCurrencyMethod);
-
+  window.location.href =
+    "mailto:jessadaneliz49@gmail.com?subject=" + subject + "&body=" + body;
 });
 
-
-/* =========================================
-   PART 19 — WEBSITE INTERACTIONS
-========================================= */
-
-document.addEventListener("DOMContentLoaded", function () {
-
-  /* MOBILE NAVIGATION */
-
-  const menuToggle =
-    document.querySelector(".menu-toggle");
-
-  const navLinks =
-    document.querySelector(".nav-links");
-
-  if (menuToggle && navLinks) {
-
-    menuToggle.addEventListener("click", function () {
-      navLinks.classList.toggle("active");
-      menuToggle.classList.toggle("active");
-
-      const expanded =
-        menuToggle.getAttribute("aria-expanded") === "true";
-
-      menuToggle.setAttribute(
-        "aria-expanded",
-        String(!expanded)
-      );
-    });
-
-    navLinks.querySelectorAll("a").forEach(function (link) {
-
-      link.addEventListener("click", function () {
-        navLinks.classList.remove("active");
-        menuToggle.classList.remove("active");
-        menuToggle.setAttribute("aria-expanded", "false");
-      });
-
-    });
-
-  }
-
-
-  /* BACK TO TOP */
-
-  const backToTop =
-    document.getElementById("backToTop");
-
-  if (backToTop) {
-
-    window.addEventListener("scroll", function () {
-      backToTop.classList.toggle(
-        "show",
-        window.scrollY > 400
-      );
-    });
-
-    backToTop.addEventListener("click", function () {
-      window.scrollTo({
-        top: 0,
-        behavior: "smooth"
-      });
-    });
-
-  }
-
-
-  /* REVEAL ANIMATION */
-
-  const revealElements =
-    document.querySelectorAll(".reveal");
-
-  if ("IntersectionObserver" in window) {
-
-    const revealObserver = new IntersectionObserver(
-      function (entries, observer) {
-
-        entries.forEach(function (entry) {
-
-          if (entry.isIntersecting) {
-            entry.target.classList.add("active");
-            observer.unobserve(entry.target);
-          }
-
-        });
-
-      },
-      {
-        threshold: 0.12
-      }
-    );
-
-    revealElements.forEach(function (element) {
-      revealObserver.observe(element);
-    });
-
-  } else {
-
-    revealElements.forEach(function (element) {
-      element.classList.add("active");
-    });
-
-  }
-
-
-  /* CURRENT YEAR */
-
-  const yearElement =
-    document.getElementById("currentYear");
-
-  if (yearElement) {
-    yearElement.textContent = new Date().getFullYear();
-  }
-
-});
-
-
-/* =========================================
-   PART 20 — FINAL WEBSITE SAFETY CHECKS
-========================================= */
-
-document.addEventListener("DOMContentLoaded", function () {
-
-  /* Prevent accidental empty navigation links */
-
-  document.querySelectorAll('a[href="#"]').forEach(function (link) {
-
-    link.addEventListener("click", function (event) {
-      event.preventDefault();
-    });
-
-  });
-
-
-  /* Image fallback */
-
-  document.querySelectorAll("img").forEach(function (img) {
-
-    img.addEventListener("error", function () {
-      this.classList.add("image-error");
-    });
-
-  });
-
-
-  /* Payment display initialization */
-
-  if (typeof updatePaymentDisplay === "function") {
-    updatePaymentDisplay();
-  }
-
-});
-
-
-/* =========================================
-   END OF JESSA DIGITAL STUDIO SCRIPTS
-========================================= */
+/* CURRENT YEAR */
+document.getElementById("currentYear").textContent = new Date().getFullYear();
 </script>
 
 </body>
 </html>
-
-
-
-   
-   
-     
-
-   
-
-   
-
-         
-       
-
-     
-
-
-   
-   
-  
