@@ -1262,10 +1262,10 @@ img {
         <div class="project-image">
 
           <img
-            src="https://images.unsplash.com/photo-1501339842237-6c7b1f1d3d6e?auto=format&fit=crop&w=1000&q=85"
-            alt="Maison Café website preview"
-            loading="lazy"
-          >
+  src="https://images.unsplash.com/photo-1445116572660-236099ec97a0?auto=format&fit=crop&w=1000&q=85"
+  alt="Maison Café website preview"
+  loading="lazy"
+>
 
           <span class="project-category">PREMIUM CAFÉ</span>
 
@@ -1366,10 +1366,10 @@ img {
         <div class="project-image">
 
           <img
-            src="https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&w=1000&q=85"
-            alt="Lumière Beauty and Spa salon website preview"
-            loading="lazy"
-          >
+  src="https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&w=1000&q=85"
+  alt="Lumière Beauty and Spa salon website preview"
+  loading="lazy"
+>
 
           <span class="project-category">BEAUTY & SPA</span>
 
@@ -1398,11 +1398,13 @@ img {
           </div>
 
           <a
-            href="#contact"
-            class="project-link"
-          >
-            Explore Salon Demo ↗
-          </a>
+  href="https://jessadaneliz49-hash.github.io/Lumiere-Beauty-Spa/"
+  class="project-link"
+  target="_blank"
+  rel="noopener noreferrer"
+>
+  Explore Salon Demo ↗
+</a>
 
         </div>
 
@@ -1753,6 +1755,49 @@ img {
     min-height: auto;
   }
 
+}
+
+/* =================================
+   PACKAGE CARDS - INDIVIDUAL COLORS
+================================= */
+
+/* BASIC - SOFT BEIGE */
+.package-card:nth-child(1) {
+  background: #f3eadc !important;
+  border: 1px solid #dfcdb5 !important;
+  color: #594735;
+}
+
+/* PREMIUM - ELEGANT GOLD */
+.package-card:nth-child(2) {
+  background: linear-gradient(145deg, #f5e6bd, #e8d09a) !important;
+  border: 1px solid #c9a85e !important;
+  color: #59431f;
+}
+
+/* CUSTOMIZED - MUTED ROSE / BROWN */
+.package-card:nth-child(3) {
+  background: #eadbd5 !important;
+  border: 1px solid #c9aaa0 !important;
+  color: #5c4039;
+}
+
+/* TEXT COLORS */
+.package-card h3,
+.package-card p,
+.package-card li,
+.package-card small {
+  color: inherit;
+}
+
+/* DIVIDER */
+.package-card .package-divider {
+  background: rgba(100, 75, 50, 0.2);
+}
+
+/* BUTTON */
+.package-card .package-button {
+  border-color: #98764e;
 }
 
 </style>
@@ -4006,7 +4051,7 @@ document.getElementById("customerOrderForm")
 const paymentQR = {
 
   GCash: {
-    image: "gcash-qr.png",
+    image: "GCash-MyQR-01122026204045.PNG.jpg",
     name: "GCash",
     description: "Scan the QR code using your GCash app."
   },
@@ -4022,7 +4067,6 @@ const paymentQR = {
     name: "HelloMoney",
     description: "Scan the HelloMoney QR code."
   }
-
 };
 
 
@@ -4113,29 +4157,34 @@ function updatePaymentDisplay() {
   }
 
 
-  if(method === "PayPal") {
 
-    qrContainer.innerHTML = `
-      <div class="qr-display">
+if(method === "PayPal") {
 
-        <h4>PayPal International Payment</h4>
+  qrContainer.innerHTML = `
+    <div class="qr-display">
 
-        <p>
-          Complete your payment using the official
-          PayPal payment link provided by Jessa Digital Studio.
-        </p>
+      <h4>PayPal International Payment</h4>
 
-        <p style="margin-top:15px">
-          PayPal payment link will be added after
-          your official PayPal.me URL is provided.
-        </p>
+      <p>
+        Scan the QR code below using your PayPal app.
+      </p>
 
-      </div>
-    `;
+      <img
+        src="paypal-qr.png"
+        alt="PayPal QR Code"
+        style="width:220px; max-width:100%; height:auto; display:block; margin:20px auto; border-radius:10px;"
+      >
 
-    return;
+      <p>
+        Please verify the recipient and amount before completing payment.
+      </p>
 
-  }
+    </div>
+  `;
+
+  return;
+}
+
 
 
   const info = paymentQR[method];
