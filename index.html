@@ -2406,8 +2406,7 @@ function updatePaymentDisplay() {
 
   }
 
-
-  /* PAYMENT METHOD INFORMATION */
+/* PAYMENT METHOD INFORMATION */
 
   const info = paymentQR[method];
 
@@ -2421,7 +2420,314 @@ function updatePaymentDisplay() {
     `;
 
     return;
+  }
 
+
+  /* DISPLAY QR CODE */
+
+  qrContainer.innerHTML = `
+    <div class="qr-display">
+
+      <h4>${info.name} Payment QR</h4>
+
+      <p>${info.description}</p>
+  <img
+        src="${info.image}"
+        alt="${info.name} payment QR code"
+        loading="eager"
+        onerror="
+          this.style.display='none';
+          this.nextElementSibling.style.display='block';
+        "
+      >
+
+      <div class="qr-missing" style="display:none;">
+  <strong>QR Image Not Found</strong>
+
+        <p>
+          Please check that the image filename matches
+          the file uploaded to your GitHub repository.
+        </p>
+
+        <p>
+          Expected file: ${info.image}
+        </p>
+
+      </div>
+
+      <p>
+        Before sending payment, verify the recipient name
+        and amount in your payment app.
+      </p>
+
+    </div>
+  `;
+}
+
+
+/* INITIAL PAYMENT DISPLAY */
+
+updatePaymentDisplay();
+   
+   </script>
+
+<!-- =========================================
+     PART 14 — COMPLETE PAYMENT DISPLAY
+========================================= -->
+
+<style>
+.qr-container {
+  width: 100%;
+  min-height: 320px;
+  margin: 20px 0 10px;
+  padding: 22px 15px;
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  overflow: hidden;
+}
+
+.qr-display {
+  width: 100%;
+  max-width: 420px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.qr-display img {
+  display: block;
+  width: min(100%, 300px);
+  height: auto;
+  aspect-ratio: 1 / 1;
+  object-fit: contain;
+  background: #fff;
+  padding: 8px;
+  margin: 18px auto;
+  border: 1px solid #e5dfd5;
+  border-radius: 10px;
+}
+
+.qr-display h4 {
+  font-family: 'Playfair Display', serif;
+  color: var(--brown);
+  font-size: 20px;
+  margin-bottom: 10px;
+}
+
+.qr-display p {
+  font-size: 12px;
+  line-height: 1.8;
+  color: var(--muted);
+}
+
+.qr-placeholder {
+  width: 100%;
+  padding: 25px 15px;
+  text-align: center;
+}
+
+.qr-placeholder-icon {
+  font-size: 42px;
+  margin-bottom: 12px;
+  color: var(--gold);
+}
+
+.qr-placeholder h4 {
+  color: var(--brown);
+  margin-bottom: 10px;
+}
+
+.qr-placeholder p {
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+.qr-missing {
+  padding: 15px;
+  color: #a34d3e;
+  font-size: 11px;
+  line-height: 1.8;
+}
+
+@media (max-width: 600px) {
+  .payment-form-card,
+  .payment-information {
+    padding: 20px 16px;
+  }
+
+  .qr-container {
+    min-height: 280px;
+    padding: 15px 10px;
+  }
+
+  .qr-display img {
+    width: min(100%, 270px);
+  }
+}
+</style>
+
+<script>
+/* =================================
+   PAYMENT QR CODE SETTINGS
+================================= */
+
+const paymentQR = {
+  GCash: {
+    image: "GCash-MyQR-01122026204045.PNG.jpg",
+    name: "GCash",
+    description: "Scan this QR code using your GCash app."
+  },
+
+  MariBank: {
+    image: "maribank-qr.png",
+    name: "MariBank",
+    description: "Scan this QR code using your MariBank app."
+  },
+
+  HelloMoney: {
+    image: "hellomoney-qr.png",
+    name: "HelloMoney",
+    description: "Scan this QR code using your HelloMoney app."
+  },
+
+  PayPal: {
+    image: "paypal-qr.png",
+    name: "PayPal",
+    description: "Scan this QR code using your PayPal app."
+  }
+};
+
+
+/* =================================
+   PAYMENT ELEMENTS
+================================= */
+
+const paymentCurrencySelect =
+  document.getElementById("paymentCurrency");
+
+const paymentMethodSelect =
+  document.getElementById("paymentMethod");
+
+
+/* =================================
+   UPDATE PAYMENT DISPLAY
+================================= */
+
+function updatePaymentDisplay() {
+
+  const method = paymentMethodSelect?.value || "";
+  const currency = paymentCurrencySelect?.value || "PHP";
+
+  const qrContainer =
+    document.getElementById("qrContainer");
+
+  const packageElement =
+    document.getElementById("paymentPackage");
+
+  const totalElement =
+    document.getElementById("paymentTotal");
+
+  const downpaymentElement =
+    document.getElementById("paymentDownpayment");
+
+  const balanceElement =
+    document.getElementById("paymentBalance");
+
+  const amountElement =
+    document.getElementById("paymentAmount");
+
+  const currentPrice =
+    typeof selectedPrice !== "undefined"
+      ? Number(selectedPrice) || 0
+      : 0;
+
+  const currentPackage =
+    typeof selectedPackage !== "undefined"
+      ? selectedPackage
+      : "";
+
+  const amount = window.pendingWebsiteOrder
+    ? Number(window.pendingWebsiteOrder.downpayment) || 0
+    : Math.ceil(currentPrice / 2);
+
+  const balance = window.pendingWebsiteOrder
+    ? Number(window.pendingWebsiteOrder.balance) || 0
+    : currentPrice - amount;
+
+  const total = currentPrice;
+
+
+  if (packageElement) {
+    packageElement.textContent =
+      currentPackage || "No package selected";
+  }
+
+  if (totalElement) {
+    totalElement.textContent =
+      currency === "USD"
+        ? "USD equivalent – confirm exchange rate"
+        : "₱" + total.toLocaleString("en-PH");
+  }
+
+  if (downpaymentElement) {
+    downpaymentElement.textContent =
+      currency === "USD"
+        ? "USD equivalent"
+        : "₱" + amount.toLocaleString("en-PH");
+  }
+
+  if (balanceElement) {
+    balanceElement.textContent =
+      currency === "USD"
+        ? "USD equivalent"
+        : "₱" + balance.toLocaleString("en-PH");
+  }
+
+  if (amountElement) {
+    amountElement.textContent =
+      currency === "USD"
+        ? "USD equivalent – confirm amount"
+        : "₱" + amount.toLocaleString("en-PH");
+  }
+
+
+  if (!qrContainer) return;
+
+
+  /* NO PAYMENT METHOD */
+
+  if (!method) {
+    qrContainer.innerHTML = `
+      <div class="qr-placeholder">
+        <div class="qr-placeholder-icon">▦</div>
+        <h4>Choose a Payment Method</h4>
+        <p>
+          Your selected payment QR code or instructions
+          will appear here.
+        </p>
+      </div>
+    `;
+    return;
+  }
+
+
+  /* PAYMENT INFORMATION */
+
+  const info = paymentQR[method];
+
+  if (!info) {
+    qrContainer.innerHTML = `
+      <div class="qr-missing">
+        Payment method information is unavailable.
+        Please select another payment method.
+      </div>
+    `;
+    return;
   }
 
 
@@ -2445,18 +2751,11 @@ function updatePaymentDisplay() {
       >
 
       <div class="qr-missing" style="display:none;">
-
         <strong>QR Image Not Found</strong>
-
         <p>
-          Please check that the image filename matches
-          the file uploaded to your GitHub repository.
+          Please check the image filename in your GitHub repository.
         </p>
-
-        <p>
-          Expected file: ${info.image}
-        </p>
-
+        <p>Expected file: ${info.image}</p>
       </div>
 
       <p>
@@ -2466,15 +2765,748 @@ function updatePaymentDisplay() {
 
     </div>
   `;
-
 }
 
 
-/* INITIAL PAYMENT DISPLAY */
+/* =================================
+   CURRENCY CHANGE
+================================= */
+
+if (paymentCurrencySelect) {
+  paymentCurrencySelect.addEventListener("change", function() {
+
+    if (this.value === "USD") {
+      if (paymentMethodSelect) {
+        paymentMethodSelect.value = "PayPal";
+      }
+    } else if (
+      paymentMethodSelect &&
+      paymentMethodSelect.value === "PayPal"
+    ) {
+      paymentMethodSelect.value = "";
+    }
+
+    updatePaymentDisplay();
+  });
+}
+
+
+/* =================================
+   PAYMENT METHOD CHANGE
+================================= */
+
+if (paymentMethodSelect) {
+  paymentMethodSelect.addEventListener(
+    "change",
+    updatePaymentDisplay
+  );
+}
+
+
+/* =================================
+   INITIAL PAYMENT DISPLAY
+================================= */
 
 updatePaymentDisplay();
 
+</script>
 
+<!-- =========================================
+     PART 15 — SUPABASE PAYMENT SUBMISSION
+========================================= -->
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<script>
+/* =========================================
+   SUPABASE CONNECTION
+========================================= */
+
+const SUPABASE_URL =
+  "https://eoqjxqpdvwnlwvaehbfq.supabase.co";
+
+const SUPABASE_KEY =
+  "PASTE_YOUR_SUPABASE_PUBLISHABLE_KEY_HERE";
+
+const supabaseClient = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY
+);
+
+
+/* =========================================
+   PAYMENT FORM SUBMISSION
+========================================= */
+
+document.addEventListener("DOMContentLoaded", function () {
+
+  const orderForm =
+    document.getElementById("customerOrderForm");
+
+  if (!orderForm) {
+    console.error("Customer order form not found.");
+    return;
+  }
+
+  orderForm.addEventListener("submit", async function (event) {
+
+    event.preventDefault();
+
+    const submitButton =
+      orderForm.querySelector('[type="submit"]');
+
+    if (submitButton) {
+      submitButton.disabled = true;
+      submitButton.textContent = "Submitting...";
+    }
+
+    try {
+
+      /* CUSTOMER DETAILS */
+
+      const customerName =
+        document.getElementById("customerName")?.value.trim() || "";
+
+      const customerEmail =
+        document.getElementById("customerEmail")?.value.trim() || "";
+
+      const customerPhone =
+        document.getElementById("customerPhone")?.value.trim() || "";
+
+      const customerCountry =
+        document.getElementById("customerCountry")?.value.trim() || "";
+
+      /* PAYMENT DETAILS */
+
+      const paymentCurrency =
+        document.getElementById("paymentCurrency")?.value || "PHP";
+
+      const paymentMethod =
+        document.getElementById("paymentMethod")?.value || "";
+
+      const paymentReference =
+        document.getElementById("paymentReference")?.value.trim() || "";
+
+      const proofInput =
+        document.getElementById("paymentProof");
+
+      const proofFile =
+        proofInput?.files?.[0] || null;
+
+      /* ORDER DETAILS */
+
+      const packageName =
+        typeof selectedPackage !== "undefined"
+          ? selectedPackage
+          : "";
+
+      const projectTotal =
+        typeof selectedPrice !== "undefined"
+          ? Number(selectedPrice) || 0
+          : 0;
+
+      const amountPaid =
+        window.pendingWebsiteOrder
+          ? Number(window.pendingWebsiteOrder.downpayment) || 0
+          : Math.ceil(projectTotal / 2);
+
+      const orderRequirements =
+        document.getElementById("orderRequirements")?.value.trim() || "";
+
+      /* VALIDATION */
+
+      if (!customerName || !customerEmail || !customerPhone) {
+        alert("Please complete all required customer details.");
+        return;
+      }
+
+      if (!packageName || projectTotal <= 0) {
+        alert("Please select a website package first.");
+        return;
+      }
+
+      if (!paymentMethod) {
+        alert("Please select a payment method.");
+        return;
+      }
+
+      if (!paymentReference) {
+        alert("Please enter your payment reference number.");
+        return;
+      }
+
+      if (!proofFile) {
+        alert("Please upload your payment proof.");
+        return;
+      }
+
+      const allowedTypes = [
+        "image/jpeg",
+        "image/png",
+        "image/webp",
+        "application/pdf"
+      ];
+
+      if (!allowedTypes.includes(proofFile.type)) {
+        alert("Please upload JPG, PNG, WEBP, or PDF only.");
+        return;
+      }
+
+      if (proofFile.size > 5 * 1024 * 1024) {
+        alert("Payment proof must not exceed 5 MB.");
+        return;
+      }
+
+      if (paymentCurrency === "USD" && paymentMethod !== "PayPal") {
+        alert("Please use PayPal for USD payments.");
+        return;
+      }
+
+      if (paymentCurrency === "PHP" && paymentMethod === "PayPal") {
+        alert("Please select a PHP payment method.");
+        return;
+      }
+
+
+      /* =================================
+         UPLOAD PAYMENT PROOF
+      ================================= */
+
+      const fileExtension =
+        proofFile.name.split(".").pop().toLowerCase();
+
+      const safeFileName =
+        "proof-" +
+        Date.now() +
+        "-" +
+        Math.random().toString(36).slice(2, 10) +
+        "." +
+        fileExtension;
+
+      const proofFilePath = safeFileName;
+
+      const { data: uploadData, error: uploadError } =
+        await supabaseClient.storage
+          .from("payment-proofs")
+          .upload(proofFilePath, proofFile, {
+            cacheControl: "3600",
+            upsert: false,
+            contentType: proofFile.type
+          });
+
+      if (uploadError) {
+        throw new Error(
+          "Payment proof upload failed: " + uploadError.message
+        );
+      }
+
+
+      /* =================================
+         SAVE CUSTOMER ORDER
+      ================================= */
+
+      const orderData = {
+        customer_name: customerName,
+        customer_email: customerEmail,
+        customer_phone: customerPhone,
+        customer_country: customerCountry,
+
+        package_name: packageName,
+        project_total: projectTotal,
+        amount_paid: amountPaid,
+        currency: paymentCurrency,
+
+        payment_method: paymentMethod,
+        payment_reference: paymentReference,
+        proof_file_path: uploadData.path,
+
+        order_requirements: orderRequirements,
+        status: "Pending"
+      };
+
+      const { data: savedOrder, error: orderError } =
+        await supabaseClient
+          .from("website_payments")
+          .insert([orderData])
+          .select("id")
+          .single();
+
+      if (orderError) {
+        throw new Error(
+          "Order submission failed: " + orderError.message
+        );
+      }
+
+
+      /* =================================
+         SUCCESS MESSAGE
+      ================================= */
+
+      alert(
+        "Your website order has been submitted successfully!\n\n" +
+        "Order Reference: " + savedOrder.id + "\n" +
+        "Package: " + packageName + "\n" +
+        "Payment Status: Pending\n\n" +
+        "Your payment will be reviewed before your project is confirmed."
+      );
+
+      orderForm.reset();
+
+      if (typeof updatePaymentDisplay === "function") {
+        updatePaymentDisplay();
+      }
+
+    } catch (error) {
+
+      console.error("Payment submission error:", error);
+
+      alert(
+        "Unable to submit your order.\n\n" +
+        error.message +
+        "\n\nPlease check your information and try again."
+      );
+
+    } finally {
+
+      if (submitButton) {
+        submitButton.disabled = false;
+        submitButton.textContent = "Submit Order";
+      }
+
+    }
+
+  });
+
+});
+</script>
+<!-- =========================================
+     PART 16 — PAYMENT PROOF PREVIEW
+========================================= -->
+
+<style>
+.proof-preview {
+  display: none;
+  margin-top: 15px;
+  padding: 15px;
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+
+.proof-preview.active {
+  display: block;
+}
+
+.proof-preview img {
+  display: block;
+  width: 100%;
+  max-width: 260px;
+  max-height: 300px;
+  object-fit: contain;
+  margin: 15px auto;
+  border-radius: 8px;
+}
+
+.proof-file-info {
+  text-align: center;
+  font-size: 12px;
+  color: var(--muted);
+  line-height: 1.8;
+  overflow-wrap: anywhere;
+}
+
+.proof-remove {
+  display: block;
+  margin: 12px auto 0;
+  padding: 9px 16px;
+  border: 1px solid #b77b68;
+  border-radius: 7px;
+  background: transparent;
+  color: #9b5545;
+  cursor: pointer;
+}
+
+.proof-error {
+  color: #a34d3e;
+  font-size: 12px;
+  line-height: 1.7;
+  text-align: center;
+}
+
+.payment-submit:disabled {
+  opacity: .6;
+  cursor: not-allowed;
+}
+</style>
+
+<script>
+/* =========================================
+   PAYMENT PROOF PREVIEW
+========================================= */
+
+document.addEventListener("DOMContentLoaded", function () {
+
+  const proofInput = document.getElementById("paymentProof");
+  const preview = document.getElementById("proofPreview");
+
+  if (!proofInput || !preview) return;
+
+  const allowedTypes = [
+    "image/jpeg",
+    "image/png",
+    "image/webp",
+    "application/pdf"
+  ];
+
+  const maxSize = 5 * 1024 * 1024;
+  let previewURL = null;
+
+  function clearPreview() {
+    if (previewURL) {
+      URL.revokeObjectURL(previewURL);
+      previewURL = null;
+    }
+
+    preview.innerHTML = "";
+    preview.classList.remove("active");
+  }
+
+  proofInput.addEventListener("change", function () {
+
+    clearPreview();
+
+    const file = this.files && this.files[0];
+
+    if (!file) return;
+
+    if (!allowedTypes.includes(file.type)) {
+      this.value = "";
+      preview.innerHTML =
+        '<p class="proof-error">Invalid file. Please upload JPG, PNG, WEBP, or PDF.</p>';
+      preview.classList.add("active");
+      return;
+    }
+
+    if (file.size > maxSize) {
+      this.value = "";
+      preview.innerHTML =
+        '<p class="proof-error">File exceeds the maximum size of 5 MB.</p>';
+      preview.classList.add("active");
+      return;
+    }
+
+    previewURL = URL.createObjectURL(file);
+
+    const fileSize = (file.size / 1024 / 1024).toFixed(2);
+
+    let previewContent = `
+      <div class="proof-file-info">
+        <strong>Selected Payment Proof</strong>
+        <p>${file.name.replace(/[&<>"']/g, "")}</p>
+        <p>${fileSize} MB</p>
+      </div>
+    `;
+
+    if (file.type === "application/pdf") {
+      previewContent += `
+        <div style="text-align:center;font-size:42px;margin:15px;">
+          📄
+        </div>
+        <p class="proof-file-info">PDF ready for submission.</p>
+      `;
+    } else {
+      previewContent += `
+        <img src="${previewURL}" alt="Payment proof preview">
+      `;
+    }
+
+    previewContent += `
+      <button type="button" class="proof-remove">
+        Remove File
+      </button>
+    `;
+
+    preview.innerHTML = previewContent;
+    preview.classList.add("active");
+
+    const removeButton = preview.querySelector(".proof-remove");
+
+    removeButton.addEventListener("click", function () {
+      proofInput.value = "";
+      clearPreview();
+    });
+
+  });
+
+});
+
+
+/* =========================================
+   PART 17 — PAYMENT FORM CONNECTION
+========================================= */
+
+/*
+  The payment button in Part 13 uses:
+  onclick="submitPaymentForReview()"
+
+  This function connects that button to the
+  customer order form handled in Part 15.
+*/
+
+window.submitPaymentForReview = function () {
+
+  const orderForm =
+    document.getElementById("customerOrderForm");
+
+  const agreement =
+    document.getElementById("paymentAgreement");
+
+  const paymentReference =
+    document.getElementById("paymentReference");
+
+  const paymentProof =
+    document.getElementById("paymentProof");
+
+  const paymentMethod =
+    document.getElementById("paymentMethod");
+
+  if (!orderForm) {
+    alert("Customer order form was not found. Please check the form section.");
+    return;
+  }
+
+  if (!agreement || !agreement.checked) {
+    alert("Please confirm the payment information before submitting.");
+    return;
+  }
+
+  if (!paymentMethod || !paymentMethod.value) {
+    alert("Please select a payment method.");
+    return;
+  }
+
+  if (!paymentReference || !paymentReference.value.trim()) {
+    alert("Please enter your transaction reference number.");
+    return;
+  }
+
+  if (!paymentProof || !paymentProof.files.length) {
+    alert("Please upload your proof of payment.");
+    return;
+  }
+
+  /*
+    Trigger the submit listener from Part 15.
+    That listener handles validation and upload.
+  */
+
+  orderForm.dispatchEvent(
+    new Event("submit", {
+      bubbles: true,
+      cancelable: true
+    })
+  );
+
+};
+
+
+/* =========================================
+   PART 18 — PAYMENT CURRENCY PROTECTION
+========================================= */
+
+document.addEventListener("DOMContentLoaded", function () {
+
+  const currency =
+    document.getElementById("paymentCurrency");
+
+  const method =
+    document.getElementById("paymentMethod");
+
+  if (!currency || !method) return;
+
+  function validateCurrencyMethod() {
+
+    if (currency.value === "USD") {
+      method.value = "PayPal";
+    }
+
+    if (
+      currency.value === "PHP" &&
+      method.value === "PayPal"
+    ) {
+      method.value = "";
+    }
+
+    if (typeof updatePaymentDisplay === "function") {
+      updatePaymentDisplay();
+    }
+  }
+
+  currency.addEventListener("change", validateCurrencyMethod);
+
+});
+
+
+/* =========================================
+   PART 19 — WEBSITE INTERACTIONS
+========================================= */
+
+document.addEventListener("DOMContentLoaded", function () {
+
+  /* MOBILE NAVIGATION */
+
+  const menuToggle =
+    document.querySelector(".menu-toggle");
+
+  const navLinks =
+    document.querySelector(".nav-links");
+
+  if (menuToggle && navLinks) {
+
+    menuToggle.addEventListener("click", function () {
+      navLinks.classList.toggle("active");
+      menuToggle.classList.toggle("active");
+
+      const expanded =
+        menuToggle.getAttribute("aria-expanded") === "true";
+
+      menuToggle.setAttribute(
+        "aria-expanded",
+        String(!expanded)
+      );
+    });
+
+    navLinks.querySelectorAll("a").forEach(function (link) {
+
+      link.addEventListener("click", function () {
+        navLinks.classList.remove("active");
+        menuToggle.classList.remove("active");
+        menuToggle.setAttribute("aria-expanded", "false");
+      });
+
+    });
+
+  }
+
+
+  /* BACK TO TOP */
+
+  const backToTop =
+    document.getElementById("backToTop");
+
+  if (backToTop) {
+
+    window.addEventListener("scroll", function () {
+      backToTop.classList.toggle(
+        "show",
+        window.scrollY > 400
+      );
+    });
+
+    backToTop.addEventListener("click", function () {
+      window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+      });
+    });
+
+  }
+
+
+  /* REVEAL ANIMATION */
+
+  const revealElements =
+    document.querySelectorAll(".reveal");
+
+  if ("IntersectionObserver" in window) {
+
+    const revealObserver = new IntersectionObserver(
+      function (entries, observer) {
+
+        entries.forEach(function (entry) {
+
+          if (entry.isIntersecting) {
+            entry.target.classList.add("active");
+            observer.unobserve(entry.target);
+          }
+
+        });
+
+      },
+      {
+        threshold: 0.12
+      }
+    );
+
+    revealElements.forEach(function (element) {
+      revealObserver.observe(element);
+    });
+
+  } else {
+
+    revealElements.forEach(function (element) {
+      element.classList.add("active");
+    });
+
+  }
+
+
+  /* CURRENT YEAR */
+
+  const yearElement =
+    document.getElementById("currentYear");
+
+  if (yearElement) {
+    yearElement.textContent = new Date().getFullYear();
+  }
+
+});
+
+
+/* =========================================
+   PART 20 — FINAL WEBSITE SAFETY CHECKS
+========================================= */
+
+document.addEventListener("DOMContentLoaded", function () {
+
+  /* Prevent accidental empty navigation links */
+
+  document.querySelectorAll('a[href="#"]').forEach(function (link) {
+
+    link.addEventListener("click", function (event) {
+      event.preventDefault();
+    });
+
+  });
+
+
+  /* Image fallback */
+
+  document.querySelectorAll("img").forEach(function (img) {
+
+    img.addEventListener("error", function () {
+      this.classList.add("image-error");
+    });
+
+  });
+
+
+  /* Payment display initialization */
+
+  if (typeof updatePaymentDisplay === "function") {
+    updatePaymentDisplay();
+  }
+
+});
+
+
+/* =========================================
+   END OF JESSA DIGITAL STUDIO SCRIPTS
+========================================= */
+</script>
+
+</body>
+</html>
 
 
 
