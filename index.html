@@ -759,47 +759,70 @@ img {
   }
 
   .about-highlights {
-    grid-template-columns: 1fr;
+      grid-template-columns: 1fr;
   }
 
 }
+/* SKILLS LOGO DESIGN */
 
-/* Accessibility */
-
-@media(prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
-    animation-duration: .01ms !important;
-    transition-duration: .01ms !important;
-    scroll-behavior: auto !important;
-  }
+.skill-logo {
+  display: block;
+  width: 55px;
+  height: 55px;
+  object-fit: contain;
+  margin: 0 auto 16px;
 }
-/* FIX HIDDEN WEBSITE SECTIONS */
 
-.reveal {
-  opacity: 1 !important;
-  visibility: visible !important;
-  transform: none !important;
+.skill-card {
+  min-height: 170px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 25px 15px;
+}
+
+.skill-card h3 {
+  margin-bottom: 8px;
+}
+
+.skill-card span {
+  display: block;
+  text-align: center;
+}
+
+.skills-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px;
+}
+
+@media (max-width: 700px) {
+  .skills-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+  }
 }
 </style>
 </head>
 
 <body>
 
-<!-- =================================
-     NAVIGATION
-================================= -->
+<!-- NAVIGATION -->
 
 <nav class="navbar">
   <div class="container nav-inner">
 
     <a href="#home" class="logo">
-      Jessa<span>.</span>
-      <small>Digital Studio</small>
+      Jessa <span>Digital Studio</span>
+      <small>WEB DESIGN & DIGITAL SOLUTIONS</small>
     </a>
 
-    <button class="menu-toggle"
+    <button
+      class="menu-toggle"
       id="menuToggle"
-      aria-label="Open navigation"
+      aria-label="Toggle navigation"
       aria-expanded="false">
       ☰
     </button>
@@ -821,7 +844,7 @@ img {
   </div>
 </nav>
 
-
+   
 <!-- =================================
      HERO SECTION
 ================================= -->
@@ -1030,70 +1053,211 @@ img {
 
     <div class="services-grid">
 
+      
+<div class="service-card reveal">
+
+  <img class="service-image"
+    src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=900&q=85"
+    alt="Website design and development"
+    loading="lazy">
+
+  <h3>Website Design & Development</h3>
+
+  <p>
+    Beautiful, responsive, and user-friendly websites
+    designed to showcase your brand and services.
+  </p>
+
+  <span class="service-number">01 / WEB DESIGN</span>
+
+</div>
+
+
+      
+<div class="service-card reveal">
+
+  <img class="service-image"
+    src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=900&q=85"
+    alt="Personal portfolio website"
+    loading="lazy">
+
+  <h3>Personal Portfolio Websites</h3>
+
+  <p>
+    Professional online portfolios for freelancers,
+    professionals, creatives, and job seekers.
+  </p>
+
+  <span class="service-number">02 / PORTFOLIO</span>
+
+</div>
+
+
+      
+<div class="service-card reveal">
+
+  <img class="service-image"
+    src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=900&q=85"
+    alt="Business website workspace"
+    loading="lazy">
+
+  <h3>Business Websites</h3>
+
+  <p>
+    Online business platforms for cafés, restaurants,
+    salons, and other small businesses.
+  </p>
+
+  <span class="service-number">03 / BUSINESS</span>
+
+</div>
+
+
+      
+<div class="service-card reveal">
+
+  <img class="service-image"
+    src="https://images.unsplash.com/photo-1611262588024-d12430b98920?auto=format&fit=crop&w=900&q=85"
+    alt="Social media management and content creation"
+    loading="lazy">
+
+  <h3>Social Media Management</h3>
+
+  <p>
+    Creative content planning, social media graphics,
+    and digital branding to strengthen your online presence.
+  </p>
+
+  <span class="service-number">04 / SOCIAL MEDIA</span>
+
+</div>
+
+
+      
+<div class="service-card reveal">
+
+  <img class="service-image"
+    src="https://images.unsplash.com/photo-1574717024653-61fd2cf4d44d?auto=format&fit=crop&w=900&q=85"
+    alt="Video editing workspace"
+    loading="lazy">
+
+  <h3>Video Editing</h3>
+
+  <p>
+    Engaging short-form videos and promotional content
+    for TikTok, Instagram Reels, and other platforms.
+  </p>
+
+  <span class="service-number">05 / VIDEO CONTENT</span>
+
+</div>
+
+
+      
+<div class="service-card reveal">
+
+  <img class="service-image"
+    src="https://images.unsplash.com/photo-1558655146-d09347e92766?auto=format&fit=crop&w=900&q=85"
+    alt="Customized digital solutions"
+    loading="lazy">
+
+  <h3>Customized Digital Solutions</h3>
+
+  <p>
+    Tailored website features, additional integrations,
+    and personalized digital experiences based on your needs.
+  </p>
+
+  <span class="service-number">06 / CUSTOM SOLUTIONS</span>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+
+
+
+<!-- =================================
+     SERVICES SECTION
+================================= -->
+
+<section class="section" id="services">
+  <div class="container">
+
+    <div class="reveal">
+      <div class="section-label">What I offer</div>
+      <h2 class="section-title">
+        Creative Services for
+        <span class="gold-text">Your Digital Growth.</span>
+      </h2>
+      <p class="section-description">
+        Thoughtfully crafted digital solutions designed to help
+        businesses, entrepreneurs, and personal brands stand out.
+      </p>
+    </div>
+
+    <div class="services-grid">
+
       <div class="service-card reveal">
-        <div class="service-icon">✧</div>
+        <img class="service-image"
+          src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=900&q=85"
+          alt="Website design and development" loading="lazy">
         <h3>Website Design & Development</h3>
-        <p>
-          Beautiful, responsive, and user-friendly websites
-          designed to showcase your brand and services.
-        </p>
+        <p>Beautiful, responsive, and user-friendly websites designed to showcase your brand and services.</p>
         <span class="service-number">01 / WEB DESIGN</span>
       </div>
 
       <div class="service-card reveal">
-        <div class="service-icon">♡</div>
+        <img class="service-image"
+          src="https://images.unsplash.com/photo- portfolio-placeholder?auto=format&fit=crop&w=900&q=85"
+          alt="Personal portfolio website" loading="lazy">
         <h3>Personal Portfolio Websites</h3>
-        <p>
-          Professional online portfolios for freelancers,
-          professionals, creatives, and job seekers.
-        </p>
+        <p>Professional online portfolios for freelancers, professionals, creatives, and job seekers.</p>
         <span class="service-number">02 / PORTFOLIO</span>
       </div>
 
       <div class="service-card reveal">
-        <div class="service-icon">✦</div>
+        <img class="service-image"
+          src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=900&q=85"
+          alt="Business website workspace" loading="lazy">
         <h3>Business Websites</h3>
-        <p>
-          Online business platforms for cafés, restaurants,
-          salons, and other small businesses.
-        </p>
+        <p>Online business platforms for cafés, restaurants, salons, and other small businesses.</p>
         <span class="service-number">03 / BUSINESS</span>
       </div>
 
       <div class="service-card reveal">
-        <div class="service-icon">◈</div>
+        <img class="service-image"
+          src="https://images.unsplash.com/photo-1611262588024-d12430b98920?auto=format&fit=crop&w=900&q=85"
+          alt="Social media content management" loading="lazy">
         <h3>Social Media Management</h3>
-        <p>
-          Creative content planning, social media graphics,
-          and digital branding to strengthen your online presence.
-        </p>
+        <p>Creative content planning, social media graphics, and digital branding to strengthen your online presence.</p>
         <span class="service-number">04 / SOCIAL MEDIA</span>
       </div>
 
       <div class="service-card reveal">
-        <div class="service-icon">▶</div>
+        <img class="service-image"
+          src="https://images.unsplash.com/photo-1574717024653-61fd2cf4d44d?auto=format&fit=crop&w=900&q=85"
+          alt="Video editing workspace" loading="lazy">
         <h3>Video Editing</h3>
-        <p>
-          Engaging short-form videos and promotional content
-          for TikTok, Instagram Reels, and other platforms.
-        </p>
+        <p>Engaging short-form videos and promotional content for TikTok, Instagram Reels, and other platforms.</p>
         <span class="service-number">05 / VIDEO CONTENT</span>
       </div>
 
       <div class="service-card reveal">
-        <div class="service-icon">✧</div>
+        <img class="service-image"
+          src="https://images.unsplash.com/photo-1558655146-d09347e92766?auto=format&fit=crop&w=900&q=85"
+          alt="Creative digital solutions" loading="lazy">
         <h3>Customized Digital Solutions</h3>
-        <p>
-          Tailored website features, additional integrations,
-          and personalized digital experiences based on your needs.
-        </p>
+        <p>Tailored website features, additional integrations, and personalized digital experiences based on your needs.</p>
         <span class="service-number">06 / CUSTOM SOLUTIONS</span>
       </div>
 
     </div>
-
   </div>
-
 </section>
 
 
@@ -1102,16 +1266,13 @@ img {
 ================================= -->
 
 <section class="section skills-section" id="skills">
-
   <div class="container">
 
     <div class="skills-heading reveal">
       <div class="section-label">My capabilities</div>
-
       <h2 class="section-title">
         Skills & <span class="gold-text">Creative Tools.</span>
       </h2>
-
       <p class="section-description">
         A combination of technical skills and creative tools
         used to build engaging digital experiences.
@@ -1121,58 +1282,57 @@ img {
     <div class="skills-grid">
 
       <div class="skill-card reveal">
-        <div class="skill-icon">⌘</div>
+        <img class="skill-logo" src="https://cdn.simpleicons.org/html5/E34F26" alt="HTML5 logo" loading="lazy">
         <h3>HTML5</h3>
         <span>Website Structure</span>
       </div>
 
       <div class="skill-card reveal">
-        <div class="skill-icon">✧</div>
+        <img class="skill-logo" src="https://cdn.simpleicons.org/css/1572B6" alt="CSS3 logo" loading="lazy">
         <h3>CSS3</h3>
         <span>Styling & Layout</span>
       </div>
 
       <div class="skill-card reveal">
-        <div class="skill-icon">JS</div>
+        <img class="skill-logo" src="https://cdn.simpleicons.org/javascript/F7DF1E" alt="JavaScript logo" loading="lazy">
         <h3>JavaScript</h3>
         <span>Website Interactivity</span>
       </div>
 
       <div class="skill-card reveal">
-        <div class="skill-icon">◈</div>
+        <img class="skill-logo" src="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6/svgs/solid/mobile-screen-button.svg" alt="Responsive design icon" loading="lazy">
         <h3>Responsive Design</h3>
         <span>Mobile-Friendly Layouts</span>
       </div>
 
       <div class="skill-card reveal">
-        <div class="skill-icon">✦</div>
+        <img class="skill-logo" src="https://cdn.simpleicons.org/supabase/3FCF8E" alt="Supabase logo" loading="lazy">
         <h3>Supabase</h3>
         <span>Database Integration</span>
       </div>
 
       <div class="skill-card reveal">
-        <div class="skill-icon">C</div>
+        <img class="skill-logo" src="https://cdn.simpleicons.org/canva/00C4CC" alt="Canva logo" loading="lazy">
         <h3>Canva</h3>
         <span>Graphic Design</span>
       </div>
 
       <div class="skill-card reveal">
-        <div class="skill-icon">▶</div>
+        <img class="skill-logo" src="https://cdn.simpleicons.org/capcut/000000" alt="CapCut logo" loading="lazy">
         <h3>CapCut</h3>
         <span>Video Editing</span>
       </div>
 
       <div class="skill-card reveal">
-        <div class="skill-icon">✧</div>
+        <img class="skill-logo" src="https://cdn.simpleicons.org/instagram/E4405F" alt="Social media icon" loading="lazy">
         <h3>Social Media</h3>
         <span>Content Creation</span>
       </div>
 
     </div>
-
   </div>
-
 </section>
+
 
 
 <!-- =================================
