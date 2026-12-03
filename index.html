@@ -2,6 +2,8 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+  
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Jessa Digital Studio | Web Design</title>
@@ -2612,6 +2614,7 @@ if (paymentProofInput) {
 }
 
 
+
 /* =================================
    BOOKING FORM
 ================================= */
@@ -2619,15 +2622,18 @@ if (paymentProofInput) {
 const bookingForm = document.getElementById("bookingForm");
 
 if (bookingForm) {
-
-  bookingForm.addEventListener("submit", function(e) {
-
+  bookingForm.addEventListener("submit", async function (e) {
     e.preventDefault();
+
+    const submitButton = bookingForm.querySelector(
+      'button[type="submit"], input[type="submit"]'
+    );
 
     const name = document.getElementById("clientName").value.trim();
     const email = document.getElementById("clientEmail").value.trim();
     const phone = document.getElementById("clientPhone").value.trim();
 
+    const country = document.getElementById("clientCountry")?.value.trim() || "";
     const brand = document.getElementById("brandName").value.trim();
     const website = document.getElementById("websiteType").value;
     const pack = document.getElementById("packageType").value;
@@ -2642,8 +2648,10 @@ if (bookingForm) {
 
     const payment = document.getElementById("paymentMethod").value;
     const paymentType = document.getElementById("paymentType").value;
-
     const notes = document.getElementById("paymentNotes").value.trim();
+
+    const paymentReference =
+      document.getElementById("paymentReference")?.value.trim() || "";
 
     const proofInput = document.getElementById("paymentProof");
     const proof = proofInput ? proofInput.files[0] : null;
@@ -2670,6 +2678,11 @@ if (bookingForm) {
       return;
     }
 
+    if (proof.size > 5 * 1024 * 1024) {
+      alert("Your payment proof must not exceed 5 MB.");
+      return;
+    }
+
     const amount = Number(price);
 
     const downpayment =
@@ -2677,60 +2690,130 @@ if (bookingForm) {
 
     const remaining = amount - downpayment;
 
-    const symbol = currency === "PHP" ? "₱" : "$";
+    const packageName = website + " - " + pack;
 
-    const subject = "Website Project Inquiry - " + name;
-
-    const body =
-
-      "WEBSITE PROJECT BOOKING INQUIRY\n\n" +
-
-      "CLIENT INFORMATION\n" +
-      "Name: " + name + "\n" +
-      "Email: " + email + "\n" +
-      "Phone: " + phone + "\n" +
-      "Brand: " + brand + "\n\n" +
-
-      "PROJECT DETAILS\n" +
+    const orderRequirements =
+      "Brand: " + brand + "\n" +
       "Website Type: " + website + "\n" +
-      "Package: " + pack + "\n" +
-      "Project Price: " + symbol + amount.toFixed(2) + "\n" +
-      "Currency: " + currency + "\n" +
       "Preferred Start Date: " + start + "\n" +
       "Target Completion: " + deadline + "\n" +
-      "Project Description: " + details + "\n\n" +
-
-      "PAYMENT DETAILS\n" +
-      "Payment Method: " + payment + "\n" +
+      "Project Description: " + details + "\n" +
       "Payment Type: " + paymentType + "\n" +
-      "Downpayment: " + symbol + downpayment.toFixed(2) + "\n" +
-      "Remaining Balance: " + symbol + remaining.toFixed(2) + "\n" +
-      "Additional Notes: " + notes + "\n\n" +
+      "Remaining Balance: " + remaining.toFixed(2) + " " + currency + "\n" +
+      "Additional Notes: " + notes;
 
-      "PAYMENT STATUS: Pending Verification\n\n" +
+    const originalButtonText = submitButton
+      ? submitButton.textContent
+      : "";
 
-      "NOTE: The client must manually attach the proof of payment image before sending this email.\n\n" +
+    try {
+      if (submitButton) {
+        submitButton.disabled = true;
+        submitButton.textContent = "Submitting Booking...";
+      }
 
-      "Jessa Digital Studio";
+      /* UPLOAD PAYMENT PROOF */
 
-    const businessEmail = "jessadaneliz49@gmail.com";
+      const fileExtension = proof.name.split(".").pop();
+      const filePath =
+        Date.now() + "-" + crypto.randomUUID() + "." + fileExtension;
 
-    const mailto =
-      "mailto:" + businessEmail +
-      "?subject=" + encodeURIComponent(subject) +
-      "&body=" + encodeURIComponent(body);
+      const { data: uploadData, error: uploadError } =
+        await supabaseClient.storage
+          .from("payment-proofs")
+          .upload(filePath, proof, {
+            cacheControl: "3600",
+            upsert: false
+          });
 
-    alert(
-      "Your email application will open.\n\n" +
-      "Please manually attach your proof of payment image before sending.\n\n" +
-      "Your booking is not confirmed until your payment is verified."
-    );
+      if (uploadError) {
+        throw new Error("Payment proof upload failed: " + uploadError.message);
+      }
 
-    window.location.href = mailto;
+      /* SAVE BOOKING TO SUPABASE */
 
+      const bookingData = {
+        customer_name: name,
+        customer_email: email,
+        customer_phone: phone,
+        customer_country: country,
+        package_name: packageName,
+        project_total: amount,
+        amount_paid: downpayment,
+        currency: currency,
+        payment_method: payment,
+        payment_reference: paymentReference || notes,
+        proof_file_path: uploadData.path,
+        order_requirements: orderRequirements,
+        status: "Pending Verification"
+      };
+
+      const { data: savedBooking, error: bookingError } =
+        await supabaseClient
+          .from("website_payments")
+          .insert([bookingData])
+          .select()
+          .single();
+
+      if (bookingError) {
+        throw new Error("Booking save failed: " + bookingError.message);
+      }
+
+      /* SEND EMAIL THROUGH EDGE FUNCTION */
+
+      const { data: emailResult, error: emailError } =
+        await supabaseClient.functions.invoke("send-booking-email", {
+          body: {
+            customer_name: name,
+            customer_email: email,
+            customer_phone: phone,
+            package_name: packageName,
+            project_total: amount,
+            amount_paid: downpayment,
+            currency: currency,
+            payment_method: payment,
+            payment_reference: paymentReference || notes,
+            order_requirements: orderRequirements
+          }
+        });
+
+      if (emailError || !emailResult?.success) {
+        console.error("Email notification error:", emailError || emailResult);
+
+        alert(
+          "Your booking and payment proof were saved successfully!\n\n" +
+          "However, the email notification could not be sent.\n" +
+          "Please contact Jessa Digital Studio."
+        );
+      } else {
+        alert(
+          "Your booking was submitted successfully!\n\n" +
+          "Your payment proof has been uploaded and your booking details have been saved.\n\n" +
+          "Payment Status: Pending Verification\n\n" +
+          "Thank you for choosing Jessa Digital Studio!"
+        );
+      }
+
+      bookingForm.reset();
+
+    } catch (error) {
+      console.error("Booking error:", error);
+
+      alert(
+        "Unable to submit your booking.\n\n" +
+        error.message +
+        "\n\nPlease try again."
+      );
+
+    } finally {
+      if (submitButton) {
+        submitButton.disabled = false;
+        submitButton.textContent = originalButtonText;
+      }
+    }
   });
-
 }
+
 
 
 /* =================================
@@ -2767,17 +2850,35 @@ if ("IntersectionObserver" in window) {
 /* =================================
    INITIALIZE
 ================================= */
-
 updatePaymentSummary();
 
 if (document.getElementById("paymentMethod")) {
   showPayment();
 }
 
+/* =================================
+   SUPABASE CONNECTION
+================================= */
+
+const SUPABASE_URL = "https://eoqjxqpdvwnlwvaehbfq.supabase.co";
+
+const SUPABASE_KEY = "sb_publishable_70GFBGxQpVEgVdD1go-orA_JAaeUJmM";
+
+const supabaseClient = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY
+);
+
+console.log("Supabase connected!");
+
 </script>
 
 </body>
 </html>
+
+
+
+  
 
 
 
