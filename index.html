@@ -2748,16 +2748,18 @@ if (bookingForm) {
         status: "Pending Verification"
       };
 
-      const { data: savedBooking, error: bookingError } =
-        await supabaseClient
-          .from("website_payments")
-          .insert([bookingData])
-          .select()
-          .single();
+      const { error: bookingError } =
+  await supabaseClient
+    .from("website_payments")
+    .insert([bookingData]);
 
-      if (bookingError) {
-        throw new Error("Booking save failed: " + bookingError.message);
-      }
+if (bookingError) {
+  console.error("BOOKING ERROR:", bookingError);
+
+  throw new Error(
+    "Booking save failed: " + bookingError.message
+  );
+}
 
       /* SEND EMAIL THROUGH EDGE FUNCTION */
 
