@@ -773,35 +773,37 @@ onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"
       </div>
 
 
-      <!-- 4. SALON & BEAUTY STUDIO -->
-      <div class="project-card reveal">
+      <!-- 4. LUMIÈRE BEAUTY & SPA -->
+<div class="project-card reveal">
 
-        <div class="project-img">
-          <img
-            src="./salon-beauty-preview.png"
-            alt="Salon and Beauty Studio Website Preview"
-            loading="lazy"
-          >
-        </div>
+  <div class="project-img">
+    <img
+      src="./salon-beauty-preview.png"
+      alt="Lumière Beauty & Spa Website Preview"
+      loading="lazy"
+    >
+  </div>
 
-        <div class="project-info">
-          <div class="project-type">BEAUTY WEBSITE CONCEPT</div>
-          <h3>Salon & Beauty Studio</h3>
+  <div class="project-info">
+    <div class="project-type">BEAUTY & SPA WEBSITE</div>
+    <h3>Lumière Beauty & Spa</h3>
 
-          <p>
-            An elegant beauty business website concept
-            featuring salon services and appointment booking.
-          </p>
+    <p>
+      An elegant beauty and spa website featuring
+      salon services and online appointment booking.
+    </p>
 
-          <a
-            class="project-link"
-            href="#templates"
-          >
-            EXPLORE SALON TEMPLATE ↗
-          </a>
-        </div>
+    <a
+      class="project-link"
+      href="https://jessadaneliz49-hash.github.io/Lumiere-Beauty-Spa/"
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      VIEW LIVE WEBSITE ↗
+    </a>
+  </div>
 
-      </div>
+</div>
 
 
       <!-- 5. FASHION BOUTIQUE -->
@@ -926,34 +928,33 @@ onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"
 
 
       <!-- SALON WEBSITE -->
-      <div class="project-card reveal">
+<div class="project-card reveal">
 
-        <div class="project-img">
-          <img
-            src="https://images.unsplash.com/photo-1633681926022-84c23e8cb2d2?auto=format&fit=crop&w=800&q=80"
-            alt="Salon and Beauty Website Design"
-            loading="lazy"
-            onerror="this.style.display='none';"
-          >
-        </div>
+  <div class="project-img">
+    <img
+      src="https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&w=800&q=80"
+      alt="Luxury Salon Interior"
+      loading="lazy"
+    >
+  </div>
 
-        <div class="project-info">
+  <div class="project-info">
 
-          <div class="project-type">BEAUTY & WELLNESS</div>
+    <div class="project-type">BEAUTY & WELLNESS</div>
 
-          <h3>Salon Website</h3>
+    <h3>Salon Website</h3>
 
-          <p>
-            Present your beauty services, pricing, gallery,
-            salon information and appointment booking.
-          </p>
+    <p>
+      An elegant salon website featuring beauty services,
+      pricing, gallery, salon information and appointment booking.
+    </p>
 
-          <a href="#booking" class="project-link">
-            BOOK THIS STYLE ↗
-          </a>
+    <a href="#booking" class="project-link">
+      BOOK THIS STYLE ↗
+    </a>
 
-        </div>
-      </div>
+  </div>
+</div>
 
 
       <!-- FASHION WEBSITE -->
@@ -1695,10 +1696,10 @@ onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"
           <div>
             <label for="paymentType">Payment Type</label>
 
-            <select id="paymentType">
-              <option value="50% Downpayment">50% Downpayment</option>
-            </select>
-          </div>
+            <select id="paymentType" name="paymentType" required>
+  <option value="50% Downpayment">50% Downpayment</option>
+  <option value="100% Full Payment">100% Full Payment</option>
+</select>
 
         </div>
 
@@ -2352,10 +2353,9 @@ function showPayment() {
   const qr = document.getElementById("qrImage");
   const fallback = document.getElementById("qrFallback");
   const details = document.getElementById("accountDetails");
-  const paypal = document.getElementById("paypalLink");
 
   if (!method || !box || !title || !instructions ||
-      !qr || !fallback || !details || !paypal) {
+      !qr || !fallback || !details) {
     return;
   }
 
@@ -2365,9 +2365,10 @@ function showPayment() {
 
   qr.style.display = "none";
   fallback.style.display = "none";
-  paypal.style.display = "none";
+  details.textContent = "";
 
   if (!selectedMethod) {
+    qr.removeAttribute("src");
     return;
   }
 
@@ -2376,10 +2377,9 @@ function showPayment() {
     title.textContent = "GCash Payment";
 
     instructions.textContent =
-      "Scan the QR code below or send your payment using the account details.";
+      "Scan the QR code below to send your payment.";
 
     qr.src = "./GCash-MyQR-01122026204045.PNG.jpg";
-    qr.style.display = "block";
 
     details.textContent =
       "Account Name: YOUR GCASH NAME\nGCash Number: YOUR GCASH NUMBER";
@@ -2391,10 +2391,9 @@ function showPayment() {
     title.textContent = "MariBank Payment";
 
     instructions.textContent =
-      "Scan your MariBank QR code or transfer to your MariBank account.";
+      "Scan the QR code below to transfer your payment.";
 
     qr.src = "./maribank-qr.png";
-    qr.style.display = "block";
 
     details.textContent =
       "Account Name: YOUR MARIBANK NAME\nAccount Number: YOUR MARIBANK NUMBER";
@@ -2406,10 +2405,9 @@ function showPayment() {
     title.textContent = "HelloMoney Payment";
 
     instructions.textContent =
-      "Scan your HelloMoney QR code or use the account details.";
+      "Scan the QR code below to complete your payment.";
 
     qr.src = "./hellomoney-qr.png";
-    qr.style.display = "block";
 
     details.textContent =
       "Account Name: YOUR HELLOMONEY NAME\nAccount Number: YOUR HELLOMONEY NUMBER";
@@ -2418,28 +2416,87 @@ function showPayment() {
 
   else if (selectedMethod === "PayPal") {
 
-  title.textContent = "PayPal Payment (USD)";
+    title.textContent = "PayPal Payment (USD)";
 
-  instructions.textContent =
-    "Scan the QR code below to send your payment through PayPal in USD.";
+    instructions.textContent =
+      "Scan the QR code below to send your payment through PayPal in USD.";
 
-  details.textContent =
-    "PayPal Account: YOUR PAYPAL EMAIL";
+    qr.src = "./paypal-qr.png";
 
-  qr.src = "paypal-qr.png";
-  qr.style.display = "block";
+    details.textContent =
+      "PayPal Account: YOUR PAYPAL EMAIL";
+
+  }
+
+  else {
+    box.style.display = "none";
+    return;
+  }
 
   fallback.style.display = "none";
+  qr.style.display = "block";
 
 }
 
-}
+
 
 
 /* =================================
    PAYMENT CALCULATOR
 ================================= */
 
+  /* =================================
+   AUTOMATIC PACKAGE PRICING
+================================= */
+
+function selectPackage(packageName) {
+
+  const priceInput = document.getElementById("projectPrice");
+  const currencyInput = document.getElementById("currency");
+
+  if (!priceInput || !currencyInput) return;
+
+  if (currencyInput.value === "USD") {
+    priceInput.value = "";
+    priceInput.placeholder = "Enter agreed price in USD";
+  }
+
+  else if (packageName === "Basic Website") {
+    priceInput.value = 3000;
+    priceInput.placeholder = "₱3,000+";
+  }
+
+  else if (packageName === "Premium Website") {
+    priceInput.value = 6000;
+    priceInput.placeholder = "₱6,000+";
+  }
+
+  else {
+    priceInput.value = "";
+    priceInput.placeholder = "Enter your agreed custom price";
+  }
+
+  updatePaymentSummary();
+}
+
+/* PACKAGE SELECTION */
+document.getElementById("packageType")?.addEventListener(
+  "change",
+  function () {
+    selectPackage(this.value);
+  }
+);
+
+/* UPDATE PRICE WHEN CURRENCY CHANGES */
+document.getElementById("currency")?.addEventListener(
+  "change",
+  function () {
+    const packageInput = document.getElementById("packageType");
+    if (packageInput) {
+      selectPackage(packageInput.value);
+    }
+  }
+);
 function updatePaymentSummary() {
 
   const priceInput = document.getElementById("projectPrice");
@@ -2462,7 +2519,7 @@ function updatePaymentSummary() {
   const symbol = currency === "PHP" ? "₱" : "$";
 
   const downpayment =
-    type === "Full Payment" ? price : price * 0.5;
+  type === "100% Full Payment" ? price : price * 0.5;
 
   const balance = price - downpayment;
 
