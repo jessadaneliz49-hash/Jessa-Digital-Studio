@@ -164,8 +164,11 @@ overflow:hidden;transition:.35s
 }
 .reveal {
   opacity: 0;
-  transform: translateY(25px);
-  transition: all .7s ease;
+  transform: translateY(15px);
+  transition:
+    opacity 0.35s ease,
+    transform 0.35s ease;
+  will-change: opacity, transform;
 }
 
 .reveal.visible {
@@ -681,10 +684,13 @@ onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"
 
         <div class="project-img">
           <img
-            src="./maison-cafe-preview.png"
-            alt="Maison Café Website Preview"
-            loading="lazy"
-          >
+  src="./maison-cafe-preview.png"
+  alt="Maison Café Website Preview"
+  loading="lazy"
+  decoding="async"
+  width="600"
+  height="400"
+>
         </div>
 
         <div class="project-info">
@@ -714,10 +720,13 @@ onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"
 
         <div class="project-img">
           <img
-            src="./aurelle-preview.png"
-            alt="Aurelle Coffee House Website Preview"
-            loading="lazy"
-          >
+  src="./aurelle-preview.png"
+  alt="Aurelle Coffee House Website Preview"
+  loading="lazy"
+  decoding="async"
+  width="600"
+  height="400"
+>
         </div>
 
         <div class="project-info">
@@ -747,10 +756,13 @@ onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"
 
         <div class="project-img">
           <img
-            src="./mille-matcha-preview.png"
-            alt="Mille Matcha DGT Website Preview"
-            loading="lazy"
-          >
+  src="./mille-matcha-preview.png"
+  alt="Mille Matcha DGT Website Preview"
+  loading="lazy"
+  decoding="async"
+  width="600"
+  height="400"
+>
         </div>
 
         <div class="project-info">
@@ -779,11 +791,14 @@ onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"
 <div class="project-card reveal">
 
   <div class="project-img">
-    <img
-      src="./salon-beauty-preview.png"
-      alt="Lumière Beauty & Spa Website Preview"
-      loading="lazy"
-    >
+<img
+  src="./salon-beauty-preview.png"
+  alt="Lumière Beauty & Spa Website Preview"
+  loading="lazy"
+  decoding="async"
+  width="600"
+  height="400"
+>
   </div>
 
   <div class="project-info">
@@ -813,10 +828,13 @@ onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"
 
         <div class="project-img">
           <img
-            src="./fashion-boutique-preview.png"
-            alt="Fashion Boutique Website Preview"
-            loading="lazy"
-          >
+  src="./fashion-boutique-preview.png"
+  alt="Fashion Boutique Website Preview"
+  loading="lazy"
+  decoding="async"
+  width="600"
+  height="400"
+>
         </div>
 
         <div class="project-info">
@@ -844,10 +862,13 @@ onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"
 
         <div class="project-img">
           <img
-            src="./business-landing-preview.png"
-            alt="Business Landing Page Website Preview"
-            loading="lazy"
-          >
+  src="./business-landing-preview.png"
+  alt="Business Landing Page Website Preview"
+  loading="lazy"
+  decoding="async"
+  width="600"
+  height="400"
+>
         </div>
 
         <div class="project-info">
