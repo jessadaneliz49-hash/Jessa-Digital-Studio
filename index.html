@@ -160,30 +160,254 @@ overflow:hidden;transition:.35s
   display:block;
   margin-bottom:0;
 }
-.reveal{opacity:0;transform:translateY(25px);transition:all .7s ease}
-.reveal.visible{opacity:1;transform:translateY(0)}
-@media(max-width:850px){
-.nav-links{display:none;position:absolute;top:70px;left:0;width:100%;
-background:var(--cream);padding:25px;flex-direction:column;border-bottom:1px solid var(--border)}
-.nav-links.show{display:flex}
-.menu-btn{display:block}
-.hero-inner{grid-template-columns:1fr;text-align:center}
-.hero p{margin-left:auto;margin-right:auto}
-.hero-buttons{justify-content:center}
-.profile{width:280px;height:350px}
-.about-grid{grid-template-columns:1fr}
-.project-grid{grid-template-columns:1fr 1fr}
-.services-strip{
-  grid-template-columns:1fr;
-  gap:20px;
-  text-align:left;
+.reveal {
+  opacity: 0;
+  transform: translateY(25px);
+  transition: all .7s ease;
 }
-@media(max-width:550px){
-section{padding:65px 6%}
-.project-grid{grid-template-columns:1fr}
-.hero-inner{padding:75px 6%}
-.hero{min-height:auto}
-.stats{gap:20px}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* TABLET */
+@media (max-width: 850px) {
+
+  .nav-links {
+    display: none;
+    position: absolute;
+    top: 70px;
+    left: 0;
+    width: 100%;
+    background: var(--cream);
+    padding: 25px;
+    flex-direction: column;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .nav-links.show {
+    display: flex;
+  }
+
+  .menu-btn {
+    display: block;
+  }
+
+  .hero-inner {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+
+  .hero p {
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .hero-buttons {
+    justify-content: center;
+  }
+
+  .profile {
+    width: 280px;
+    height: 350px;
+  }
+
+  .about-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .project-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .services-strip {
+    grid-template-columns: 1fr;
+    gap: 20px;
+    text-align: left;
+  }
+
+  .services-photo-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+
+  .service-photo-card img {
+    width: 100%;
+    height: 190px;
+    object-fit: cover;
+  }
+}
+
+/* MOBILE */
+@media (max-width: 550px) {
+
+  section {
+    padding: 65px 6%;
+  }
+
+  .project-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-inner {
+    padding: 75px 6%;
+  }
+
+  .hero {
+    min-height: auto;
+  }
+
+  .stats {
+    gap: 20px;
+  }
+
+  .services-photo-grid {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  .service-photo-card img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+  }
+
+}
+    .service-photo-card img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+  }
+
+}
+
+/* SERVICES WITH PHOTOS */
+.services-photo-section {
+  padding: 55px 7%;
+  background: var(--cream);
+}
+
+.services-photo-grid {
+  max-width: 1200px;
+  margin: auto;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+
+.service-photo-card {
+  position: relative;
+  height: 280px;
+  overflow: hidden;
+  border-radius: 6px;
+  background: var(--brown);
+  box-shadow: 0 12px 30px #38271e18;
+}
+
+.service-photo-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform .5s ease;
+}
+
+.service-photo-card:hover img {
+  transform: scale(1.08);
+}
+
+.service-photo-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 22px;
+  color: white;
+  background: linear-gradient(to top, rgba(35,23,17,.88), rgba(35,23,17,.05));
+}
+
+.service-photo-overlay h3 {
+  font-size: 22px;
+  margin-bottom: 5px;
+}
+
+.service-photo-overlay p {
+  font-size: 12px;
+  color: #f5e9dc;
+}
+
+@media (max-width: 850px) {
+  .services-photo-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 550px) {
+  .services-photo-section {
+    padding: 35px 6%;
+  }
+
+  .services-photo-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+
+  .service-photo-card {
+    height: 190px;
+  }
+
+  .service-photo-overlay {
+    padding: 12px;
+  }
+
+  .service-photo-overlay h3 {
+    font-size: 16px;
+  }
+
+  .service-photo-overlay p {
+    font-size: 10px;
+  }
+}
+/* PACKAGE CARD COLORS */
+
+#packages .project-card:nth-child(1) {
+  background: #F5EDE3;
+  color: #38271e;
+}
+
+#packages .project-card:nth-child(2) {
+  background: #F0DDD8;
+  color: #38271e;
+}
+
+#packages .project-card:nth-child(3) {
+  background: #E9D9B9;
+  color: #38271e;
+}
+
+#packages .project-card .project-info {
+  padding: 30px;
+}
+
+#packages .project-card h3 {
+  color: #38271e;
+}
+
+#packages .project-card p,
+#packages .project-card li {
+  color: #634638;
+}
+
+#packages .project-card .project-type {
+  color: #8b6746;
+}
+
+#packages .project-card {
+  border: 1px solid #d9c5ae;
+  border-radius: 12px;
+  overflow: hidden;
 }
 </style>
 </head>
@@ -228,13 +452,13 @@ onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"
 </section>
 
 
+
 <!-- =================================
      SERVICES WITH PHOTOS
 ================================= -->
 
 <section class="services-photo-section" id="services-photos">
-
-  <div class="services-photo-grid">
+ <div class="services-photo-grid">
 
     <!-- WEBSITE DESIGN -->
     <div class="service-photo-card">
@@ -318,6 +542,8 @@ onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"
 </section>
 
 
+
+          
 <!-- =================================
      PROJECTS SECTION
 ================================= -->
@@ -337,15 +563,14 @@ onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"
 
     <div class="project-grid">
 
-      <!-- MAISON CAFE -->
+      <!-- 1. MAISON CAFE -->
       <div class="project-card reveal">
 
         <div class="project-img">
           <img
-            src="https://images.unsplash.com/photo-1445116572660-236099ec97a0?auto=format&fit=crop&w=900&q=80"
-            alt="Maison Café Website"
+            src="./maison-cafe-preview.png"
+            alt="Maison Café Website Preview"
             loading="lazy"
-            onerror="this.style.display='none';"
           >
         </div>
 
@@ -371,15 +596,14 @@ onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"
       </div>
 
 
-      <!-- AURELLE COFFEE HOUSE -->
+      <!-- 2. AURELLE COFFEE HOUSE -->
       <div class="project-card reveal">
 
         <div class="project-img">
           <img
-            src="https://images.unsplash.com/photo-1501339842237-6c7b1f1d3d6e?auto=format&fit=crop&w=900&q=85"
-            alt="Aurelle Coffee House Website"
+            src="./aurelle-preview.png"
+            alt="Aurelle Coffee House Website Preview"
             loading="lazy"
-            onerror="this.style.display='none';"
           >
         </div>
 
@@ -405,15 +629,14 @@ onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"
       </div>
 
 
-      <!-- MILLE MATCHA DGT -->
+      <!-- 3. MILLE MATCHA DGT -->
       <div class="project-card reveal">
 
         <div class="project-img">
           <img
-            src="https://images.unsplash.com/photo-1515823064-d6e0c04616a7?auto=format&fit=crop&w=900&q=85"
-            alt="Mille Matcha DGT Website"
+            src="./mille-matcha-preview.png"
+            alt="Mille Matcha DGT Website Preview"
             loading="lazy"
-            onerror="this.style.display='none';"
           >
         </div>
 
@@ -439,15 +662,14 @@ onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"
       </div>
 
 
-      <!-- SALON & BEAUTY -->
+      <!-- 4. SALON & BEAUTY STUDIO -->
       <div class="project-card reveal">
 
         <div class="project-img">
           <img
-            src="https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&w=900&q=85"
-            alt="Salon and Beauty Website Concept"
+            src="./salon-beauty-preview.png"
+            alt="Salon and Beauty Studio Website Preview"
             loading="lazy"
-            onerror="this.style.display='none';"
           >
         </div>
 
@@ -462,24 +684,23 @@ onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"
 
           <a
             class="project-link"
-            href="#booking"
+            href="#templates"
           >
-            PREVIEW COMING SOON
+            EXPLORE SALON TEMPLATE ↗
           </a>
         </div>
 
       </div>
 
 
-      <!-- FASHION BOUTIQUE -->
+      <!-- 5. FASHION BOUTIQUE -->
       <div class="project-card reveal">
 
         <div class="project-img">
           <img
-            src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&fit=crop&w=900&q=85"
-            alt="Fashion Boutique Website Concept"
+            src="./fashion-boutique-preview.png"
+            alt="Fashion Boutique Website Preview"
             loading="lazy"
-            onerror="this.style.display='none';"
           >
         </div>
 
@@ -503,15 +724,14 @@ onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"
       </div>
 
 
-      <!-- BUSINESS LANDING PAGE -->
+      <!-- 6. BUSINESS LANDING PAGE -->
       <div class="project-card reveal">
 
         <div class="project-img">
           <img
-            src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=900&q=85"
-            alt="Business Website Design"
+            src="./business-landing-preview.png"
+            alt="Business Landing Page Website Preview"
             loading="lazy"
-            onerror="this.style.display='none';"
           >
         </div>
 
@@ -539,6 +759,8 @@ onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"
   </div>
 
 </section>
+  
+      
 
   
 <!-- =================================
@@ -582,37 +804,6 @@ onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"
           <p>
             Showcase your skills, projects, experience and
             achievements through a professional personal website.
-          </p>
-
-          <a href="#booking" class="project-link">
-            BOOK THIS STYLE ↗
-          </a>
-
-        </div>
-      </div>
-
-
-      <!-- CAFE WEBSITE -->
-      <div class="project-card reveal">
-
-        <div class="project-img">
-          <img
-            src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&w=800&q=80"
-            alt="Cafe Website Design"
-            loading="lazy"
-            onerror="this.style.display='none';"
-          >
-        </div>
-
-        <div class="project-info">
-
-          <div class="project-type">FOOD & BEVERAGE</div>
-
-          <h3>Café Website</h3>
-
-          <p>
-            Showcase your menu, products, café atmosphere,
-            ordering options and business information.
           </p>
 
           <a href="#booking" class="project-link">
@@ -947,7 +1138,6 @@ onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"
 <!-- =================================
      HOW IT WORKS
 ================================= -->
-
 <section id="how-it-works">
 
   <div class="container">
@@ -1394,17 +1584,7 @@ onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"
             "
           ></div>
 
-          <a
-            id="paypalLink"
-            href="#"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="btn"
-            style="display:none;margin-top:15px;"
-          >
-            OPEN PAYPAL ↗
-          </a>
-
+          
         </div>
 
 
@@ -1961,34 +2141,23 @@ function showPayment() {
 
   }
 
-  else if (selectedMethod === "PayPal") {
+  
+else if (selectedMethod === "PayPal") {
 
-    title.textContent = "PayPal Payment (USD)";
+  title.textContent = "PayPal Payment (USD)";
 
-    instructions.textContent =
-      "Use your PayPal payment link to send your payment in USD.";
+  instructions.textContent =
+    "Scan the QR code below to send your payment through PayPal in USD.";
 
-    details.textContent =
-      "PayPal Account: YOUR PAYPAL EMAIL";
+  details.textContent =
+    "PayPal Account: YOUR PAYPAL EMAIL";
 
-    paypal.href = "https://www.paypal.com/";
-    paypal.style.display = "inline-block";
+  qr.src = "PAYPAL-QR-FILENAME.png";
+  qr.style.display = "block";
 
-  }
+  fallback.style.display = "none";
 
-  /* QR IMAGE ERROR HANDLING */
-
-  qr.onerror = function() {
-    qr.style.display = "none";
-    fallback.style.display = "block";
-    fallback.textContent =
-      "QR image could not be loaded. Please check the image filename in your GitHub repository.";
-  };
-
-  qr.onload = function() {
-    fallback.style.display = "none";
-  };
-
+}
 }
 
 
