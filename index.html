@@ -409,6 +409,117 @@ overflow:hidden;transition:.35s
   border-radius: 12px;
   overflow: hidden;
 }
+  /* =================================
+   CLIENT REVIEWS
+================================= */
+
+#client-reviews {
+  background: var(--cream);
+  padding: 80px 7%;
+}
+
+.review-form {
+  max-width: 650px;
+  margin: 40px auto;
+  padding: 30px;
+  background: #fffaf4;
+  border: 1px solid #dfcbb2;
+  border-radius: 15px;
+  box-shadow: 0 10px 30px rgba(60,40,25,.06);
+}
+
+.review-form h3,
+.reviews-display h3 {
+  color: var(--brown);
+  margin-bottom: 22px;
+}
+
+.review-form .form-group {
+  margin-bottom: 20px;
+}
+
+.review-form label {
+  display: block;
+  margin-bottom: 8px;
+  color: var(--brown);
+  font-weight: 600;
+}
+
+.review-form input,
+.review-form textarea {
+  width: 100%;
+  padding: 13px;
+  border: 1px solid #d9c5ae;
+  border-radius: 8px;
+  background: white;
+  font-family: inherit;
+  box-sizing: border-box;
+}
+
+.star-rating {
+  display: flex;
+  gap: 8px;
+}
+
+.star-rating button {
+  border: none;
+  background: transparent;
+  color: #c9c0b5;
+  font-size: 32px;
+  cursor: pointer;
+}
+
+.star-rating button.active {
+  color: #c99a3d;
+}
+
+#ratingText,
+#reviewStatus {
+  display: block;
+  margin-top: 8px;
+  color: #80654b;
+  font-size: 13px;
+}
+
+.reviews-display {
+  margin-top: 50px;
+}
+
+#reviewsList {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 20px;
+}
+
+.review-card {
+  background: #fffaf4;
+  padding: 25px;
+  border: 1px solid #dfcbb2;
+  border-radius: 12px;
+}
+
+.review-card h4 {
+  color: var(--brown);
+  margin-bottom: 8px;
+}
+
+.review-card .review-stars {
+  color: #c99a3d;
+  letter-spacing: 3px;
+  margin-bottom: 12px;
+}
+
+.review-card p {
+  color: #634b3b;
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+}
+
+@media(max-width:600px) {
+  .review-form {
+    padding: 20px;
+  }
+}
 </style>
 </head>
 
@@ -1362,17 +1473,95 @@ onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"
             >
           </div>
 
-          <div>
-            <label for="clientPhone">Phone / WhatsApp *</label>
-            <input
-              type="tel"
-              id="clientPhone"
-              required
-              autocomplete="tel"
-              placeholder="+63 9XX XXX XXXX"
-            >
-          </div>
+          
+<!-- INTERNATIONAL PHONE / WHATSAPP -->
 
+<div class="form-group">
+  <label for="clientPhone">Phone / WhatsApp *</label>
+
+  <div style="display:flex; gap:8px;">
+
+    <select
+      id="countryCode"
+      required
+      style="
+        width:145px;
+        padding:13px 8px;
+        border:1px solid #d8c5ad;
+        border-radius:8px;
+        background:white;
+        font-size:13px;
+      "
+    >
+      <option value="+63" selected>🇵🇭 +63</option>
+      <option value="+1">🇺🇸 +1</option>
+      <option value="+44">🇬🇧 +44</option>
+      <option value="+61">🇦🇺 +61</option>
+      <option value="+1">🇨🇦 +1</option>
+      <option value="+65">🇸🇬 +65</option>
+      <option value="+60">🇲🇾 +60</option>
+      <option value="+62">🇮🇩 +62</option>
+      <option value="+66">🇹🇭 +66</option>
+      <option value="+84">🇻🇳 +84</option>
+      <option value="+81">🇯🇵 +81</option>
+      <option value="+82">🇰🇷 +82</option>
+      <option value="+86">🇨🇳 +86</option>
+      <option value="+91">🇮🇳 +91</option>
+      <option value="+92">🇵🇰 +92</option>
+      <option value="+880">🇧🇩 +880</option>
+      <option value="+971">🇦🇪 +971</option>
+      <option value="+966">🇸🇦 +966</option>
+      <option value="+974">🇶🇦 +974</option>
+      <option value="+965">🇰🇼 +965</option>
+      <option value="+973">🇧🇭 +973</option>
+      <option value="+968">🇴🇲 +968</option>
+      <option value="+49">🇩🇪 +49</option>
+      <option value="+33">🇫🇷 +33</option>
+      <option value="+39">🇮🇹 +39</option>
+      <option value="+34">🇪🇸 +34</option>
+      <option value="+31">🇳🇱 +31</option>
+      <option value="+32">🇧🇪 +32</option>
+      <option value="+41">🇨🇭 +41</option>
+      <option value="+43">🇦🇹 +43</option>
+      <option value="+46">🇸🇪 +46</option>
+      <option value="+47">🇳🇴 +47</option>
+      <option value="+45">🇩🇰 +45</option>
+      <option value="+358">🇫🇮 +358</option>
+      <option value="+353">🇮🇪 +353</option>
+      <option value="+351">🇵🇹 +351</option>
+      <option value="+30">🇬🇷 +30</option>
+      <option value="+48">🇵🇱 +48</option>
+      <option value="+7">🇷🇺 +7</option>
+      <option value="+55">🇧🇷 +55</option>
+      <option value="+52">🇲🇽 +52</option>
+      <option value="+54">🇦🇷 +54</option>
+      <option value="+56">🇨🇱 +56</option>
+      <option value="+57">🇨🇴 +57</option>
+      <option value="+27">🇿🇦 +27</option>
+      <option value="+20">🇪🇬 +20</option>
+      <option value="+234">🇳🇬 +234</option>
+      <option value="+254">🇰🇪 +254</option>
+      <option value="+64">🇳🇿 +64</option>
+      <option value="+972">🇮🇱 +972</option>
+    </select>
+
+    <input
+      type="tel"
+      id="clientPhone"
+      required
+      autocomplete="tel-national"
+      placeholder="Enter phone number"
+      style="
+        flex:1;
+        min-width:0;
+        padding:13px;
+        border:1px solid #d8c5ad;
+        border-radius:8px;
+      "
+    >
+
+  </div>
+</div>
           <div>
             <label for="brandName">Business / Brand Name</label>
             <input
@@ -1902,7 +2091,93 @@ onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"
 
 </section>
 
+<!-- =================================
+     CLIENT REVIEWS
+================================= -->
 
+<section id="client-reviews" class="section">
+
+  <div class="container">
+
+    <div class="tag">CLIENT TESTIMONIALS</div>
+
+    <h2 class="section-title">
+      What Our Clients <span class="gold-text">Say.</span>
+    </h2>
+
+    <p class="section-desc">
+      Your experience matters to us.
+      Share your feedback about working with Jessa Digital Studio.
+    </p>
+
+    <!-- REVIEW FORM -->
+    <div class="review-form">
+
+      <h3>Share Your Experience</h3>
+
+      <form id="reviewForm">
+
+        <div class="form-group">
+          <label for="reviewName">Your Name *</label>
+          <input
+            type="text"
+            id="reviewName"
+            placeholder="Enter your name"
+            required
+          >
+        </div>
+
+        <div class="form-group">
+          <label>Your Star Rating *</label>
+
+          <div class="star-rating" id="starRating">
+            <button type="button" data-rating="1">★</button>
+            <button type="button" data-rating="2">★</button>
+            <button type="button" data-rating="3">★</button>
+            <button type="button" data-rating="4">★</button>
+            <button type="button" data-rating="5">★</button>
+          </div>
+
+          <input type="hidden" id="reviewRating" required>
+
+          <small id="ratingText">Select your rating</small>
+        </div>
+
+        <div class="form-group">
+          <label for="reviewMessage">Your Review *</label>
+          <textarea
+            id="reviewMessage"
+            rows="5"
+            placeholder="Share your experience..."
+            required
+          ></textarea>
+        </div>
+
+        <button type="submit" class="btn">
+          SUBMIT REVIEW
+        </button>
+
+        <p id="reviewStatus"></p>
+
+      </form>
+
+    </div>
+
+    <!-- DISPLAY REVIEWS -->
+    <div class="reviews-display">
+
+      <h3>Client Feedback</h3>
+
+      <div id="reviewsList">
+        <p>Client reviews will appear here.</p>
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+  
 <!-- =================================
      FOOTER
 ================================= -->
@@ -2141,8 +2416,7 @@ function showPayment() {
 
   }
 
-  
-else if (selectedMethod === "PayPal") {
+  else if (selectedMethod === "PayPal") {
 
   title.textContent = "PayPal Payment (USD)";
 
@@ -2152,12 +2426,13 @@ else if (selectedMethod === "PayPal") {
   details.textContent =
     "PayPal Account: YOUR PAYPAL EMAIL";
 
-  qr.src = "PAYPAL-QR-FILENAME.png";
+  qr.src = "paypal-qr.png";
   qr.style.display = "block";
 
   fallback.style.display = "none";
 
 }
+
 }
 
 
