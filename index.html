@@ -2742,7 +2742,7 @@ if (bookingForm) {
         amount_paid: downpayment,
         currency: currency,
         payment_method: payment,
-        payment_reference: paymentReference || notes,
+        payment_reference: paymentReference || notes || "Not provided",
         proof_file_path: uploadData.path,
         order_requirements: orderRequirements,
         status: "Pending Verification"
